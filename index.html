@@ -134,6 +134,7 @@ h2{font-size:15px;margin:0 0 6px}p{margin:4px 0 8px}
 #tip:empty,#tip.off{display:none}#tip b{display:block;color:#ffe29a;font-size:15px;margin-bottom:2px}
 #sbody::-webkit-scrollbar{width:6px}#sbody::-webkit-scrollbar-thumb{background:var(--bronze);border-radius:3px}
 @media(max-width:350px){#sbody{padding-inline:8px}.mkh,.mk{gap:3px}.mk .nm img{width:30px;height:30px}}
+.bzc img.ga[src*=cityicon]{border-radius:12px;border:2px solid var(--bronze);object-fit:cover}.bzr img.ga[src*=cityicon],.bzh img.ga[src*=cityicon]{border-radius:12px;border:2px solid var(--bronze);object-fit:cover}
 .bzc{border-top:1px solid var(--rule);padding:10px 0}.bzh{display:flex;gap:10px;align-items:center}.bzh .ga{width:52px;height:52px}.ga{width:44px;height:44px;border-radius:8px;object-fit:cover;flex:none}.bzr{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:6px}.bzt{flex:1 1 120px}.bzf{display:flex;align-items:center;gap:8px;margin:8px 0}.bzf .qin{flex:1;max-width:160px}.bze{margin:4px 0 6px}.bzb{display:grid;grid-template-columns:1fr 1fr;gap:4px}.bzb button{margin:0!important}
 .pbar{height:8px;background:#d9cdb4;border-radius:4px;overflow:hidden;margin:4px 0 8px}.pbar i{display:block;height:100%;background:#4d512d}.bzr.sel{background:#e9dfc6;border-radius:8px}.tiles{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:8px 0}.tiles div{background:#e9dfc6;border-radius:8px;padding:10px;display:flex;flex-direction:column;gap:2px}
 .hlp{border-top:1px solid var(--rule);padding:6px 0}.hlp summary{display:flex;gap:10px;align-items:center;min-height:48px;cursor:pointer}.hlp p{margin:4px 0 8px}
@@ -161,6 +162,30 @@ h2{font-size:15px;margin:0 0 6px}p{margin:4px 0 8px}
 #places button{flex:0 0 auto;margin:0;min-height:36px;padding:0 14px;border-radius:18px;background:#2b1d10e6;color:#ffe9b8;border:1px solid #d9b36a;font-weight:700;box-shadow:0 2px 8px #0006}
 #places button.hm{background:linear-gradient(#ffe29a,#e0a93c);color:#3a2408;border-color:#7a4a12}
 @media(min-width:900px){#places{right:560px}}
+/* ماموریت‌ها و نمایندگان */
+.bdg{position:absolute;top:-5px;left:4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:#b3362c;color:#fff;font:700 11px/18px system-ui,Tahoma,sans-serif;font-style:normal;text-align:center;box-shadow:0 1px 3px #0006}
+#hud .shopb,#schips button{position:relative}
+.msc{margin:10px 0;padding:14px 16px 12px;background:url(assets/ui/card/trader-base.webp) center/100% 100% no-repeat;color:#2b2118;border-radius:10px}
+.msc.roy{background-image:url(assets/ui/card/royal-base.webp);color:#fff2da}.msc.roy .m{color:#e8d2ad}.msc.roy b{color:#ffe29a}
+.msh{display:flex;gap:10px;align-items:center}.mst{display:flex;flex-direction:column;line-height:1.5}
+.msc{position:relative}.mpw{width:72px;height:72px;flex:none}
+.mpw img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 3px #0006)}
+.mseal{position:absolute;top:8px;left:10px;width:46px;height:46px;transform:rotate(-12deg);filter:drop-shadow(0 2px 2px #0007)}
+.mtag{font-size:11px;font-weight:700;color:var(--bronze)}.msc.roy .mtag{color:#ffd47a}
+.mtx{margin:8px 0;padding:6px 10px;font-size:13px;line-height:1.8;border-inline-start:3px solid var(--bronze);background:#00000010;border-radius:4px}.msc.roy .mtx{background:#ffffff14;border-color:#ffd47a}
+.mrq{display:flex;gap:8px;align-items:center}.mrw{display:flex;flex-direction:column;gap:1px;font-size:12px;margin:6px 0}.mpen{color:var(--bad)}.msc.roy .mpen{color:#ffb4a6}
+.mbt{display:grid;grid-template-columns:1fr 1fr;gap:6px;align-items:center}
+#sbody .mbt button,.ov .mbt button{width:100%;margin:0;min-height:40px;padding:0 6px;border:0;border-image:none;border-radius:6px;background:url(assets/ui/card/button-accept.webp) center/100% 100% no-repeat;color:#fff6e0;font-weight:700;font-size:13px;text-align:center}
+#sbody .mbt button.no,.ov .mbt button.no{background-image:url(assets/ui/card/button-decline.webp)}
+.msbox{width:min(94vw,470px);max-height:88vh;overflow:auto}.msbox .msc{margin:0;box-shadow:0 8px 30px #000a}
+.agi{display:flex;gap:10px;align-items:flex-start;margin-bottom:6px}.agi img{width:64px;height:64px;border-radius:50%;object-fit:cover;flex:none;border:2px solid var(--bronze)}
+.agc{border-top:1px solid var(--rule);padding:10px 0}.agrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:6px 0;font-size:13px}
+.ags{display:flex;flex-direction:column;gap:6px;margin:8px 0}.agst{background:#e9dfc6;border-radius:8px;padding:6px 8px}.agst.cur{box-shadow:inset -3px 0 var(--bronze)}
+.agsh{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-bottom:4px}.agl{display:flex;gap:4px;align-items:center;margin:3px 0}.agl select{flex:1;min-width:0;height:32px}
+.agk{width:36px;font-size:12px;font-weight:700;color:var(--good)}.agk.sell{color:var(--bad)}
+#sbody .agx{min-height:28px;min-width:28px;margin:0 auto 0 0;padding:0}
+.agrep{font-size:11px;color:var(--mute);border-inline-start:2px solid var(--rule);padding-inline-start:6px;margin:6px 0}
+.exr{border-top:1px solid var(--rule);padding:8px 0}.spk{display:block;width:100%;height:34px;margin:4px 0;background:#e9dfc6;border-radius:6px}
 body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 </style></head><body>
 <div id="hud"></div>
@@ -179,11 +204,11 @@ const SC={grain:1.7,date:1.4,wool:1.2,wine:1,cedar:1,silk:.5,brocade:.45,saffron
 const GN=Object.keys(G);
 const Z={gov:{n:'دولتی',tax:.06,rob:.35,col:'var(--gov)'},free:{n:'آزاد/مرزی',tax:.02,rob:1.2,col:'var(--free)'},temple:{n:'معبدی',tax:.04,rob:.7,col:'var(--tem)'},far:{n:'برون‌مرزی',tax:0,rob:.9,col:'var(--free)'},stop:{n:'کاروانسرا',tax:0,rob:.25,col:'var(--free)'}};
 const C={
- susa:{n:'شوش',x:524,y:272,z:'gov',p:['grain','saffron'],d:['argh','lapis','wine','silk'],note:'پایتخت اداری داریوش با کاخ آپادانا و آجرهای لعابدار؛ مرکز فرمان‌ها و عوارض.'},
- parsa:{n:'پارسه',x:603,y:334,z:'gov',p:['wine','wool','nuts'],d:['cedar','metal','lapis','grain','brocade'],note:'تخت‌جمشید در حال ساخت: ایوان بزرگ آپادانا و دروازه همه‌ملت‌ها.'},
- sardis:{n:'سارد',x:267,y:126,z:'gov',p:['metal','brocade'],d:['grain','date','argh','glass'],note:'پایتخت ساتراپی لیدیه، با دیوارهای کوه‌پایه، معبد ایونی و زرگران رود پکتولوس.'},
- babel:{n:'بابل',x:431,y:237,z:'temple',p:['grain','date','glass'],d:['metal','cedar','wine','saffron'],note:'دروازه ایشتار آبی لعابدار و زیگورات اتمنانکی؛ خزانه معبد و خاندان‌های بانکی.'},
- sur:{n:'صور',x:261,y:258,z:'free',p:['argh','cedar','glass'],d:['grain','wool','date','silk'],note:'بندر فنیقی روی جزیره، با ستون‌های ملقارت و کارگاه‌های ارغوان.'},
+ susa:{n:'شوش',x:524,y:272,z:'gov',p:['grain','brocade'],d:['lapis','saffron','wine','argh'],note:'پایتخت اداری داریوش با کاخ آپادانا و آجرهای لعابدار؛ مرکز فرمان‌ها و عوارض.'},
+ parsa:{n:'پارسه',x:603,y:334,z:'gov',p:['wine','wool','nuts'],d:['cedar','metal','lapis','brocade','silk'],note:'تخت‌جمشید در حال ساخت: ایوان بزرگ آپادانا و دروازه همه‌ملت‌ها.'},
+ sardis:{n:'سارد',x:267,y:126,z:'gov',p:['metal','wool'],d:['grain','date','argh','saffron','silk'],note:'پایتخت ساتراپی لیدیه، با دیوارهای کوه‌پایه، معبد ایونی و زرگران رود پکتولوس.'},
+ babel:{n:'بابل',x:431,y:237,z:'temple',p:['grain','date','glass'],d:['metal','cedar','wine','wool','nuts'],note:'دروازه ایشتار آبی لعابدار و زیگورات اتمنانکی؛ خزانه معبد و خاندان‌های بانکی.'},
+ sur:{n:'صور',x:261,y:258,z:'free',p:['argh','cedar','glass'],d:['grain','wool','date','silk','saffron'],note:'بندر فنیقی روی جزیره، با ستون‌های ملقارت و کارگاه‌های ارغوان.'},
  khorasan:{n:'کاروانسرای خراسان',l:'کاروانسرای خراسان',k:1,x:615,y:217,z:'stop',p:[],d:['grain','wine'],note:'توقفگاه خیالی راه شرق میان شوش و باختر؛ تاجران کاروان‌ها این‌جا گرد می‌آیند و بورس کوچکی دارند.'},
  cappadocia:{n:'کاروانسرای کاپادوکیه',l:'کاروانسرای کاپادوکیه',k:1,x:325,y:173,z:'stop',p:[],d:['silk','metal'],note:'توقفگاه راه شاهی میان سارد و بابل؛ جای استراحت کاروان و معامله‌ی کوچک با تاجران.'},
  issus:{n:'بندر کاروانسرای ایسوس',l:'بندرگاه ایسوس',k:1,x:205,y:220,z:'stop',p:[],d:['grain','date'],note:'بندرگاه کوچک میان سارد و صور؛ کشتی و کاروان این‌جا بار عوض می‌کنند.'},
@@ -192,9 +217,11 @@ const C={
  panticapaeum:{n:'پانتیکاپایون',f:1,x:293,y:47,z:'far',p:['grain','wool'],d:['wine','silk','metal'],note:'بندر شمال دریای سیاه و انبار غله‌ی سکاها؛ غله و پشم ارزان دارد. بدون عوارض.'},
  gerrha:{n:'گرها',f:1,x:457,y:486,z:'far',p:['argh','date'],d:['grain','glass','wine'],note:'شهر بازرگانان عرب در خلیج فارس؛ بخور و مروارید و خرما. بدون عوارض.'},
  pataliputra:{n:'پاتالی‌پوترا',f:1,x:826,y:281,z:'far',p:['lapis','silk'],d:['wool','metal','wine','glass'],note:'پایتخت هند در دورترین شرق؛ حریر، ادویه و گوهر. بدون عوارض.'},
- bakhtar:{n:'باختر',x:697,y:126,z:'free',p:['lapis','wool','nuts'],d:['glass','wine','date'],note:'شهر باروبلند مرز شرقی در دامنه کوه‌های برفی، آغاز راه لاجورد.'}};
+ bakhtar:{n:'باختر',x:697,y:126,z:'free',p:['lapis','saffron','silk'],d:['glass','wine','date','argh','metal'],note:'شهر باروبلند مرز شرقی در دامنه کوه‌های برفی، آغاز راه لاجورد.'}};
 const WV3=true,MW=900,MH=600,DV=24;
 const ids=Object.keys(C),homeIds=ids.filter(c=>!C[c].f&&!C[c].k),locked=c=>!!C[c].f&&(S.won||0)<3,special=c=>!!(C[c].f||C[c].k);
+/* هرچه از شهر تولیدکننده دورتر، گران‌تر: ۰٫۹ در خود شهر تا ۱٫۲۵ در دورترین جا */
+const DISTF={};ids.forEach(c=>{DISTF[c]={};Object.keys(G).forEach(g=>{const ps=ids.filter(x=>C[x].p.includes(g));const d=ps.length?Math.min(...ps.map(x=>Math.hypot(C[x].x-C[c].x,C[x].y-C[c].y))):300;DISTF[c][g]=+(0.9+0.35*Math.min(1,d/600)).toFixed(3)})});
 const dist0=(a,b)=>Math.max(1,Math.round(Math.hypot(C[a].x-C[b].x,C[a].y-C[b].y)/DV));
 /* کاروانسراها مقصد نیستند؛ روی راه‌اند و کاروان باید در آن‌ها توقف کند */
 const WEST=['sardis','athens','panticapaeum','carthage'],HEART=['babel','susa','parsa','gerrha'],EAST=['bakhtar','pataliputra'];
@@ -206,19 +233,34 @@ function pathOf(a,b){return[a,...stopsOn(a,b),b]}
 const dist=(a,b)=>{const P=pathOf(a,b);let t=0;for(let i=1;i<P.length;i++)t+=dist0(P[i-1],P[i]);return Math.max(2,t)};
 const RANKS=[['دکان‌دار',0],['تاجر محلی',3000],['تاجر بین‌شهری',8000],['تاجر بین‌المللی',25000],['بازرگان ساتراپی',80000]];
 const WHCAP=300,CAP=40,KEY='derik-v5';
+/* ساختمان‌های تولیدی: هر شهر برای هر کالایی که تولید می‌کند (C[c].p) مزرعه، باغ یا کارگاهش را دارد. kind نوع کارگر و ابزار ارتقا را تعیین می‌کند */
 const PT={
- grainfarm:{n:'مزرعه غلات',ic:'🌾',cost:1500,wage:0,crop:'grain',cities:['susa','babel'],spr:'grainfarm',desc:'هر ۳۰ روز محصول غلات را می‌دهد. قرارداد سهم‌بری (پرنوسان) یا اجاره ثابت (۲۰۰ دریک نقد).'},
- datefarm:{n:'نخلستان خرما',ic:'🌴',cost:1500,wage:0,crop:'date',cities:['babel'],spr:'datefarm',desc:'هر ۳۰ روز خرما می‌دهد. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
- herd:{n:'چراگاه گوسفند',ic:'🐑',cost:1500,wage:0,crop:'wool',cities:['parsa','bakhtar'],spr:'herd',desc:'هر ۳۰ روز پشم می‌دهد. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
- farm:{hide:1,n:'مزرعه / چراگاه',ic:'🌾',cost:1500,wage:0,desc:'هر ۳۰ روز محصول اصلی شهر را می‌دهد. قرارداد سهم‌بری (محصول، پرنوسان) یا اجاره ثابت (۲۰۰ دریک نقد).'},
- loom:{cities:['susa','sardis'],n:'بافندگی',ic:'🧵',cost:1200,wage:15,in:{wool:8},out:{brocade:3},desc:'روزانه ۸ پشم از انبار همین شهر را به ۳ زربافت تبدیل می‌کند. دستمزد روزی ۱۵.'},
- winery:{n:'شراب‌سازی',ic:'🍇',cost:1500,wage:20,out:{wine:2},cities:['parsa'],desc:'روزانه ۲ شراب به انبار این شهر. دستمزد ۲۰.'},
- smith:{n:'فلزکاری',ic:'⚒️',cost:2000,wage:32,out:{metal:2},cities:['sardis'],desc:'روزانه ۲ فلز. دستمزد ۳۲.'},
- dye:{n:'رنگرزی ارغوان',ic:'🐚',cost:2200,wage:7,out:{argh:1},rate:.45,cities:['sur'],desc:'هر ۲ روز حدود ۱ ارغوان از صدف دریایی. دستمزد روزی ۷.'},
- mine:{n:'معدن لاجورد',ic:'💎',cost:2600,wage:6,out:{lapis:1},rate:.4,cities:['bakhtar'],desc:'هر ۵ روز حدود ۲ لاجورد (کند و کم‌عمق). دستمزد روزی ۶.'},
- cedar:{n:'انبار چوب',ic:'🪵',cost:1800,wage:25,out:{cedar:2},cities:['sur'],desc:'روزانه ۲ چوب سدر از کشتی‌های لبنان. دستمزد ۲۵.'},
+ grainfarm:{n:'مزرعه غلات',ic:'🌾',cost:1500,wage:0,crop:'grain',good:'grain',kind:'farm',yield:60,spr:'grainfarm',desc:'هر ۳۰ روز غلات می‌دهد؛ نزدیک فصل درو (تیر) پربارتر و در زمستان کم‌بارتر. قرارداد سهم‌بری (محصول، پرنوسان) یا اجاره ثابت (۲۰۰ دریک).'},
+ datefarm:{n:'نخلستان خرما',ic:'🌴',cost:1500,wage:0,crop:'date',good:'date',kind:'orchard',yield:50,spr:'datefarm',desc:'هر ۳۰ روز خرما می‌دهد؛ برداشت اصلی در مهر. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
+ herd:{n:'چراگاه گوسفند',ic:'🐑',cost:1500,wage:0,crop:'wool',good:'wool',kind:'herd',yield:36,spr:'herd',desc:'هر ۳۰ روز پشم می‌دهد؛ در فصل پشم‌چینی (اردیبهشت) بیشتر. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
+ saffron:{n:'زعفران‌زار',ic:'🌸',cost:1800,wage:0,crop:'saffron',good:'saffron',kind:'farm',yield:14,spr:'saffron',desc:'هر ۳۰ روز زعفران می‌دهد؛ برداشت اصلی گل زعفران در آبان است. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
+ nuts:{n:'باغ پسته و بادام',ic:'🌰',cost:1600,wage:0,crop:'nuts',good:'nuts',kind:'orchard',yield:40,spr:'nuts',desc:'هر ۳۰ روز خشکبار می‌دهد؛ برداشت در شهریور. قرارداد سهم‌بری یا اجاره ثابت (۲۰۰ دریک).'},
+ farm:{hide:1,n:'مزرعه / چراگاه',ic:'🌾',cost:1500,wage:0,kind:'farm',yield:60,desc:'هر ۳۰ روز محصول اصلی شهر را می‌دهد. قرارداد سهم‌بری (محصول، پرنوسان) یا اجاره ثابت (۲۰۰ دریک نقد).'},
+ winery:{n:'تاکستان و شراب‌سازی',ic:'🍇',cost:1500,wage:20,out:{wine:2},good:'wine',kind:'orchard',desc:'روزانه ۲ شراب به انبار این شهر. دستمزد ۲۰.'},
+ loom:{n:'کارگاه زربافت',ic:'🧵',cost:1200,wage:15,in:{wool:8},out:{brocade:3},good:'brocade',kind:'workshop',desc:'روزانه ۸ پشم از انبار همین شهر را به ۳ زربافت تبدیل می‌کند. دستمزد روزی ۱۵.'},
+ smith:{n:'فلزکاری',ic:'⚒️',cost:2000,wage:32,out:{metal:2},good:'metal',kind:'workshop',desc:'روزانه ۲ فلز. دستمزد ۳۲.'},
+ dye:{n:'رنگرزی ارغوان',ic:'🐚',cost:2200,wage:7,out:{argh:1},rate:.45,good:'argh',kind:'workshop',desc:'هر ۲ روز حدود ۱ ارغوان از صدف دریایی. دستمزد روزی ۷.'},
+ cedar:{n:'انبار چوب',ic:'🪵',cost:1800,wage:25,out:{cedar:2},good:'cedar',kind:'workshop',desc:'روزانه ۲ چوب سدر از کشتی‌های لبنان. دستمزد ۲۵.'},
+ glass:{n:'کارگاه آبگینه‌گری',ic:'🏺',cost:2000,wage:18,out:{glass:1},good:'glass',kind:'workshop',spr:'glass',desc:'روزانه ۱ آبگینه از ماسه‌ی رود و خاکستر گیاهی. دستمزد ۱۸.'},
+ silk:{n:'نوغان‌داری و ابریشم‌بافی',ic:'🐛',cost:2400,wage:20,out:{silk:1},rate:.6,good:'silk',kind:'workshop',spr:'silk',desc:'تقریباً هر دو روز یک حریر از پیله‌ی کرم ابریشم و برگ توت. دستمزد ۲۰.'},
+ mine:{n:'معدن لاجورد',ic:'💎',cost:2600,wage:6,out:{lapis:1},rate:.4,good:'lapis',kind:'mine',desc:'هر ۵ روز حدود ۲ لاجورد (کند و کم‌عمق). دستمزد روزی ۶.'},
  store:{n:'انبار بزرگ',ic:'🏚️',cost:1500,wage:0,cap:300,desc:'ظرفیت انبار این شهر را ۳۰۰ بار بیشتر می‌کند.'}};
+/* ارتقا: سه مرحله کارگر تازه (دستمزد روزانه بیشتر) و سه مرحله ابزار بهتر (یک‌بار پرداخت) */
+const WKN={farm:'دهقان',orchard:'باغبان',herd:'چوپان',workshop:'استادکار',mine:'معدنچی'},WKW={farm:3,orchard:3,herd:2,workshop:6,mine:5};
+const TOOLN={farm:['داس و خیش آهنی','گاو کاری و خیش سنگین','کاریز و جوی‌های تازه'],orchard:['ابزار هرس و پیوند','آبیاری با کاریز','نهال‌های پیوندی بهتر'],herd:['آغل تازه','سگ گله و چراگاه بیشتر','قوچ نژاد بهتر'],workshop:['ابزار آهنی تازه','دستگاه و کوره‌ی بزرگ‌تر','شاگردخانه و کارگاه دوم'],mine:['کلنگ و پتک آهنی','تونل و چوب‌بست تازه','آسیاب سنگ‌شکن']};
+const UP_MAX=3,plotMult=pl=>(1+.35*(pl.w||0))*(1+.25*(pl.tl||0));
+const upCost=(c,pl,k)=>{const lv=(k=='w'?pl.w:pl.tl)||0;return Math.round(PT[pl.t].cost*(HK[c]||1)*(k=='w'?.2:.35)*(lv+1))};
 const BIZ={susa:['آسیاب شاهی','🌾'],babel:['کارگاه خرماپزی','🌴'],sur:['کارگاه ارغوان','🐚'],parsa:['تاکستان دربار','🍇'],sardis:['زرگرخانه پکتولوس','⚒️'],bakhtar:['معدن کوهستان','💎']};
+/* نیایشگاه هر شهر: شهرهای پارسی آتشکده و موبد دارند؛ کاهن فقط در بابل است */
+const FIRE=['susa','parsa','bakhtar'];
+const shrine=c=>FIRE.includes(c)?'آتشکده‌ی '+C[c].n:c=='babel'?'معبد اساگیلا':c=='sur'?'معبد ملقارت':c=='sardis'?'معبد آرتمیس':'معبد '+C[c].n;
+const shrineKind=c=>FIRE.includes(c)?'آتشکده':'معبد';
+const clergyHead=c=>FIRE.includes(c)?'موبد موبدان':c=='babel'?'کاهن بزرگ اساگیلا':'متولی معبد';
 const BOSS={gov:['دیوان ساتراپ','🏛️'],temple:['خزانه معبد','⚖️'],free:['شورای بازرگانان','🤝']};
 const farmGood=c=>['grain','date','wine','wool'].find(g=>C[c].p.includes(g))||'grain';
 const newProps=(c,home)=>({house:true,wh:{},whCap:home?WHCAP:200,plots:[null,null,null,null,null,null],shares:0});
@@ -261,27 +303,38 @@ const MN=['فروردین','اردیبهشت','خرداد','تیر','مرداد'
 const doyOf=d=>((d-1)%365+365)%365;
 function dateParts(d=S.day){let r=doyOf(d),m=0;while(r>=ML[m]){r-=ML[m];m++}return{m,d:r+1,y:Math.floor((d-1)/365)+1}}
 function dateStr(d=S.day){const p=dateParts(d);return f(p.d)+' '+MN[p.m]}
-const SEAS_P={grain:[262,.12],date:[22,.12],wool:[212,.1],wine:[8,.08],silk:[300,.1],saffron:[290,.12],nuts:[280,.1]};
-function seasonF(g,d=S.day){const p=SEAS_P[g];return p?1+p[1]*Math.cos(2*Math.PI*(doyOf(d)-p[0])/365):1}
-function seasonTag(g){const v=seasonF(g);return v<.95?'<i class="tg tp">فصل ارزانی</i>':v>1.07?'<i class="tg td">فصل کم‌یابی</i>':''}
+/* فصل برداشت هر کالا: [روز سال در اوج برداشت، شدت]. سر برداشت ارزان و شش ماه بعد گران؛ در شهر تولیدکننده شدیدتر.
+   درو غلات تیر، پشم‌چینی اردیبهشت، پیله‌ی ابریشم خرداد، خشکبار شهریور، انگور و خرما مهر، گل زعفران آبان؛ چوب سدر در تابستان دریا آرام است */
+const HARV={grain:[100,.14],wool:[45,.10],silk:[75,.10],nuts:[170,.12],wine:[190,.10],date:[200,.14],saffron:[230,.22],cedar:[120,.08]};
+const harvCos=(g,d=S.day)=>{const h=HARV[g];return h?Math.cos(2*Math.PI*(doyOf(d)-h[0])/365):0};
+function seasonF(g,d=S.day,c){const h=HARV[g];if(!h)return 1;return 1-h[1]*(c&&C[c].p.includes(g)?1.3:1)*harvCos(g,d)}
+/* جشن‌ها: در جشن هر شهر و در نوروز کالاهای جشن گران‌تر است */
+const FESTG=['wine','date','nuts','saffron','silk','brocade','argh'];
+function festF(c,g){if(!FESTG.includes(g))return 1;if(S.ev&&S.ev.some(e=>e.c==c&&e.type=='feast'&&S.day<=e.end))return 1.25;return holiday()?1.15:1}
+function seasonTag(g,c){const v=seasonF(g,S.day,c);return(festF(c,g)>1?'<i class="tg td">'+(holiday()?'نوروز':'جشن')+'</i>':'')+(v<.93?'<i class="tg tp">فصل برداشت</i>':v>1.08?'<i class="tg td">فصل کم‌یابی</i>':'')}
 function seasonName(d=S.day){const m=dateParts(d).m;return m<3?'بهار':m<6?'تابستان':m<9?'پاییز':'زمستان'}
 const CAL=[[0,'feast','جشن نوروز','parsa',13],[0,'feast','نوروز در شوش','susa',13],[3,'alms','آکیتو، سال‌نو بابلی','babel',12],[105,'feast','جشن تیرگان','susa',5],[201,'feast','جشن مهرگان','parsa',6],[275,'feast','شب یلدا','susa',3],[315,'feast','جشن سده','parsa',3],[362,'feast','چهارشنبه‌سوری','susa',3]];
 function mkFeast(c,name,dur){const pool=['wine','date','silk','grain','argh','wool','saffron','glass','nuts'].filter(g=>!C[c].p.includes(g)),gs=[];while(gs.length<2){const g=pick(pool);if(!gs.includes(g))gs.push(g)}
  return{id:S.nextEv++,c,start:S.day,end:S.day+dur,type:'feast',name,req:gs.map(g=>({g,q:8+4*Math.floor(Math.random()*3),got:0})),mult:+(1.3+Math.random()*.15).toFixed(2)}}
-function calTick(){const k=doyOf(S.day);CAL.forEach(([d,type,name,c,dur])=>{if(d!=k||!S.home||S.ev.some(e=>e.name==name&&e.end>S.day))return;
+function calTick(){const k=doyOf(S.day);
+ if(k==0&&S.home){const y=dateParts().y;if(S.giftY!=y){S.giftY=y;mxInit();S.mt.gold+=1;log('👑 هدیه‌ی نوروزی شاه: یک سکه‌ی طلا (۱ مثقال) به خزانه‌ی شما رسید.');if(S.day>1)setTimeout(()=>pop('👑 سکه‌ی طلای نوروزی شاه رسید'),1800)}}CAL.forEach(([d,type,name,c,dur])=>{if(d!=k||!S.home||S.ev.some(e=>e.name==name&&e.end>S.day))return;
   const e=type=='feast'?mkFeast(c,name,dur):{id:S.nextEv++,c,start:S.day,end:S.day+dur,type:'alms',name,don:0};S.ev.push(e);log((type=='feast'?'🎉 ':'🕌 ')+name+' در '+C[c].n+' آغاز شد؛ '+f(dur)+' روز مهلت دارید.');if(c==S.home||k==0)pop((type=='feast'?'🎉 ':'🕌 ')+name+' مبارک!')})}
 function eq(c,g){return Math.round((C[c].p.includes(g)?360:C[c].d.includes(g)?60:180)*SC[g])}
-function price(c,g){const m=(S.mod[g]&&(S.mod[g].c==c||S.mod[g].c=='all')?S.mod[g].f:1)*seasonF(g);
+function price(c,g){const m=(S.mod[g]&&(S.mod[g].c==c||S.mod[g].c=='all')?S.mod[g].f:1)*seasonF(g,S.day,c)*festF(c,g)*((DISTF[c]&&DISTF[c][g])||1);
  return Math.max(1,Math.round(G[g][1]*m*(PM[c]||1)*Math.min(2.2,Math.max(.5,Math.pow(180*SC[g]/Math.max(10,S.st[c][g]),.45)))))}
 /* قیمت خرید از بازار ۷٪ بالاتر و فروش به بازار ۷٪ پایین‌تر از قیمت میانی است؛ پس خرید و فروش هم‌زمان در یک شهر سود ندارد */
 /* رژیم شهرها: ضریب قیمت زمین و خانه، نوسان بازار و ضریب قیمت‌ها. شهرهای مرکز دولتی و باثبات‌اند؛ شهرهای دور آزادتر، پرنوسان‌تر و گران‌ترند */
 const HK={babel:.7,parsa:1.15,susa:1,bakhtar:1.2,sardis:1.4,sur:1.6},VOL={babel:.7,parsa:.7,susa:.7,bakhtar:1.3,sardis:1.7,sur:2.2},PM={bakhtar:1.05,sardis:1.08,sur:1.12};
+const FOR=c=>!!(C[c]&&C[c].f),srate=()=>(S.mx||MX0).s;
+const canPay=(c,p)=>FOR(c)?(S.mt.silver*srate()>=p-1e-9):S.gold>=p;
+const payM=(c,p)=>{if(FOR(c))S.mt.silver-=p/srate();else S.gold-=p};
+const money=(c,v)=>FOR(c)?f1(v/srate())+' مثقال نقره':f(v)+' دریک';
 const bp=(c,g)=>Math.max(1,Math.ceil(price(c,g)*1.07)),sp=(c,g)=>Math.max(1,Math.floor(price(c,g)*.93));
-function newCar(id){return{id,name:'کاروان شتر '+id.toLocaleString(NL),at:S.home,cargo:{},route:[],ri:0,lv:0,up:S.day}}
+function newCar(id){return{id,name:'کاروان شتر '+id.toLocaleString(NL),at:S.home,cargo:{},lv:0,up:S.day}}
 function init(home){
  S={v:5,eqv:2,ev:[],out:[],perk:{},nextEv:1,sheet:false,day:1,acc:0,speed:1,gold:1000,home:null,st:{},seen:{},mod:{},wh:{},props:{},selCity:'susa',selCar:1,view:'world',tab:'market',qty:10,tgt:'wh',
   cars:[],nextCar:2,guard:false,news:[],won:0,tut:1,loans:[],nextLoan:1,silver:0,rate:1,deposit:0,rep:0,order:null,
-  trades:[],pg:{},led:{buy:0,sell:0,tax:0,freight:0,wage:0,tribute:0,fine:0,fee:0,interest:0,idle:0,robbed:0,invest:0}};
+  mt:{gold:0,silver:0},mx:{g:120,s:8,tg:0,ts:0,hg:[],hs:[]},lic:0,agents:[],ms:[],trades:[],pg:{},led:{buy:0,sell:0,tax:0,freight:0,wage:0,tribute:0,fine:0,fee:0,interest:0,idle:0,robbed:0,invest:0}};
  ids.forEach(c=>{S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))});
  ids.forEach(c=>see(c));
  if(home)setHome(home);
@@ -327,11 +380,11 @@ function dailyGift(){const k=K(),d=new Date(),t=d.getFullYear()+'-'+d.getMonth()
 function trade(t,c,g,q,total,tax,profit){AU.play('coin');S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?' · معامله‌ی درخشان!':''));goalCheck()}}}
 function buy(g,n){const t=tradeTarget();if(!t)return;const c=S.selCity;
  n=Math.min(n,t.cap-load(t.store),Math.floor(S.st[c][g]));let k=0,cost=0;
- while(k<n){const p=bp(c,g);if(S.gold<p)break;S.gold-=p;S.st[c][g]-=1;cost+=p;k++}
+ if(FOR(c)&&!S.lic)return;while(k<n){const p=bp(c,g);if(!canPay(c,p))break;payM(c,p);S.st[c][g]-=1;cost+=p;k++}
  if(!k)return;add(t.store,g,k,cost/k);S.led.buy+=cost;trade('buy',c,g,k,cost,0,0);see(c);render()}
 function sell(g,n){const t=tradeTarget();if(!t||!t.store[g])return;const c=S.selCity;n=Math.min(n,t.store[g].q);if(n<=0)return;
  let rev=0;for(let i=0;i<n;i++){rev+=sp(c,g);S.st[c][g]+=1}
- const tax=Math.round(rev*taxOf(c)),basis=t.store[g].c*n;S.gold+=rev-tax;S.led.sell+=rev;S.led.tax+=tax;
+ const tax=Math.round(rev*taxOf(c)),basis=t.store[g].c*n;if(FOR(c)){if(!S.lic)return;S.mt.silver+=(rev-tax)/srate()}else S.gold+=rev-tax;S.led.sell+=rev;S.led.tax+=tax;
  trade('sell',c,g,n,rev,tax,rev-tax-basis);rem(t.store,g,n);see(c);render()}
 /* ===== بورس کاروانسرا ===== */
 const TRD=[['بهرام سغدی',['wool']],['هیدارنس بابلی',['grain']],['آریامن لیدیایی',['wine']],['تیرداد ماد',['saffron']],['نیکاندر یونانی',['wine']],['شمشای سوری',['cedar']],['ارتخشت پارسی',['metal']],['مهرپاد باختری',['lapis']],['بغیا',['wool']],['ایلی‌ملکو فنیقی',['argh','glass']],['دادارشیش',['grain']],['زروان کرمانی',['date']],['اسپنتا',['nuts']],['کامبوجیه نخجیر',['wine']],['باروخ بابلی',['metal']],['اوخشت',['wool']],['سیاوش سکایی',['grain']],['تمیریس',['silk']],['ارشام آرامی',GN],['گاومات کرد',['metal','cedar']]];
@@ -352,6 +405,8 @@ function setBq(c,i,v){BQ[c+i]=Math.max(1,Math.min(9999,parseInt(String(v).replac
 /* تصویر کالاها فقط در assets/ui/goods هست؛ بقیه (کاهن، کاروان، شهر...) در assets/ui/v6 */
 const GOODIMG=['argh','brocade','cedar','cloth','date','glass','grain','lapis','metal','nuts','saffron','silk','wine','wool'];
 const artUrl=n=>{if(n=='purple')n='argh';return GOODIMG.includes(n)?'assets/ui/goods/'+n+'.webp':'assets/ui/v6/'+n+'.webp'};
+/* آیکون هر شهر همان نقاشی‌اش روی نقشه‌ی جهان است (assets/ui/cityicon، بریده از world-v6) */
+const cicon=c=>'assets/ui/cityicon/'+c+'.webp';
 const gart=g=>g?`<img class="ga" src="${artUrl(g)}" alt="" loading="lazy">`:'<span class="ga"></span>';
 function bourseActions(){const c=S.selCity,car=csCar(c);return car&&car.hold&&car.rest&&car.rest.length?`<button onclick="resume(S.cars.find(x=>x.id==${car.id}))" style="width:100%">ادامه‌ی مسیر به ${C[car.fin].n}</button>`:''}
 function bourseHTML(){const c=S.selCity,car=csCar(c),b=bourseOf(c),nx=10-(S.day-b.d);
@@ -369,7 +424,7 @@ function loadCar(g,n){const car=selC();if(!car||!car.at)return;const W=whOf(car.
  n=Math.min(n,W[g].q,carCap(car)-load(car.cargo));if(n<=0)return;const c=W[g].c;rem(W,g,n);add(car.cargo,g,n,c);render()}
 function unloadCar(g,n){const car=selC();if(!car||!car.at||!car.cargo[g])return;const W=whOf(car.at);if(!W)return;
  n=Math.min(n,car.cargo[g].q,whCap(car.at)-load(W));if(n<=0)return;const c=car.cargo[g].c;rem(car.cargo,g,n);add(W,g,n,c);render()}
-function dispatch(){const car=selC();if(!car||!car.at||!car.dest||car.dest==car.at||car.auto)return;
+function dispatch(){const car=selC();if(!car||!car.at||!car.dest||car.dest==car.at||car.agent)return;
  log(car.name+' از '+C[car.at].n+' به '+C[car.dest].n+' حرکت کرد'+(load(car.cargo)?' با '+f(load(car.cargo))+' بار.':'.'));
  depart(car,car.dest);S.view='world';S.sheet=false;render()}
 function depart(car,to){if(car.rent>S.day){pop('🐪 این کاروان تا روز '+f(car.rent)+' در خدمت دربار است');return}const P=pathOf(car.at,to).slice(1);car.fin=to;car.rest=P.slice(1);car.hold=false;car.from=car.at;car.to=P[0];car.at=null;car.prog=0;car.tot=dist0(car.from,car.to)}
@@ -379,29 +434,9 @@ function arrive(car){const to=car.to;car.at=to;delete car.to;
  if(load(car.cargo)>0&&Math.random()<risk){const pct=.15+Math.random()*.2;let lost=0;
   Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log('راهزنان به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!')}
  log(car.name+' به '+C[to].n+' رسید.');see(to);
- if(car.rest&&car.rest.length){car.hold=true;car.holdDay=S.day;log(car.name+' در '+C[to].n+' استراحت می‌کند؛ هر وقت خواستید ادامه‌ی مسیر را بزنید.');if(!car.auto){S.selCity=to;S.selCar=car.id}render();return}
+ if(car.rest&&car.rest.length){car.hold=true;car.holdDay=S.day;log(car.name+' در '+C[to].n+' استراحت می‌کند'+(car.agent?'.':'؛ هر وقت خواستید ادامه‌ی مسیر را بزنید.'));if(!car.agent){S.selCity=to;S.selCar=car.id}render();return}
  delete car.rest;delete car.fin;
- if(car.auto)routeNext(car);else{S.selCity=to;S.selCar=car.id}render()}
-function doOrders(car,st){
- if(st.c==S.home||(st.deliver&&whOf(st.c))){const W=whOf(st.c);Object.keys(car.cargo).forEach(g=>add(W,g,car.cargo[g].q,car.cargo[g].c));car.cargo={}}
- else if(st.sell&&load(car.cargo)>0){const tax=taxOf(st.c);let rev=0,basis=0;Object.keys(car.cargo).forEach(g=>{const q=car.cargo[g].q;let r=0;for(let i=0;i<q;i++){r+=sp(st.c,g);S.st[st.c][g]+=1}
-  const t=Math.round(r*tax);S.led.sell+=r;S.led.tax+=t;trade('sell',st.c,g,q,r,t,r-t-car.cargo[g].c*q);rev+=r-t});S.gold+=rev;log(car.name+' در '+C[st.c].n+' بار را فروخت: '+f(rev)+' دریک.');car.cargo={}}
- if(st.buy){const c=st.c;let k=0,cost=0;const n=Math.min(carCap(car)-load(car.cargo),Math.floor(S.st[c][st.buy]));
-  while(k<n){const p=bp(c,st.buy);if(S.gold<p)break;S.gold-=p;S.st[c][st.buy]-=1;cost+=p;k++}
-  if(k){add(car.cargo,st.buy,k,cost/k);S.led.buy+=cost;trade('buy',c,st.buy,k,cost,0,0);log(car.name+' '+f(k)+' بار '+G[st.buy][0]+' در '+C[c].n+' خرید.')}}
- see(st.c)}
-function routeNext(car){const R=car.route;if(R.length<2){car.auto=false;return}
- let st=R[car.ri%R.length];
- if(car.at==st.c){doOrders(car,st);car.ri=(car.ri+1)%R.length;st=R[car.ri]}
- if(st.c==car.at){car.auto=false;return}
- depart(car,st.c)}
-function addStop(c){if(locked(c)||C[c].k)return;const k=selC();if(k){k.route.push({c,buy:'',sell:true});render()}}
-function delStop(i){const k=selC();k.route.splice(i,1);k.ri=0;render()}
-function setBuy(i,g){selC().route[i].buy=g}
-function toggleSell(i){const r=selC().route[i];r.sell=!r.sell}
-function clearRoute(){const k=selC();k.route=[];k.auto=false;render()}
-function startRoute(){const k=selC();if(!k||!k.at||k.route.length<2)return;k.auto=true;k.ri=0;routeNext(k);render()}
-function stopRoute(){selC().auto=false;render()}
+ if(car.agent){const a=agOf(car.agent);if(a&&a.on)agentAct(a,car)}else{S.selCity=to;S.selCar=car.id}render()}
 function ask(title,text,opts){S.choice={title,text,opts:opts.map(o=>o.t)};S._fns=opts.map(o=>o.fn);render()}
 function choose(i){const fn=S._fns&&S._fns[i];S.choice=null;S._fns=null;if(fn)fn();render()}
 const anyCar=()=>S.cars.find(c=>c.at&&c.at!=S.home&&load(c.cargo)>0)||S.cars.find(c=>c.at);
@@ -440,45 +475,47 @@ function event(){const r=Math.random(),pick=a=>a[Math.floor(Math.random()*a.leng
   ()=>{const g=pick(GN);if(!S.wh[g]||S.wh[g].q<10)return;const q=Math.min(S.wh[g].q,10+Math.floor(Math.random()*10)),p=Math.round(G[g][1]*1.6);
    ask('خریدار دربار','کاتب دربار شوش برای جشن فوری '+f(q)+' بار '+G[g][0]+' از انبار شما می‌خواهد، هر بار '+f(p)+' دریک، بدون عوارض.',[
     {t:'می‌فروشم ('+f(p*q)+')',fn:()=>{if(!S.wh[g]||S.wh[g].q<q){log('کالای کافی در انبار نماند؛ دربار از کس دیگری خرید.');return}const bc=S.wh[g].c;rem(S.wh,g,q);S.gold+=p*q;S.led.sell+=p*q;trade('sell','susa',g,q,p*q,0,(p-bc)*q);S.rep=Math.min(6,S.rep+1);log('دربار خرید؛ اعتبار شما بالا رفت.')}},{t:'نه',fn:()=>{}}])},
-  ()=>{const car=S.cars.find(c=>c.at==S.home&&!c.auto);if(!car)return;ask('زائر پارسه','گروهی زائر می‌خواهند با کاروان شما به پارسه بروند و ۱۵۰ دریک کرایه می‌دهند. باید همین حالا به پارسه بروید.',[
+  ()=>{const car=S.cars.find(c=>c.at==S.home&&!c.agent);if(!car)return;ask('زائر پارسه','گروهی زائر می‌خواهند با کاروان شما به پارسه بروند و ۱۵۰ دریک کرایه می‌دهند. باید همین حالا به پارسه بروید.',[
     {t:'می‌برم (۱۵۰ دریک)',fn:()=>{S.gold+=150;S.selCar=car.id;car.dest='parsa';dispatch()}},{t:'نه',fn:()=>{}}])}
  ];
  pick(E)()}
-function dayTick(){S.day++;calTick();S.cars.forEach(c=>{if(c.at&&c.hold&&c.auto&&S.day>(c.holdDay||0))resume(c)});
+function dayTick(){S.day++;calTick();S.cars.forEach(c=>{const a=c.agent&&agOf(c.agent);if(c.at&&c.hold&&a&&a.on&&S.day>(c.holdDay||0))resume(c)});
  ids.forEach(c=>GN.forEach(g=>{S.st[c][g]=Math.max(0,S.st[c][g]+(eq(c,g)-S.st[c][g])*.07+(Math.random()-.5)*2.4*SC[g]*(VOL[c]||1.4))}));
  Object.keys(S.mod).forEach(g=>{if(--S.mod[g].t<=0)delete S.mod[g]});
  ids.forEach(c=>{if(canTrade(c))see(c)});
  const nf=K().nofee>S.day;S.cars.forEach(c=>{if(!c.at&&!nf){S.gold-=2;const L=load(c.cargo);if(L>0){S.led.freight+=2;Object.keys(c.cargo).forEach(g=>c.cargo[g].c+=2/L)}else S.led.idle+=2}});
  produce();
  evTick();
+ agentsTick();
+ msTick();
  loanTick();
- S.rate=Math.min(1.3,Math.max(.8,S.rate+(1-S.rate)*.04+(Math.random()-.5)*.04));
+ mxTick();
  if(S.day%30==0&&S.deposit>0&&!(K().nofee>S.day)){const fee=Math.round(S.deposit*.003);S.deposit-=fee;S.led.fee+=fee;log('کارمزد نگهداری سپرده معبد: '+f(fee)+' دریک.')}
  if(S.day%30==0){
   if(S.props.babel){const W=S.props.babel.wh,fr=Math.max(0,whCap('babel')-load(W)),a=Math.min(14,fr);if(a>0){add(W,'grain',a,0);const b=Math.min(8,Math.max(0,fr-a));if(b>0)add(W,'date',b,0);log('🛕 کاهنان اساگیلا سهم شما را از توزیع رایگان تولیدات بابل دادند: '+f(a)+' بار غلات'+(b>0?' و '+f(b)+' بار خرما':'')+' در انبارتان.')}}
   if(S.ship&&S.ship.n>0){const r=Math.random();if(r<.06){S.ship.n--;log('⚓ یکی از کشتی‌های شرکت صور غرق شد؛ یک سهم کشتیرانی را از دست دادید.')}else{const d=Math.round(S.ship.n*900*(.07+Math.random()*.1));S.gold+=d;S.led.inc=(S.led.inc||0)+d;log('⚓ سود سهام کشتیرانی صور: '+f(d)+' دریک.')}}
   if(S.cst>0){const r=-.05+Math.random()*.24,d=Math.round(S.cst*r);S.cst+=d;log('🤝 سهم شما از معاملات بزرگ شورای بازرگانان: '+(d>=0?'سود ':'زیان ')+f(Math.abs(d))+' دریک.')}}
  if(S.day%90==0&&holiday())log('🌷 خراج این دوره به مناسبت تعطیلات نوروز بخشوده شد.');else if(S.day%90==0){const x=Math.round(Math.max(0,grossWorth()-5000)*.015);payOrSeize(x);S.led.tribute+=x;log('خراج ساتراپی: '+f(x)+' دریک پرداخت شد.')}
- if(S.order&&S.day>S.order.due){log('فرمان شاه را به‌موقع تحویل ندادید؛ اعتبارتان کم شد.');S.order=null}
- if(!S.order&&S.day%20==0){const g=GN[Math.floor(Math.random()*GN.length)];S.order={g,q:10+5*Math.floor(Math.random()*3),due:S.day+40,price:Math.round(G[g][1]*1.4)};log('فرمان شاه: '+S.order.q+' بار '+G[g][0]+' به انبار '+C[S.home].n+' تا روز '+S.order.due+'.')}
  if(!S.choice&&Math.random()<.12)event();
  if(RANKS[S.won+1]&&netWorth()>=RANKS[S.won+1][1]){S.won++;const rw=15*S.won;K().free=Math.max(K().free||0,S.day)+rw;log('ارتقا! اکنون «'+RANKS[S.won][0]+'» هستید؛ '+f(rw)+' روز بخشودگی عوارض.');pop('🎖 ارتقا به «'+RANKS[S.won][0]+'» · '+f(rw)+' روز بخشودگی')}
  goalCheck();save();render()}
+/* محصول مزرعه و باغ نزدیک فصل برداشت بیشتر است (۰٫۴ تا ۱٫۶ برابر) */
+const harvF=g=>HARV[g]?Math.max(.4,1+.6*harvCos(g)):1;
 function produce(){ids.forEach(c=>{const P=S.props[c];if(!P)return;
- P.plots.forEach(pl=>{if(!pl)return;const T=PT[pl.t];
-  if(T.wage){S.gold-=T.wage;S.led.wage+=T.wage}
-  if(T.out){if(C[c].z=='temple'&&S.day%4==0)return;if(T.rate){pl.acc=(pl.acc||0)+T.rate;if(pl.acc<1)return;pl.acc-=1}const k=(pl.t=='loom'&&S.loomBoost&&S.day<S.loomBoost)?2:1;
-   for(let i=0;i<k;i++){let ok=true;Object.keys(T.in||{}).forEach(g=>{if(!P.wh[g]||P.wh[g].q<T.in[g])ok=false});if(!ok)break;
+ P.plots.forEach(pl=>{if(!pl)return;const T=PT[pl.t];if(!T)return;const crop=T.crop||(pl.t=='farm'?farmGood(c):null),rent=!!crop&&pl.mode=='rent',k=rent?1+.25*(pl.tl||0):plotMult(pl);
+  const wage=(T.wage||0)+(rent?0:(pl.w||0)*(WKW[T.kind]||0));if(wage){S.gold-=wage;S.led.wage+=wage}
+  if(T.out){if(C[c].z=='temple'&&S.day%4==0)return;pl.acc=Math.min(4,(pl.acc||0)+(T.rate||1)*k*((pl.t=='loom'&&S.loomBoost&&S.day<S.loomBoost)?2:1));
+   while(pl.acc>=1){if(Object.keys(T.in||{}).some(g=>!P.wh[g]||P.wh[g].q<T.in[g]))break;
     if(load(P.wh)>=whCap(c)){if(S.day%10==0)log('انبار '+C[c].n+' پر است؛ کارگاه تولید نمی‌کند.');break}
-    let cost=T.wage;Object.keys(T.in||{}).forEach(g=>{cost+=P.wh[g].c*T.in[g];rem(P.wh,g,T.in[g])});
+    pl.acc-=1;let cost=wage/Math.max(1,(T.rate||1)*k);Object.keys(T.in||{}).forEach(g=>{cost+=P.wh[g].c*T.in[g];rem(P.wh,g,T.in[g])});
     const units=Object.values(T.out).reduce((a,b)=>a+b,0);Object.keys(T.out).forEach(g=>add(P.wh,g,T.out[g],cost/units))}}
-  if((pl.t=='farm'||T.crop)&&S.day%30==0){const g=T.crop||farmGood(c);if(pl.mode=='rent'){S.gold+=200;log('اجاره مزرعه '+C[c].n+': ۲۰۰ دریک.')}
-   else{let y=Math.round(60*(0.6+Math.random()*1.0));if(C[c].z=='temple')y=Math.round(y*.75);y=Math.min(y,Math.max(0,whCap(c)-load(P.wh)));add(P.wh,g,y,G[g][1]*.3);log('سهم‌بری مزرعه '+C[c].n+': '+f(y)+' بار '+G[g][0]+'.')}}});
+  if(crop&&S.day%30==0){if(rent){const r=Math.round(200*k);S.gold+=r;log('اجاره '+T.n+' '+C[c].n+': '+f(r)+' دریک.')}
+   else{let y=Math.round((T.yield||60)*(0.6+Math.random())*k*harvF(crop));if(C[c].z=='temple')y=Math.round(y*.75);y=Math.min(y,Math.max(0,whCap(c)-load(P.wh)));if(y>0)add(P.wh,crop,y,G[crop][1]*.3);log('برداشت '+T.n+' '+C[c].n+': '+f(y)+' بار '+G[crop][0]+'.')}}});
  if(P.shares&&S.day%30==0){const r=Math.random();let d=Math.round(P.shares*1000*(0.02+r*0.04));if(r<.05){d=-Math.round(P.shares*1000*.1);log(BIZ[c][0]+' ماه بدی داشت: '+f(-d)+' دریک زیان سهم شما.')}else log('سود سهم '+BIZ[c][0]+': '+f(d)+' دریک.');S.gold+=d}})}
 function step(d){d=Math.min(d,.5);S.cars.forEach(c=>{if(!c.at){c.prog+=d*carSpd(c);if(c.prog>=c.tot)arrive(c)}});S.acc+=d;while(S.acc>=1){S.acc-=1;dayTick()}}
 function netWorth(){return grossWorth()-debts()}
 function invCost(){let w=0;Object.values(S.props).forEach(P=>Object.keys(P.wh).forEach(g=>w+=P.wh[g].q*P.wh[g].c));S.cars.forEach(c=>Object.keys(c.cargo).forEach(g=>w+=c.cargo[g].q*c.cargo[g].c));return w}
-function grossWorth(){let w=S.gold+(S.deposit||0)+(S.silver||0)*(S.rate||1);Object.values(S.props).forEach(P=>{Object.keys(P.wh).forEach(g=>w+=P.wh[g].q*G[g][1]);w+=P.shares*800});(S.out||[]).forEach(o=>w+=o.amt);
+function grossWorth(){let w=S.gold+(S.deposit||0)+metalsV();Object.values(S.props).forEach(P=>{Object.keys(P.wh).forEach(g=>w+=P.wh[g].q*G[g][1]);w+=P.shares*800});(S.out||[]).forEach(o=>w+=o.amt);
  S.cars.forEach(c=>Object.keys(c.cargo).forEach(g=>w+=c.cargo[g].q*G[g][1]));return w}
 function curOwed(l){const late=Math.pow(1.05,l.late||0);
  if(l.fixed)return Math.round(l.fixed*late);if(l.kind=='temple')return Math.round(l.amt*1.05*late);
@@ -490,8 +527,8 @@ function overdue(){return(S.loans||[]).some(l=>l.late)}
 function lim(){return Math.max(1000,Math.round(grossWorth()*(.5+.05*Math.min(6,S.rep||0))))}
 function principal(){return(S.loans||[]).reduce((a,l)=>a+l.amt,0)}
 function takeLoan(kind,amt){if(overdue()||principal()+amt>lim())return;
- const l={id:S.nextLoan++,kind,amt,start:S.day,due:S.day+(kind=='temple'?60:45),nw0:grossWorth(),late:0};
- S.loans.push(l);S.gold+=amt;log(kind=='temple'?'وام '+f(amt)+' دریک از خزانه معبد گرفتید (سررسید ۶۰ روز).':'قرارداد هرّانو با خاندان بازرگان: '+f(amt)+' دریک سرمایه (۴۵ روز).');render()}
+ const lc=S.view=='city'?S.selCity:S.home,l={id:S.nextLoan++,kind,amt,c:lc,start:S.day,due:S.day+(kind=='temple'?60:45),nw0:grossWorth(),late:0};
+ S.loans.push(l);S.gold+=amt;log(kind=='temple'?'وام '+f(amt)+' دریک از خزانه‌ی '+shrine(lc)+' گرفتید (سررسید ۶۰ روز).':'قرارداد هرّانو با خاندان بازرگان: '+f(amt)+' دریک سرمایه (۴۵ روز).');render()}
 function repay(id){const l=S.loans.find(x=>x.id==id);if(!l)return;const o=curOwed(l);if(S.gold<o)return;S.gold-=o;S.led.interest+=o-l.amt;if(!l.late)S.rep=Math.min(6,S.rep+1);S.loans=S.loans.filter(x=>x.id!=id);log('بدهی '+f(o)+' دریک پرداخت شد.');render()}
 function loanTick(){(S.loans||[]).slice().forEach(l=>{if(S.day<l.due)return;let o=curOwed(l);
  if(S.gold<o){Object.keys(S.wh).forEach(g=>{while(S.gold<o&&S.wh[g]){const q=Math.min(S.wh[g].q,10);S.gold+=Math.round(q*G[g][1]*.7);rem(S.wh,g,q);log('طلبکار '+q+' بار '+G[g][0]+' را از انبار شما برداشت.')}})}
@@ -500,18 +537,23 @@ function loanTick(){(S.loans||[]).slice().forEach(l=>{if(S.day<l.due)return;let 
 function payOrSeize(x){if(S.gold<x){Object.keys(S.wh).forEach(g=>{while(S.gold<x&&S.wh[g]){const q=Math.min(S.wh[g].q,10);S.gold+=Math.round(q*G[g][1]*.7);rem(S.wh,g,q)}})}S.gold-=x}
 function dep(n){n=Math.min(n,Math.floor(S.gold));if(n<=0)return;S.gold-=n;S.deposit+=n;render()}
 function wdr(){S.gold+=S.deposit;S.deposit=0;render()}
-function buySilver(d){d=Math.min(d,Math.floor(S.gold));if(d<=0)return;S.gold-=d;S.silver+=d/S.rate*.98;render()}
-function sellSilver(u){u=Math.min(u,S.silver);if(u<=0)return;S.silver-=u;S.gold+=u*S.rate*.98;render()}
-function deliver(){const o=S.order;if(!o||!S.wh[o.g]||S.wh[o.g].q<o.q)return;rem(S.wh,o.g,o.q);S.gold+=o.price*o.q;S.rep=Math.min(6,S.rep+1);log('فرمان شاه تحویل شد: '+f(o.price*o.q)+' دریک پاداش.');S.order=null;render()}
 function build(k){
  if(k=='guard'&&S.gold>=300&&!S.guard){S.gold-=300;S.led.invest+=300;S.guard=true;log('نگهبان استخدام شد؛ خطر راهزنی ۷۰٪ کمتر.')}
  if(k=='car'&&S.gold>=800){S.gold-=800;S.led.invest+=800;const c=newCar(S.nextCar);c.at=S.selCity;S.cars.push(c);S.selCar=S.nextCar++;log('کاروان تازه در '+C[S.selCity].n+' خریدید.')}
  render()}
 function buyHouse(c){if(S.props[c]||S.gold<houseCost(c)||!carAt(c).length)return;const hc=houseCost(c);S.gold-=hc;S.led.invest+=hc;S.props[c]=newProps(c,false);log('خانه و انبار در '+C[c].n+' خریدید. حالا بدون کاروان هم این‌جا خرید و فروش می‌کنید.');render()}
 function plotCost(c,t){return Math.round(PT[t].cost*(HK[c]||1)*discOf(c))}
-function canBuild(c,t){const T=PT[t];return !T.hide&&(!T.cities||T.cities.includes(c))}
+function canBuild(c,t){const T=PT[t];return !T.hide&&(!T.good||C[c].p.includes(T.good))}
 function buildPlot(c,i,t){const P=S.props[c];if(!P||P.plots[i]||!canBuild(c,t))return;const cost=plotCost(c,t);if(S.gold<cost)return;S.gold-=cost;S.led.invest+=cost;P.plots[i]={t,mode:'share'};log(PT[t].n+' در '+C[c].n+' ساخته شد'+(C[c].z=='gov'?' (با پروانه دیوان).':'.'));S.sheet=false;render()}
 function sellPlot(c,i){const P=S.props[c],pl=P&&P.plots[i];if(!pl)return;const v=Math.round(PT[pl.t].cost*.5);S.gold+=v;P.plots[i]=null;log(PT[pl.t].n+' فروخته شد: '+f(v)+' دریک.');render()}
+function upPlot(c,i,k){const P=S.props[c],pl=P&&P.plots[i],T=pl&&PT[pl.t];if(!T||!T.kind)return;const lv=(k=='w'?pl.w:pl.tl)||0;if(lv>=UP_MAX)return;const x=upCost(c,pl,k);if(S.gold<x)return;
+ S.gold-=x;S.led.invest+=x;if(k=='w')pl.w=lv+1;else pl.tl=lv+1;log(k=='w'?WKN[T.kind]+' تازه برای '+T.n+' '+C[c].n+' استخدام شد.':TOOLN[T.kind][lv]+' برای '+T.n+' '+C[c].n+' خریده شد.');pop('⬆ '+T.n+': توان تولید '+f(Math.round(plotMult(pl)*100))+'٪');render()}
+function upHTML(c,i,pl){const T=PT[pl.t];if(!T.kind)return'';const w=pl.w||0,t=pl.tl||0,k=plotMult(pl),crop=T.crop||(pl.t=='farm'?farmGood(c):null);
+ const est=crop?'حدود '+f((T.yield||60)*1.1*k)+' بار '+G[crop][0]+' در هر برداشت ۳۰ روزه':'حدود '+f1((T.rate||1)*k*Object.values(T.out).reduce((a,b)=>a+b,0))+' '+G[Object.keys(T.out)[0]][0]+' در روز',
+  cw=upCost(c,pl,'w'),ct=upCost(c,pl,'t');
+ return`<h2>ارتقا و بهره‌وری</h2><div class="tiles"><div><span class="m">توان تولید</span><b>${f(Math.round(k*100))}٪</b></div><div><span class="m">برآورد تولید</span><b style="font-size:12px">${est}</b></div></div>
+ <div class="bzr"><div class="bzt"><b>${WKN[T.kind]}ها: ${f(w)} از ${f(UP_MAX)}</b><div class="m">هر ${WKN[T.kind]} تازه ۳۵٪ تولید بیشتر · دستمزد روزی ${f(WKW[T.kind])} دریک${pl.mode=='rent'?' · در اجاره به کار نمی‌آید':''}</div></div>${w<UP_MAX?`<button onclick="upPlot('${c}',${i},'w')" ${S.gold<cw?'disabled':''}>استخدام (${f(cw)})</button>`:'<span class="dn">کامل</span>'}</div>
+ <div class="bzr"><div class="bzt"><b>ابزار: مرحله‌ی ${f(t)} از ${f(UP_MAX)}</b><div class="m">${t<UP_MAX?'بعدی: '+TOOLN[T.kind][t]+' · ۲۵٪ تولید بیشتر':'بهترین ابزار را دارد'}</div></div>${t<UP_MAX?`<button onclick="upPlot('${c}',${i},'t')" ${S.gold<ct?'disabled':''}>خرید (${f(ct)})</button>`:'<span class="dn">کامل</span>'}</div>`}
 function toggleMode(c,i){const pl=S.props[c].plots[i];pl.mode=pl.mode=='share'?'rent':'share';render()}
 function buyShare(c){const P=S.props[c];if(!P||P.shares>=5||S.gold<1000)return;S.gold-=1000;S.led.invest+=1000;P.shares++;log('یک سهم '+BIZ[c][0]+' خریدید.');render()}
 function sellShare(c){const P=S.props[c];if(!P||!P.shares)return;P.shares--;S.gold+=800;log('یک سهم '+BIZ[c][0]+' فروختید: ۸۰۰ دریک.');render()}
@@ -521,10 +563,14 @@ function setSpeed(n){S.speed=n;render()}
 function enter(c){S.selCity=c;S.view='city';S.sheet=false;S.tgt=carAt(c).length&&c!=S.home?'car':'wh';render()}
 
 /* ===== تبلیغات (لایه‌ی قابل‌جایگزینی با شبکه‌ی واقعی) ===== */
-/* برای انتشار: ADS.show را با Adivery/Tapsell (بازار) یا AdMob (گوگل پلی) عوض کنید؛ cb(true) یعنی تبلیغ کامل دیده شد. */
+/* در نسخه‌ی اندروید تبلیغ واقعی ادیوری از افزونه‌ی بومی DerikAds می‌آید؛ در وب همان تبلیغ آزمایشی نمایش داده می‌شود. cb(true) یعنی تبلیغ کامل دیده شد. */
+const NATIVE_ADS=(()=>{try{const C=window.Capacitor;return C&&C.isNativePlatform&&C.isNativePlatform()&&C.Plugins&&C.Plugins.DerikAds||null}catch(e){return null}})();
 const ADS={cfg:{gap:600,firstGrace:300,rewardDays:7,rewardCool:600,dailyMax:5},t0:Date.now(),lastInter:0,
- show(kind,cb){const ov=document.getElementById('adov');let n=5;ov.innerHTML=`<div class="adbox"><div class="m">تبلیغ آزمایشی (${kind=='reward'?'پاداش‌دار':'بین‌مرحله‌ای'})</div><div class="adscr">جای نمایش تبلیغ</div><div id="adt" class="m">${n} ثانیه</div><button id="adx" disabled>بستن</button></div>`;ov.classList.add('show');this._sp=S.speed||1;S.speed=0;
+ show(kind,cb){if(NATIVE_ADS)return this.native(kind,cb);const ov=document.getElementById('adov');let n=5;ov.innerHTML=`<div class="adbox"><div class="m">تبلیغ آزمایشی (${kind=='reward'?'پاداش‌دار':'بین‌مرحله‌ای'})</div><div class="adscr">جای نمایش تبلیغ</div><div id="adt" class="m">${n} ثانیه</div><button id="adx" disabled>بستن</button></div>`;ov.classList.add('show');this._sp=S.speed||1;S.speed=0;
   const iv=setInterval(()=>{n--;const t=document.getElementById('adt');if(t)t.textContent=n>0?n+' ثانیه':'تمام شد';if(n<=0){clearInterval(iv);const b=document.getElementById('adx');if(b){b.disabled=false;b.onclick=()=>{ov.classList.remove('show');ov.innerHTML='';S.speed=ADS._sp||1;cb&&cb(true);render()}}}},1000)},
+ native(kind,cb){const sp=S.speed||1,back=()=>{S.speed=sp;render()};S.speed=0;
+  (kind=='reward'?NATIVE_ADS.showRewarded():NATIVE_ADS.showInterstitial()).then(r=>{back();
+   if(kind!='reward')return;if(r&&r.rewarded)cb&&cb(true);else pop(r&&r.shown?'برای گرفتن جایزه باید تبلیغ را تا آخر ببینید.':'فعلاً تبلیغی آماده نیست؛ کمی بعد دوباره امتحان کنید.',4500)}).catch(back)},
  inter(){const now=Date.now();if(now-this.t0<this.cfg.firstGrace*1000||now-this.lastInter<this.cfg.gap*1000)return false;this.lastInter=now;this.show('inter');return true}};
 function adLeft(){const k=K(),d=new Date().toDateString();if(k.adDay!=d){k.adDay=d;k.adN=0}return Math.max(0,ADS.cfg.dailyMax-(k.adN||0))}
 function adReady(){return (K().adNext||0)<=Date.now()&&adLeft()>0}
@@ -545,8 +591,8 @@ function hint(){if(!S.home)return'شهر خانگی را انتخاب کنید.'
  if(S.view=='world'&&!any&&!mov.length)return'روی شهر خودتان (★) بزنید و «ورود به شهر» را بزنید؛ در شهر روی بازار بزنید و کالای ارزان (قیمت سبز) بخرید.';
  if(!any&&!mov.length)return'روی ساختمان بازار بزنید و کالای ارزان (سبز) بخرید. نقشه را بکشید تا بخش‌های دیگر را ببینید.';
  if(Object.keys(S.wh).length&&hc.some(c=>!Object.keys(c.cargo).length))return'کالا در انبار است: «دکان من» ← کاروان‌ها ← کالا را روی کاروان بگذارید و مقصد را بزنید.';
- if(hc.some(c=>Object.keys(c.cargo).length&&!c.auto))return'کاروان بار دارد. «دکان من» ← کاروان‌ها ← مقصد و «حرکت».';
- const r=S.cars.find(c=>c.at&&c.at!=S.home&&!c.auto);
+ if(hc.some(c=>Object.keys(c.cargo).length&&!c.agent))return'کاروان بار دارد. «دکان من» ← کاروان‌ها ← مقصد و «حرکت».';
+ const r=S.cars.find(c=>c.at&&c.at!=S.home&&!c.agent);
  if(r&&r.hold)return r.name+' در '+C[r.at].n+' توقف کرده. روی آن بزنید (بورس) یا از «کاروان‌ها» ادامه‌ی مسیر را بزنید.';
  if(r)return r.name+' در '+C[r.at].n+' است. '+(special(r.at)?'روی آن بزنید و در بازار'+(C[r.at].k?' یا بورس تاجران':'')+' معامله کنید.':'روی شهر بزنید، وارد شوید و در بازار بفروشید یا بخرید.');
  if(mov.length)return'کاروان در راه است (🐪). سرعت را بالا ببرید.';
@@ -554,7 +600,7 @@ function hint(){if(!S.home)return'شهر خانگی را انتخاب کنید.'
 
 function updateBar(){const h=document.getElementById('hud'),put=x=>{if(h._v!==x){h._v=x;h.innerHTML=x}};
  if(!S.home){put('<div class="z" style="width:100%"><b>دریک: راه‌های شاهی</b></div>');return}
- put(`<div class="z z1">${[[0,'pause'],[1,'play'],[2,'fast'],[4,'faster']].map(([n,t])=>`<button class="sb" style="background-image:url(assets/ui/hud/btn-speed-${t}${S.speed==n?'-on':''}.webp)" onclick="setSpeed(${n})"></button>`).join('')}</div><div class="z z2"><span title="روز ${f(S.day)} · سال ${f(dateParts().y)}"><b>${dateStr()}</b></span><span><img src="assets/ui/hud/coin.webp"><b class="${S.gold<0?'up':''}">${f(S.gold)}</b></span></div><div class="z z3"><button class="shopb" onclick="tab('ov')"><span>دکان من</span></button></div>`)}
+ put(`<div class="z z1">${[[0,'pause'],[1,'play'],[2,'fast'],[4,'faster']].map(([n,t])=>`<button class="sb" style="background-image:url(assets/ui/hud/btn-speed-${t}${S.speed==n?'-on':''}.webp)" onclick="setSpeed(${n})"></button>`).join('')}</div><div class="z z2"><span title="روز ${f(S.day)} · سال ${f(dateParts().y)}"><b>${dateStr()}</b></span><span><img src="assets/ui/hud/coin.webp"><b class="${S.gold<0?'up':''}">${f(S.gold)}</b></span></div><div class="z z3"><button class="shopb" onclick="tab(msOffers()?'ms':'ov')"><span>دکان من</span>${msOffers()?'<i class="bdg">'+f(msOffers())+'</i>':''}</button></div>`)}
 
 /* ---------- نقشه جهان ---------- */
 function carPos(c){if(c.at){const k=carAt(c.at).indexOf(c);return[C[c.at].x-32,C[c.at].y+14+k*12]}
@@ -574,8 +620,8 @@ function worldSVG(){LBL=[];ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S.home?'★ '
 
 `;
  const sc=selC();
- if(sc&&sc.dest&&sc.at&&sc.dest!=sc.at&&!sc.auto)m+=`<polyline points="${pathOf(sc.at,sc.dest).map(r=>C[r].x+','+C[r].y).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
- if(sc&&sc.route.length>1)m+=`<polygon points="${sc.route.map(r=>C[r.c].x+','+C[r.c].y).join(' ')}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
+ if(sc&&sc.dest&&sc.at&&sc.dest!=sc.at&&!sc.agent)m+=`<polyline points="${pathOf(sc.at,sc.dest).map(r=>C[r].x+','+C[r].y).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+ const sa=sc&&sc.agent&&agOf(sc.agent);if(sa&&sa.stops.length>1)m+=`<polygon points="${sa.stops.map(r=>C[r.c].x+','+C[r.c].y).join(' ')}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
  S.cars.forEach(c=>{if(!c.at)m+=`<polyline points="${[c.from,c.to,...(c.rest||[])].map(r=>C[r].x+','+C[r].y).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 5"/>`});
  ids.forEach(c=>{const o=C[c],h=c==S.home,P=S.props[c],ev=S.ev.filter(e=>e.c==c);
   m+=`<g class="city" onclick="cityTap('${c}')"><circle cx="${o.x}" cy="${o.y}" r="16" fill="transparent"/>${h?`<circle cx="${o.x}" cy="${o.y}" r="15" fill="none" stroke="#ffd47a" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>`:''}${ev.map((e,i)=>`<image class="pulse" href="${EVIMG[e.type]?'assets/ui/events/'+EVIMG[e.type]+'.webp':''}" x="${o.x+16}" y="${o.y-14+i*12}" width="11" height="11"/>`).join('')}</g>`});
@@ -635,7 +681,7 @@ const tree=(x,y,c)=>`<rect x="${x-2}" y="${y-18}" width="4" height="18" fill="#6
 const cypress=(x,y)=>POL(`${x-5},${y} ${x+5},${y} ${x},${y-40}`,'#3f6b3a');
 const LAY={temple:[40,40,120,110],boss:[440,40,120,110],market:[190,135,220,110],yard:[440,232,120,110],biz:[40,232,120,110],house:[440,168,120,50]};
 const PLOTS=[[180,40,110,80],[310,40,110,80],[180,262,110,80],[310,262,110,80],[40,168,120,50]];
-const BA={datefarm:1,grainfarm:1,herd:1,harbor:1,house:1,farm:1,loom:1,winery:1,smith:1,dye:1,mine:1,cedar:1,store:1};/* اسپرایت ساختمان‌ها: BA['farm']=1 یا BA['farm-susa']=1 وقتی فایل assets/b/... موجود شد */
+const BA={datefarm:1,grainfarm:1,herd:1,harbor:1,house:1,farm:1,loom:1,winery:1,smith:1,dye:1,mine:1,cedar:1,store:1,saffron:1,nuts:1,glass:1,silk:1};/* اسپرایت ساختمان‌ها: BA['farm']=1 یا BA['farm-susa']=1 وقتی فایل assets/b/... موجود شد */
 let ARTOK={susa:true,parsa:true,sardis:true,babel:true,sur:true,bakhtar:true};
 /* برچسب نام جاها: لایه‌ی HTML روی SVG تا اندازه‌ی متن با بزرگ‌نمایی عوض نشود و همیشه خوانا و قابل‌کلیک بماند */
 let LBL=[],LBLK='';
@@ -646,7 +692,7 @@ function placeLabels(){const g=document.getElementById('lbls');if(!g)return;cons
   if(x>0&&x<pw&&hw*2<pw)x=Math.min(pw-hw,Math.max(hw,x));e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})}
 /* نوار «رفتن به»: با یک لمس نقشه روی آن جا می‌رود و پنجره‌اش باز می‌شود */
 const PLC=['market','house','yard','temple','boss','biz','plots'];
-function placeName(k,c){const z=C[c].z;return k=='market'?'بازار':k=='house'?(propsOf(c)?'خانه تو':'خانه برای فروش'):k=='yard'?(c=='sur'?'بندر':'کاروانسرا'):k=='temple'?(c=='parsa'||c=='bakhtar'?'آتشکده':'معبد'):k=='boss'?(z=='gov'?'کاخ و دیوان':z=='temple'?'خزانه معبد':'شورای بازرگانان'):k=='biz'?BIZ[c][0]:'زمین‌های خالی'}
+function placeName(k,c){const z=C[c].z;return k=='market'?'بازار':k=='house'?(propsOf(c)?'خانه تو':'خانه برای فروش'):k=='yard'?(c=='sur'?'بندر':'کاروانسرا'):k=='temple'?shrineKind(c):k=='boss'?(z=='gov'?'کاخ و دیوان':z=='temple'?'خزانه معبد':'شورای بازرگانان'):k=='biz'?BIZ[c][0]:'زمین‌های خالی'}
 function placesHTML(c){return PLC.map(k=>`<button class="${k=='house'&&propsOf(c)?'hm':''}" onclick="goPlace('${k}')">${placeName(k,c)}</button>`).join('')}
 function goPlace(k){const c=S.selCity,A=ART[c],act=k=='yard'?`yardTap('${c}')`:k=='plots'?null:`bld('${k}')`;
  if(A&&ARTOK[c]){let r=A.lay[k];if(k=='plots'){const P=propsOf(c),i=P?A.plots.findIndex((x,j)=>!P.plots[j]):0;r=A.plots[Math.max(0,i)]}
@@ -673,7 +719,7 @@ function artSVG(c){const A=ART[c],P=propsOf(c),z=C[c].z;CH=A.h||380;const AI=art
  const hit=(k,r,cl,label,sub,on,dash,ly,spr)=>{const[x,y,w,hh]=pc(r);lbl(x+w/2,y+hh*(ly!=null?ly:.5),label,k,cl,sub);return`<g class="bld hit" onclick="${k}">${spr?(()=>{const sw=w*(/b\/house/.test(spr)?.85:1.1),sh=sw*.668;return`<image href="${spr}" x="${x+w/2-sw/2}" y="${y+hh/2-sh/2-hh*.05}" width="${sw}" height="${sh}" onerror="this.remove()"/>`})():''}<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="8" fill="${on||'transparent'}" stroke="${dash?'#fff':'transparent'}" stroke-width="1.5" ${dash?'stroke-dasharray="5 4"':''} class="hr"/></g>`};
  m+=animSVG(c);
  m+=`<g class="zn" onclick="tip('houses','${c}')"><rect x="0" y="0" width="600" height="${CH}" fill="transparent"/></g><g class="zn" onclick="tip('wall','${c}')"><rect x="0" y="0" width="34" height="${CH}" fill="transparent"/><rect x="566" y="0" width="34" height="${CH}" fill="transparent"/><rect x="0" y="0" width="600" height="${CH*.12}" fill="transparent"/></g><g class="zn" onclick="tip('fields','${c}')"><rect x="0" y="${CH*.86}" width="600" height="${CH*.14}" fill="transparent"/></g>`;
- m+=hit("bld('temple')",A.lay.temple,'',c=='sur'?'معبد ملقارت':c=='babel'?'اساگیلا':c=='parsa'||c=='bakhtar'?'آتشکده':c=='sardis'?'معبد آرتمیس':'معبد اینشوشیناک','وام، سپرده، صرافی');
+ m+=hit("bld('temple')",A.lay.temple,'',shrine(c),'وام، سپرده، صرافی');
  m+=hit("bld('boss')",A.lay.boss,'',z=='gov'?(c=='susa'?'کاخ آپادانا':c=='parsa'?'تخت‌جمشید':'دیوان ساتراپ'):BOSS[z][0],z=='gov'?'خراج، پروانه، فرمان شاه':z=='temple'?'سهم معبد، فرمان شاه':'بدون عوارض سنگین',null,false,.62);
  m+=hit("bld('market')",A.lay.market,'','بازار '+C[c].n,'خرید و فروش');
  m+=hit("bld('biz')",A.lay.biz,'',BIZ[c][0],'سرمایه‌گذاری');
@@ -691,7 +737,7 @@ function citySVG(c){const p=PAL[c],h=c==S.home,P=propsOf(c),z=C[c].z;
  m+=`<rect x="22" y="22" width="556" height="336" rx="6" fill="none" stroke="${p.wall}" stroke-width="10" opacity=".9"/>`+[22,578].map(x=>[22,358].map(y=>R(x-9,y-9,18,18,p.wall,'rx="3"')).join('')).join('')+R(276,350,48,14,p.roof)+R(290,340,20,24,'#3a2a1a');
  m+=R(22,182,556,14,'#d9c8a0',"opacity='.8'")+R(293,22,14,336,'#d9c8a0',"opacity='.8'");
  const box=(k,[x,y,w,hh],ic,label,sub,fill,dash)=>`<g class="bld" onclick="${k}"><rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="6" fill="${fill}" stroke="${dash?'#0006':'#0004'}" stroke-width="1.5" ${dash?'stroke-dasharray="5 4"':''}/><text x="${x+w/2}" y="${y+hh/2-2}" text-anchor="middle" font-size="${hh>60?15:11}">${ic}</text><text x="${x+w/2}" y="${y+hh-8}" class="cl" style="stroke:${fill}">${label}</text>${sub?`<text x="${x+w/2}" y="${y+14}" class="cl sb" font-size="9.5" style="fill:var(--mute);stroke:${fill}">${sub}</text>`:''}</g>`;
- m+=box("bld('temple')",LAY.temple,z=='temple'?'⚖️':c=='parsa'||c=='bakhtar'?'🔥':'🏛️',c=='sur'?'معبد ملقارت':c=='babel'?'اساگیلا':c=='parsa'?'آتشکده':c=='sardis'?'معبد آرتمیس':c=='bakhtar'?'آتشکده':'معبد اینشوشیناک','وام، سپرده، صرافی',p.wall);
+ m+=box("bld('temple')",LAY.temple,z=='temple'?'⚖️':FIRE.includes(c)?'🔥':'🏛️',shrine(c),'وام، سپرده، صرافی',p.wall);
  m+=box("bld('boss')",LAY.boss,BOSS[z][1],z=='gov'?(c=='susa'?'کاخ آپادانا':c=='parsa'?'تخت‌جمشید':'دیوان ساتراپ'):BOSS[z][0],z=='gov'?'خراج، پروانه، فرمان شاه':z=='temple'?'سهم معبد، فرمان شاه':'بدون عوارض سنگین',p.wall);
  m+=box("bld('market')",LAY.market,'🏺','بازار '+C[c].n,'خرید و فروش',p.acc+'55');
  m+=box("bld('yard')",LAY.yard,c=='sur'?'⛵':'🐪',c=='sur'?'لنگرگاه':'کاروانسرا','کاروان‌ها، نگهبان',p.wall);
@@ -705,7 +751,8 @@ function citySVG(c){const p=PAL[c],h=c==S.home,P=propsOf(c),z=C[c].z;
 function sceneNote(){return S.note?`<div class="m" style="margin-top:6px">${S.note}</div>`:''}
 /* ---------- پنل‌ها ---------- */
 function marketHTML(){const c=S.selCity,live=canTrade(c),t=tradeTarget(),z=Z[C[c].z];
- let h=`<div class="m">${z.n} · عوارض ${holiday()?'بخشوده (نوروز)':f(taxOf(c)*100)+'٪'} · خطر راه ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'} · ${live?'<b class="dn">قیمت زنده</b>':age(c)} · صندوق <b>${f(S.gold)}</b></div>`;
+ let h=`<div class="m">${z.n} · عوارض ${holiday()?'بخشوده (نوروز)':f(taxOf(c)*100)+'٪'} · خطر راه ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'} · ${live?'<b class="dn">قیمت زنده</b>':age(c)} · ${FOR(c)?'نقره <b>'+f1(S.mt.silver)+'</b> مثقال (هر مثقال '+f1(srate())+' دریک)':'صندوق <b>'+f(S.gold)+'</b>'}</div>`;
+ if(FOR(c)&&!S.lic)return h+'<div class="m up">معامله با بیگانگان فقط با نقره و با مجوز صادرات و واردات است: '+f(LIC_GOLD)+' مثقال طلا نزد دیوان یکی از شهرهای شاهنشاهی بسپارید.</div>'+marketTable(c,null);
  if(!live)return h+'<div class="m up">این‌جا کاروان یا خانه ندارید؛ فقط قیمت قدیمی را می‌بینید. کاروان بفرستید یا خانه بخرید.</div>'+marketTable(c,null);
  const here=carAt(c);
  h+=`<div class="tgt">`;
@@ -717,26 +764,26 @@ function marketHTML(){const c=S.selCity,live=canTrade(c),t=tradeTarget(),z=Z[C[c
  return h+marketTable(c,t)}
 function selG(g){S.sg=g;render()}
 function marketTable(c,t){const live=!!t,tax=taxOf(c);if(!GN.includes(S.sg))S.sg=GN[0];
- let h='<div class="mkh"><span>کالا</span><span style="text-align:center">قیمت خرید</span><span>موجودی بازار / شما</span></div>';
+ let h='<div class="mkh"><span>کالا</span><span style="text-align:center">'+(FOR(c)?'قیمت (مثقال نقره)':'قیمت خرید')+'</span><span>موجودی بازار / شما</span></div>';
  GN.forEach(g=>{const p=live?bp(c,g):S.seen[c].p[g],q0=live?sp(c,g):0,b=G[g][1],cl=p>b*1.15?'phi':p<b*.85?'plo':'pmi',e=live&&t.store[g];
-  h+=`<div class="mk ${live&&S.sg==g?'sel':''}" ${live?`onclick="selG('${g}')"`:''}><div class="nm"><img src="assets/ui/goods/${g}.webp"><span>${G[g][0]}${C[c].p.includes(g)?'<i class="tg tp">تولیدی</i>':C[c].d.includes(g)?'<i class="tg td">پرتقاضا</i>':''}${seasonTag(g)}</span></div><div style="text-align:center"><span class="pr ${cl}">${f(p)}${p>b*1.15?' ▲':p<b*.85?' ▼':''}</span>${live?`<div class="m" style="font-size:10px">فروش ${f(q0)}</div>`:''}</div><div class="st">${live?`بازار <b>${f(S.st[c][g])}</b> · شما <b>${f(e?e.q:0)}</b>`:'قیمت قدیمی'}${e?`<br><span class="${q0*(1-tax)-e.c>=0?'dn':'up'}">سود هر واحد ${q0*(1-tax)-e.c>=0?'+':''}${f1(q0*(1-tax)-e.c)}</span>`:''}</div></div>`});
+  h+=`<div class="mk ${live&&S.sg==g?'sel':''}" ${live?`onclick="selG('${g}')"`:''}><div class="nm"><img src="assets/ui/goods/${g}.webp"><span>${G[g][0]}${C[c].p.includes(g)?'<i class="tg tp">تولیدی</i>':C[c].d.includes(g)?'<i class="tg td">پرتقاضا</i>':''}${seasonTag(g,c)}</span></div><div style="text-align:center"><span class="pr ${cl}">${FOR(c)?f1(p/srate()):f(p)}${p>b*1.15?' ▲':p<b*.85?' ▼':''}</span>${live?`<div class="m" style="font-size:10px">فروش ${FOR(c)?f1(q0/srate()):f(q0)}</div>`:''}</div><div class="st">${live?`بازار <b>${f(S.st[c][g])}</b> · شما <b>${f(e?e.q:0)}</b>`:'قیمت قدیمی'}${e?`<br><span class="${q0*(1-tax)-e.c>=0?'dn':'up'}">سود هر واحد ${q0*(1-tax)-e.c>=0?'+':''}${f1(q0*(1-tax)-e.c)}</span>`:''}</div></div>`});
  return h+'<div class="m" style="margin-top:6px">'+(live?(t.wh?'خرید به انبار می‌رود و فروش از انبار است. ':'خرید روی کاروان می‌رود و فروش از بار کاروان است. '):'')+'سبز ▼ ارزان، قرمز ▲ گران. قیمت با هر معامله تغییر می‌کند و خرید و فروش هم‌زمان در یک شهر سود ندارد.</div>'}
-function buyPlan(c,g,n,t){const o=S.st[c][g],free=t.cap-load(t.store);let k=0,tot=0;while(k<n&&k<free&&S.st[c][g]>=1){const p=bp(c,g);if(tot+p>S.gold)break;tot+=p;S.st[c][g]-=1;k++}S.st[c][g]=o;return{k,tot,why:k>=n?'':free<=0?'ظرفیت پر است':S.st[c][g]<1?'موجودی بازار صفر است':'پول کافی نیست'}}
+function buyPlan(c,g,n,t){const o=S.st[c][g],free=t.cap-load(t.store);let k=0,tot=0;while(k<n&&k<free&&S.st[c][g]>=1){const p=bp(c,g);if(tot+p>(FOR(c)?S.mt.silver*srate():S.gold))break;tot+=p;S.st[c][g]-=1;k++}S.st[c][g]=o;return{k,tot,why:k>=n?'':free<=0?'ظرفیت پر است':S.st[c][g]<1?'موجودی بازار صفر است':'پول کافی نیست'}}
 function sellPlan(c,g,n,t){const have=t.store[g]?t.store[g].q:0,o=S.st[c][g];let k=0,tot=0;n=Math.min(n,have);while(k<n){tot+=sp(c,g);S.st[c][g]+=1;k++}S.st[c][g]=o;return{k,tot,net:tot-Math.round(tot*taxOf(c)),why:have?'':'چیزی برای فروش ندارید'}}
 function marketActions(){const c=S.selCity,t=tradeTarget();if(!t||!canTrade(c))return'';const g=GN.includes(S.sg)?S.sg:GN[0],B=buyPlan(c,g,S.qty,t),L=sellPlan(c,g,S.qty,t),mx=buyPlan(c,g,9999,t),have=t.store[g]?t.store[g].q:0;
- return`<div class="selt"><b>${G[g][0]}</b><small>${f(S.qty)} واحد انتخاب شده</small></div><div class="ag"><button onclick="buy('${g}',S.qty)" ${B.k?'':'disabled'}>خرید<small>${B.k?f(B.tot)+' دریک'+(B.k<S.qty?' · '+f(B.k)+' واحد':''):B.why}</small></button><button class="sell" onclick="sell('${g}',S.qty)" ${L.k?'':'disabled'}>فروش<small>${L.k?f(L.net)+' دریک'+(L.k<S.qty?' · '+f(L.k)+' واحد':''):L.why}</small></button></div><div class="ag2"><button class="o" onclick="buy('${g}',9999)" ${mx.k?'':'disabled'}>حداکثر خرید (${f(mx.k)})</button><button class="o" onclick="sell('${g}',9999)" ${have?'':'disabled'}>فروش همه (${f(have)})</button></div>`}
+ return`<div class="selt"><b>${G[g][0]}</b><small>${f(S.qty)} واحد انتخاب شده</small></div><div class="ag"><button onclick="buy('${g}',S.qty)" ${B.k?'':'disabled'}>خرید<small>${B.k?money(c,B.tot)+(B.k<S.qty?' · '+f(B.k)+' واحد':''):B.why}</small></button><button class="sell" onclick="sell('${g}',S.qty)" ${L.k?'':'disabled'}>فروش<small>${L.k?money(c,L.net)+(L.k<S.qty?' · '+f(L.k)+' واحد':''):L.why}</small></button></div><div class="ag2"><button class="o" onclick="buy('${g}',9999)" ${mx.k?'':'disabled'}>حداکثر خرید (${f(mx.k)})</button><button class="o" onclick="sell('${g}',9999)" ${have?'':'disabled'}>فروش همه (${f(have)})</button></div>`}
 
 const PTA={store:'farm',farm:'farm',herd:'herd',harbor:'harbor'};
 function whHTML(){let h='';
  Object.keys(S.props).forEach(c=>{const P=S.props[c],W=P.wh,ks=Object.keys(W),ld=load(W),cp=whCap(c);
-  h+=`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/city-${c}.webp" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${C[c].n}${c==S.home?' ★':''}</b><div class="m">ظرفیت انبار: ${f(ld)} از ${f(cp)}</div></div></div><div class="pbar"><i style="width:${Math.min(100,ld/Math.max(1,cp)*100)}%"></i></div>`;
+  h+=`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="${cicon(c)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${C[c].n}${c==S.home?' ★':''}</b><div class="m">ظرفیت انبار: ${f(ld)} از ${f(cp)}</div></div></div><div class="pbar"><i style="width:${Math.min(100,ld/Math.max(1,cp)*100)}%"></i></div>`;
   h+='<h2>کالاها</h2>';
   if(!ks.length)h+='<p class="m">انبار خالی است.</p>';
   else h+=ks.map(g=>{const e=W[g],p=price(c,g),d=p-e.c;let bst=null;ids.forEach(x=>{const v=S.seen[x].p[g]*(1-Z[C[x].z].tax);if(!bst||v>bst.v)bst={c:x,v}});
    return`<div class="bzr">${gart(g)}<div class="bzt"><b>${G[g][0]}</b><div class="m">${f(e.q)} واحد · ارزش ${f(p*e.q)} دریک</div><div class="m">تمام‌شده ${f1(e.c)} · امروز ${f(p)} (<span class="${d>=0?'dn':'up'}">${d>=0?'+':'−'}${f1(Math.abs(d))}</span>) · بهترین مقصد ${C[bst.c].n} ${f(bst.v)}</div></div></div>`}).join('');
   const pl=P.plots.map((x,i)=>x?{x,i}:null).filter(Boolean);
   h+='<h2>املاک</h2>'+`<div class="bzr"><img class="ga" src="assets/ui/v6/farm.webp" alt=""><div class="bzt"><b>خانه و انبار ${C[c].n}</b><div class="m">ظرفیت ${f(cp)} واحد</div></div><button class="o" onclick="S.selCity='${c}';bld('house')">ارتقا</button></div>`+
-   (pl.map(({x,i})=>`<div class="bzr"><img class="ga" src="assets/ui/v6/${PTA[x.t]||'farm'}.webp" alt=""><div class="bzt"><b>${PT[x.t].n}</b><div class="m">حالت: ${x.mode=='share'?'سهم‌بری':'اجاره'}</div></div><button class="o" onclick="toggleMode('${c}',${i})">تغییر حالت</button><button class="sell" onclick="if(confirm('فروش ${PT[x.t].n} به ${f(Math.round(PT[x.t].cost*.5))} دریک؟'))sellPlot('${c}',${i})">فروش ملک</button></div>`).join('')||'<p class="m">زمین ساخته‌شده‌ای ندارید.</p>')+'</div>'});
+   (pl.map(({x,i})=>`<div class="bzr"><img class="ga" src="${artUrl(PTA[x.t]||PT[x.t].good||'farm')}" alt=""><div class="bzt"><b>${PT[x.t].n}</b><div class="m">حالت: ${x.mode=='share'?'سهم‌بری':'اجاره'}</div></div><button class="o" onclick="toggleMode('${c}',${i})">تغییر حالت</button><button class="sell" onclick="if(confirm('فروش ${PT[x.t].n} به ${f(Math.round(PT[x.t].cost*.5))} دریک؟'))sellPlot('${c}',${i})">فروش ملک</button></div>`).join('')||'<p class="m">زمین ساخته‌شده‌ای ندارید.</p>')+'</div>'});
  return h}
 function whActions(){return`<button style="width:100%" onclick="enter(S.home)">ساخت ساختمان در شهر</button>`}
 function yardPanel(c){const own=!!propsOf(c);let h=`<div class="car"><b>${c=='sur'?'لنگرگاه':'کاروانسرا'} ${C[c].n}</b><div class="m">کاروان‌های حاضر: ${carAt(c).map(x=>x.name).join('، ')||'هیچ'}</div>`;
@@ -747,29 +794,25 @@ function carsHTML(){let h=S.yc?yardPanel(S.yc):'<h2>کاروان‌ها</h2>';
  S.cars.forEach(c=>{const sel=c.id==S.selCar;
   const st=c.at?`در <b>${C[c.at].n}</b>`:`در راه ${C[c.from].n} ← ${C[c.to].n} (${f(c.tot-c.prog)} روز تا رسیدن)${c.fin&&c.fin!=c.to?' · مقصد نهایی '+C[c.fin].n:''}`;
   const ld=load(c.cargo),cp=carCap(c);
-  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b><div class="m">${LVN[carLv(c)]} ${'★'.repeat(carLv(c)+1)} · ظرفیت ${f(cp)} · سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.auto?' · مسیر خودکار':''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?' · پر':!ld?' · خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
+  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b><div class="m">${LVN[carLv(c)]} ${'★'.repeat(carLv(c)+1)} · ظرفیت ${f(cp)} · سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.agent?' · در اختیار نماینده '+((agOf(c.agent)||{}).name||''):''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?' · پر':!ld?' · خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
   if(c.at&&c.hold&&c.rest&&c.rest.length)h+=`<div class="m up" style="margin:4px 0">در ${C[c.at].n} توقف کرده‌اید (مقصد: ${C[c.fin].n}).</div><button onclick="resume(S.cars.find(x=>x.id==${c.id}))">ادامه‌ی مسیر به ${C[c.fin].n}</button>`;
+  if(sel&&c.agent)h+=`<div class="m" style="margin:6px 0">🧑‍💼 این کاروان را ${(agOf(c.agent)||{}).name||'نماینده'} اداره می‌کند.</div><button class="o" onclick="tab('ag')">مدیریت نماینده</button>`;
   if(sel){const ks=Object.keys(c.cargo);h+=(S.yc&&propsOf(S.yc)&&c.at==S.yc)?upgradeHTML(c):'';
    h+=ks.length?'<h2>بار کاروان</h2>'+ks.map(g=>{const e=c.cargo[g];const v=c.at&&canTrade(c.at)?price(c.at,g)*e.q:null;return`<div class="bzr">${gart(g)}<div class="bzt"><b>${G[g][0]}</b><div class="m">${f(e.q)} واحد · تمام‌شده ${f1(e.c)} · جمع ${f(e.c*e.q)}${v==null?'':' · ارزش اینجا '+f(v)}</div></div></div>`}).join(''):'<p class="m">بار ندارد.</p>';
-   if(c.at&&whOf(c.at)&&!c.auto){const W=whOf(c.at);h+=`<div style="margin:6px 0">مقدار: <input type="number" min="1" value="${S.qty}" onchange="setQty(this.value)"> انتقال از انبار ${C[c.at].n} به کاروان:</div>`+(Object.keys(W).map(g=>`<div>${G[g][0]} در انبار: ${f(W[g].q)} <button onclick="loadCar('${g}',S.qty)">بارگیری</button><button class="o" onclick="loadCar('${g}',9999)">همه</button></div>`).join('')||'<div class="m">انبار خالی است.</div>')+
+   if(c.at&&whOf(c.at)&&!c.agent){const W=whOf(c.at);h+=`<div style="margin:6px 0">مقدار: <input type="number" min="1" value="${S.qty}" onchange="setQty(this.value)"> انتقال از انبار ${C[c.at].n} به کاروان:</div>`+(Object.keys(W).map(g=>`<div>${G[g][0]} در انبار: ${f(W[g].q)} <button onclick="loadCar('${g}',S.qty)">بارگیری</button><button class="o" onclick="loadCar('${g}',9999)">همه</button></div>`).join('')||'<div class="m">انبار خالی است.</div>')+
      (ks.length?'<div class="m" style="margin-top:4px">برگرداندن به انبار:</div>'+ks.map(g=>`<div>${G[g][0]} <button class="o" onclick="unloadCar('${g}',S.qty)">پیاده</button><button class="o" onclick="unloadCar('${g}',9999)">همه</button></div>`).join(''):'')}
-   else if(c.at&&!c.auto)h+=` <button class="o" onclick="enter('${c.at}')">ورود به ${C[c.at].n}</button>`;
-   else if(c.at&&!c.auto)h+='';
-   if(c.at&&!c.auto){h+='<h2>مقصد</h2>'+ids.filter(x=>x!=c.at&&!C[x].k).map(x=>{const z=Z[C[x].z],d=dist(c.at,x);return`<div class="bzr${c.dest==x?' sel':''}"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/city-${x}.webp" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${C[x].n}</b><div class="m">${f(d)} روز · عوارض ${f(z.tax*100)}٪ · خطر ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'}</div></div><button class="${c.dest==x?'':'o'}" onclick="setDest('${x}')" ${locked(x)?'disabled':''}>${c.dest==x?'انتخاب شد':'انتخاب'}</button></div>`}).join('');
+   else if(c.at&&!c.agent)h+=` <button class="o" onclick="enter('${c.at}')">ورود به ${C[c.at].n}</button>`;
+   else if(c.at&&!c.agent)h+='';
+   if(c.at&&!c.agent){h+='<h2>مقصد</h2>'+ids.filter(x=>x!=c.at&&!C[x].k).map(x=>{const z=Z[C[x].z],d=dist(c.at,x);return`<div class="bzr${c.dest==x?' sel':''}"><img class="ga" style="width:56px;height:56px" src="${cicon(x)}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${C[x].n}</b><div class="m">${f(d)} روز · عوارض ${f(z.tax*100)}٪ · خطر ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'}</div></div><button class="${c.dest==x?'':'o'}" onclick="setDest('${x}')" ${locked(x)?'disabled':''}>${c.dest==x?'انتخاب شد':'انتخاب'}</button></div>`}).join('');
     if(c.dest&&c.dest!=c.at){const d=dist(c.at,c.dest);h+=`<div class="tiles"><div><span class="m">زمان سفر</span><b>${f(d)} روز</b></div><div><span class="m">هزینه‌ی راه</span><b>${f(d*2)} دریک</b></div></div>`}}
-   h+=routeHTML(c)}
+   }
   h+='</div>'});
  return h}
-function carsActions(){const car=selC(),can=car&&car.at&&car.dest&&car.dest!=car.at&&!car.auto;return`<div class="bzb">${can?`<button onclick="dispatch()">تأیید حرکت به ${C[car.dest].n}</button>`:`<button disabled>${car&&car.at?(car.auto?'مسیر خودکار فعال است':'مقصد را انتخاب کنید'):'در حال حرکت'}</button>`}<button class="o" onclick="build('car')" ${S.gold<800?'disabled':''}>خرید کاروان (۸۰۰)</button></div>`}
-function routeHTML(c){let h='<div class="m" style="margin-top:8px;border-top:1px solid var(--line);padding-top:6px"><b>مسیر ثابت (خودکار)</b>: ایستگاه‌ها را تکرار می‌کند. در هر ایستگاه بار را می‌فروشد و کالای انتخابی را می‌خرد؛ در شهر خانگی (یا با تیک «تحویل به انبار») بار به انبار می‌رود.</div>';
- h+=c.route.map((r,i)=>`<div style="margin:4px 0">${f(i+1)}. <b>${C[r.c].n}</b> ${c.auto&&c.ri==i?'<span class="m">(بعدی)</span>':''} · خرید: <select onchange="setBuy(${i},this.value)" ${c.auto?'disabled':''}><option value="">هیچ</option>${GN.map(g=>`<option value="${g}" ${r.buy==g?'selected':''}>${G[g][0]}</option>`).join('')}</select> <label><input type="checkbox" ${r.sell?'checked':''} onchange="toggleSell(${i})" ${c.auto?'disabled':''}> فروش کل بار</label>${whOf(r.c)&&r.c!=S.home?` <label><input type="checkbox" ${r.deliver?'checked':''} onchange="selC().route[${i}].deliver=this.checked" ${c.auto?'disabled':''}> تحویل به انبار</label>`:''} ${c.auto?'':`<button class="o" onclick="delStop(${i})">✕</button>`}</div>`).join('');
- if(!c.auto)h+='<div class="m">افزودن ایستگاه:</div>'+ids.filter(x=>!C[x].k).map(x=>`<button class="o" onclick="addStop('${x}')" ${locked(x)?'disabled':''}>${C[x].n}</button>`).join('');
- h+='<div style="margin-top:6px">'+(c.auto?'<span class="dn">مسیر فعال است</span> <button class="o" onclick="stopRoute()">توقف مسیر</button>':`<button onclick="startRoute()" ${c.at&&c.route.length>1?'':'disabled'}>شروع مسیر</button> <button class="o" onclick="clearRoute()">پاک‌کردن</button>`)+'</div>';
- return h}
-function statsHTML(){const L=S.led,inv=invCost(),cap=S.gold+S.deposit+S.silver*S.rate+inv-debts(),start=1000;
+function carsActions(){const car=selC(),can=car&&car.at&&car.dest&&car.dest!=car.at&&!car.agent;return`<div class="bzb">${can?`<button onclick="dispatch()">تأیید حرکت به ${C[car.dest].n}</button>`:`<button disabled>${car&&car.at?(car.agent?'این کاروان در اختیار نماینده است':'مقصد را انتخاب کنید'):'در حال حرکت'}</button>`}<button class="o" onclick="build('car')" ${S.gold<800?'disabled':''}>خرید کاروان (۸۰۰)</button></div>`}
+function statsHTML(){const L=S.led,inv=invCost(),cap=S.gold+S.deposit+metalsV()+inv-debts(),start=1000;
  const over=L.idle+L.wage+L.tribute+L.fine+L.fee+L.interest+L.robbed;
  const tradeProfit=Object.values(S.pg).reduce((a,b)=>a+b,0);
- let h=`<div class="tiles"><div><span class="m">سرمایه کل</span><b>${f(cap)} دریک</b></div><div><span class="m">سود/زیان از ابتدا</span><b class="${cap-start>=0?'dn':'up'}">${cap-start>=0?'+':'−'}${f(Math.abs(cap-start))}</b></div></div><h2>آمار و حساب‌وکتاب</h2><table><tr><td>سرمایه اولیه</td><td>${f(start)}</td></tr><tr><td>صندوق (نقد)</td><td>${f(S.gold)}</td></tr><tr><td>پول بسته‌شده در کالاها (به قیمت تمام‌شده)</td><td>${f(inv)}</td></tr><tr><td>سپرده و نقره</td><td>${f(S.deposit+S.silver*S.rate)}</td></tr><tr><td>بدهی</td><td>${f(-debts())}</td></tr><tr><th>سرمایه کل کنونی</th><th>${f(cap)}</th></tr><tr><th>سود/زیان واقعی از ابتدا</th><th class="${cap-start>=0?'dn':'up'}">${cap-start>=0?'+':''}${f(cap-start)}</th></tr></table>
+ let h=`<div class="tiles"><div><span class="m">سرمایه کل</span><b>${f(cap)} دریک</b></div><div><span class="m">سود/زیان از ابتدا</span><b class="${cap-start>=0?'dn':'up'}">${cap-start>=0?'+':'−'}${f(Math.abs(cap-start))}</b></div></div><h2>آمار و حساب‌وکتاب</h2><table><tr><td>سرمایه اولیه</td><td>${f(start)}</td></tr><tr><td>صندوق (نقد)</td><td>${f(S.gold)}</td></tr><tr><td>پول بسته‌شده در کالاها (به قیمت تمام‌شده)</td><td>${f(inv)}</td></tr><tr><td>سپرده، طلا و نقره</td><td>${f(S.deposit+metalsV())}</td></tr><tr><td>بدهی</td><td>${f(-debts())}</td></tr><tr><th>سرمایه کل کنونی</th><th>${f(cap)}</th></tr><tr><th>سود/زیان واقعی از ابتدا</th><th class="${cap-start>=0?'dn':'up'}">${cap-start>=0?'+':''}${f(cap-start)}</th></tr></table>
  
  <h2 style="margin-top:10px">چرا پول می‌رود؟ (هزینه‌ها از ابتدا)</h2><table>
  <tr><td>سود فروش‌های انجام‌شده (پس از عوارض و هزینه راه)</td><td class="${tradeProfit>=0?'dn':'up'}">${tradeProfit>=0?'+':''}${f(tradeProfit)}</td></tr>
@@ -790,16 +833,15 @@ function statsHTML(){const L=S.led,inv=invCost(),cap=S.gold+S.deposit+S.silver*S
  h+=S.trades.length?'<table><tr><th>روز</th><th>شهر</th><th></th><th>کالا</th><th>تعداد</th><th>مبلغ</th><th>سود</th></tr>'+S.trades.slice(0,30).map(t=>`<tr><td>${f(t.d)}</td><td>${C[t.c].n}</td><td>${t.t=='buy'?'خرید':'فروش'}</td><td>${G[t.g][0]}</td><td>${f(t.q)}</td><td>${f(t.total)}</td><td class="${t.profit>=0?'dn':'up'}">${t.t=='sell'?(t.profit>=0?'+':'')+f(t.profit):'—'}</td></tr>`).join('')+'</table>':'<p class="m">هنوز معامله‌ای نکرده‌اید.</p>';
  return h}
 function finHTML(){return finHTML0()+`<details id="ledger" style="margin-top:10px"><summary>دفتر درآمد و هزینه</summary>${statsHTML()}</details><details><summary>خزانهٔ شاهی: خرید دریک</summary>${shopHTML()}</details>`}
-function finHTML0(){const L=S.loans||[],ok=!overdue(),lb=(k,a)=>`<button class="o" ${ok&&principal()+a<=lim()?'':'disabled'} onclick="takeLoan('${k}',${a})">${f(a)}</button>`;
- let h=`<div class="bzh"><img class="ga" style="width:60px;height:60px" src="assets/ui/v6/priest.webp" alt=""><div><b>اعتبار نزد معبد</b><div class="m">${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)} · سقف وام ${f(lim())}</div></div></div>
+function finHTML0(){const L=S.loans||[],ok=!overdue(),fc=S.view=='city'?S.selCity:S.home,sh=shrine(fc),lb=(k,a)=>`<button class="o" ${ok&&principal()+a<=lim()?'':'disabled'} onclick="takeLoan('${k}',${a})">${f(a)}</button>`;
+ let h=`<div class="bzh"><img class="ga" style="width:60px;height:60px" src="assets/ui/v6/priest.webp" alt=""><div><b>اعتبار نزد ${sh}</b><div class="m">${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)} · سقف وام ${f(lim())}</div></div></div>
  <div class="tiles"><div><span class="m">وام فعال</span><b>${f(debts())} دریک</b></div><div><span class="m">سپرده</span><b>${f(S.deposit)} دریک</b></div></div>`;
- h+='<h2>وام‌های من</h2>'+(L.map(l=>`<div class="bzr"><img class="ga" src="assets/ui/v6/${l.kind=='temple'?'priest':'scribe'}.webp" alt=""><div class="bzt"><b>${l.kind=='temple'?'وام خزانه معبد':'قرارداد هرّانو'}</b><div class="m">اصل ${f(l.amt)} · سررسید ${f(l.due-S.day)} روز دیگر${l.late?' · <span class="up">عقب‌افتاده</span>':''}<br>تسویه امروز: <b>${f(curOwed(l))}</b></div></div><button onclick="repay(${l.id})" ${S.gold<curOwed(l)?'disabled':''}>بازپرداخت</button></div>`).join('')||'<p class="m">بدهی ندارید.</p>');
- h+=`<h2>وام از معبد</h2><div class="m">۵٪ سود برای ۶۰ روز. پرداخت به‌موقع اعتبار را بالا می‌برد؛ تأخیر ۱ ستاره کم می‌کند و معبد از انبارتان برمی‌دارد.</div><div class="bzb" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${[500,1000,2000].map(a=>lb('temple',a)).join('')}</div>`;
+ h+='<h2>وام‌های من</h2>'+(L.map(l=>`<div class="bzr"><img class="ga" src="assets/ui/v6/${l.kind=='temple'?'priest':'scribe'}.webp" alt=""><div class="bzt"><b>${l.kind=='temple'?'وام خزانه‌ی '+shrine(l.c||S.home):'قرارداد هرّانو'}</b><div class="m">اصل ${f(l.amt)} · سررسید ${f(l.due-S.day)} روز دیگر${l.late?' · <span class="up">عقب‌افتاده</span>':''}<br>تسویه امروز: <b>${f(curOwed(l))}</b></div></div><button onclick="repay(${l.id})" ${S.gold<curOwed(l)?'disabled':''}>بازپرداخت</button></div>`).join('')||'<p class="m">بدهی ندارید.</p>');
+ h+=`<h2>وام از ${sh}</h2><div class="m">۵٪ سود برای ۶۰ روز. پرداخت به‌موقع اعتبار را بالا می‌برد؛ تأخیر ۱ ستاره کم می‌کند و طلبکار از انبارتان برمی‌دارد.</div><div class="bzb" style="grid-template-columns:repeat(3,1fr);margin-top:6px">${[500,1000,2000].map(a=>lb('temple',a)).join('')}</div>`;
  h+=`<h2>شراکت با خاندان بازرگان (هرّانو)</h2><div class="bzr"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/scribe.webp" alt=""><div class="bzt"><div class="m">سرمایه از خاندان؛ ۴۰٪ سود مال او و در ضرر نیمی از ضرر با اوست. ۴۵ روز.</div></div></div><div class="bzb">${[1000,2500].map(a=>lb('harranu',a)).join('')}</div>`;
- h+=`<h2>سپرده در معبد</h2><div class="m">پول امن می‌ماند ولی هر ۳۰ روز ۰٫۳٪ کارمزد دارد. موجود: <b>${f(S.deposit)}</b></div><div class="bzb"><button class="o" onclick="dep(500)">سپرده ۵۰۰</button><button class="o" onclick="dep(2000)">سپرده ۲۰۰۰</button><button class="o" onclick="wdr()" ${S.deposit?'':'disabled'}>برداشت همه</button></div>`;
- h+=`<h2>صرافی (نقره و دریک)</h2><div class="m">هر مثقال نقره = <b class="${S.rate>1?'up':'dn'}">${S.rate.toFixed(2).replace('.','٫')}</b> دریک (با ۲٪ کارمزد). موجود: ${f(S.silver)} مثقال</div><div class="bzb"><button class="o" onclick="buySilver(500)">خرید با ۵۰۰</button><button class="o" onclick="sellSilver(500)" ${S.silver?'':'disabled'}>فروش ۵۰۰ مثقال</button><button class="o" onclick="sellSilver(1e9)" ${S.silver?'':'disabled'}>فروش همه</button></div>`;
+ h+=`<h2>سپرده در ${sh}</h2><div class="m">پول امن می‌ماند ولی هر ۳۰ روز ۰٫۳٪ کارمزد دارد. موجود: <b>${f(S.deposit)}</b></div><div class="bzb"><button class="o" onclick="dep(500)">سپرده ۵۰۰</button><button class="o" onclick="dep(2000)">سپرده ۲۰۰۰</button><button class="o" onclick="wdr()" ${S.deposit?'':'disabled'}>برداشت همه</button></div>`;
+ mxInit();h+=`<h2>صرافی طلا و نقره</h2><div class="m">خرید و فروش طلا و نقره در اداره‌ی دولتی هر شهر است (دیوان، خزانه‌ی معبد یا شورای بازرگانان). دارایی شما: ${f1(S.mt.gold)} مثقال طلا · ${f1(S.mt.silver)} مثقال نقره${S.lic?' · مجوز صادرات و واردات دارید':''}</div>`;
  const nx=90-S.day%90;h+=`<h2>خراج ساتراپی</h2><div class="bzr"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/satrap.webp" alt=""><div class="bzt"><div class="m">هر ۹۰ روز ۱٫۵٪ ثروت بالای ۵٬۰۰۰ دریک به خزانه می‌رود؛ ${f(nx)} روز دیگر.</div></div></div>`;
- const o=S.order;h+=`<h2>فرمان شاه</h2>`+(o?`<div class="bzr"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/darius.webp" alt=""><div class="bzt"><div class="m">${f(o.q)} بار ${G[o.g][0]} به انبار ${C[S.home].n} تا ${f(o.due-S.day)} روز دیگر. قیمت خرید دربار: <b>${f(o.price)}</b> برای هر بار.<br>در انبار دارید: ${f(S.wh[o.g]?S.wh[o.g].q:0)}</div></div><button onclick="deliver()" ${S.wh[o.g]&&S.wh[o.g].q>=o.q?'':'disabled'}>تحویل</button></div>`:'<p class="m">فعلاً فرمانی نیست.</p>');
  return h}
 function openLedger(){const d=document.getElementById('ledger');if(d){d.open=true;d.scrollIntoView({behavior:'smooth',block:'start'})}}
 function shopHTML(){return adCard()+`<div class="bzh"><img class="ga" style="width:64px;height:64px" src="assets/ui/v6/emblem.webp" alt=""><div><b>خرید دریک</b><div class="m">قیمت نهایی از فروشگاه دریافت می‌شود. پرداخت واقعی هنوز وصل نیست.</div></div></div>`+[['بسته‌ی کوچک',500],['بسته‌ی میانه',2500],['بسته‌ی بزرگ',12000]].map(([n,a])=>`<div class="bzr"><img class="ga" style="width:56px;height:56px" src="${artUrl('metal')}" alt=""><div class="bzt"><b>${n}</b><div class="m">${f(a)} دریک</div></div><button class="o" onclick="S.note='پرداخت واقعی در نسخه نهایی وصل می‌شود.';render()">خرید</button></div>`).join('')+'<div class="m">پیش از پرداخت، تعداد دریک و مبلغ نهایی را بررسی کنید.</div>'+sceneNote()}
@@ -810,21 +852,40 @@ function cityHTML(){const c=S.selCity,P=propsOf(c),z=Z[C[c].z];
  h+='';
  return h}
 
-function orderCard(np){const o=S.order;if(!o)return'<div class="m">فرمانی از شاه نیست.</div>';
- return`<div class="car" style="display:flex;gap:8px;align-items:center">${np?'':'<img src="assets/ui/people/darius.webp" style="width:64px;height:64px;flex:0 0 auto">'}<div><b>فرمان داریوش:</b> ${f(o.q)} بار ${G[o.g][0]} به انبار ${C[S.home].n} تا ${f(o.due-S.day)} روز دیگر (هر بار ${f(o.price)}). دارید: ${f(S.wh[o.g]?S.wh[o.g].q:0)} <button onclick="deliver()" ${S.wh[o.g]&&S.wh[o.g].q>=o.q?'':'disabled'}>تحویل</button></div></div>`}
 function audience(){if((S.aud||0)>S.day||S.gold<800)return;S.gold-=800;S.led.gift=(S.led.gift||0)+800;S.aud=S.day+60;S.rep=Math.min(6,S.rep+1);log('در بار عام داریوش حضور یافتید و هدیه تقدیم کردید؛ اعتبارتان +۱.');render()}
 function buyPermit(c){if(S.gold<400||(S.perk[c]&&S.perk[c].tax>S.day))return;S.gold-=400;S.led.tribute+=400;const pk=S.perk[c]||(S.perk[c]={});pk.tax=S.day+30;log('پروانه دیوان ساتراپ '+C[c].n+': ۳۰ روز بدون عوارض فروش.');render()}
-function bossHTML(c){const z=C[c].z,o=S.order,evs=S.ev.filter(e=>e.c==c),other=S.ev.filter(e=>e.c!=c);
+/* ===== صرافی طلا و نقره در اداره‌ی دولتی هر شهر؛ قیمت‌ها نوسان دارند ===== */
+const MX0={g:120,s:8},MXN={g:'طلا',s:'نقره'},MXF=.025,LIC_GOLD=5;
+function mxInit(){S.mt=S.mt||{gold:0,silver:0};S.mx=S.mx||{g:MX0.g,s:MX0.s,tg:0,ts:0,hg:[],hs:[]}}
+const rn=()=>{let u=0,v=0;while(!u)u=Math.random();while(!v)v=Math.random();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)};
+/* هر فلز یک روند چندهفته‌ای دارد که گاهی عوض می‌شود، به‌علاوه‌ی نوسان روزانه و کشش به قیمت پایه؛ جنگ طلا را گران‌تر می‌کند */
+function mxTick(){mxInit();const X=S.mx,war=S.ev.some(e=>e.type=='warbuy'||e.type=='warloan');
+ ['g','s'].forEach(k=>{if(Math.random()<.04)X['t'+k]=(Math.random()-.5)*.012;const r=X['t'+k]+(k=='g'&&war?.002:0)+.014*rn()+.03*Math.log(MX0[k]/X[k]);
+  X[k]=Math.min(MX0[k]*1.8,Math.max(MX0[k]*.55,X[k]*Math.exp(r)));const h=X['h'+k];h.push(+X[k].toFixed(2));if(h.length>90)h.shift()})}
+const metalsV=()=>{const M=S.mt||{},X=S.mx||MX0;return(M.gold||0)*X.g+(M.silver||0)*X.s+(S.lic||0)*X.g};
+function mxBuy(m,q){mxInit();const p=S.mx[m]*(1+MXF);q=Math.min(q,Math.floor(S.gold/p));if(q<=0)return;S.gold-=q*p;S.mt[m=='g'?'gold':'silver']+=q;log('صرافی: خرید '+f(q)+' مثقال '+MXN[m]+' به '+f(q*p)+' دریک.');render()}
+function mxSell(m,q){mxInit();const k=m=='g'?'gold':'silver';q=Math.min(q,S.mt[k]);if(q<=0)return;const p=S.mx[m]*(1-MXF);S.mt[k]-=q;if(S.mt[k]<1e-6)S.mt[k]=0;S.gold+=q*p;log('صرافی: فروش '+f1(q)+' مثقال '+MXN[m]+' به '+f(q*p)+' دریک.');render()}
+function licOn(){mxInit();if(S.lic||S.mt.gold<LIC_GOLD)return;S.mt.gold-=LIC_GOLD;S.lic=LIC_GOLD;log('مجوز صادرات و واردات گرفتید؛ '+f(LIC_GOLD)+' مثقال طلا نزد دیوان سپرده شد.');pop('📜 مجوز صادرات و واردات صادر شد');render()}
+function licOff(){if(!S.lic)return;mxInit();S.mt.gold+=S.lic;log('مجوز صادرات و واردات را پس دادید؛ '+f(S.lic)+' مثقال طلای سپرده برگشت.');S.lic=0;render()}
+function spark(h){if(!h||h.length<2)return'';const mn=Math.min(...h),mx=Math.max(...h),r=mx-mn||1;return`<svg class="spk" viewBox="0 0 100 28" preserveAspectRatio="none"><polyline fill="none" stroke="${h[h.length-1]>=h[0]?'#2f7d4f':'#b3362c'}" stroke-width="1.6" points="${h.map((v,i)=>(i/(h.length-1)*100).toFixed(1)+','+(26-(v-mn)/r*24).toFixed(1)).join(' ')}"/></svg>`}
+function exHTML(c){mxInit();const X=S.mx,M=S.mt,z=C[c].z,office=z=='gov'?'دیوان':z=='temple'?'خزانه‌ی معبد':'شورای بازرگانان';
+ const row=(m,qs)=>{const k=m=='g'?'gold':'silver',h=X['h'+m],old=h.length?h[Math.max(0,h.length-31)]:X[m],ch=(X[m]/old-1)*100,have=M[k];
+  return`<div class="exr"><div class="bzh"><img class="ga" src="assets/ui/goods/${k}.webp" data-rt="3" onerror="this.onerror=null;this.src='assets/ui/hud/coin.webp'" alt=""><div style="flex:1"><b>${MXN[m]}</b> · هر مثقال <b>${f1(X[m])}</b> دریک <span class="${ch>=0?'dn':'up'}">${ch>=0?'▲':'▼'} ${f1(Math.abs(ch))}٪</span><div class="m">خرید ${f1(X[m]*(1+MXF))} · فروش ${f1(X[m]*(1-MXF))} · دارید ${f1(have)} مثقال (${f(have*X[m])} دریک)</div></div></div>${spark(h)}
+  <div class="bzb" style="grid-template-columns:repeat(4,1fr)">${qs.map(q=>`<button onclick="mxBuy('${m}',${q})" ${S.gold<q*X[m]*(1+MXF)?'disabled':''}>خرید ${f(q)}</button>`).join('')}<button class="sell" onclick="mxSell('${m}',${qs[0]})" ${have<qs[0]?'disabled':''}>فروش ${f(qs[0])}</button><button class="sell" onclick="mxSell('${m}',${have})" ${have>0?'':'disabled'}>فروش همه</button></div></div>`};
+ return`<h2 style="margin-top:10px">صرافی ${office} ${C[c].n}</h2><div class="m">دریک بدهید و طلا یا نقره بگیرید، یا برعکس. قیمت‌ها هر روز نوسان دارد (نمودار ۹۰ روز اخیر)؛ ارزان بخرید و گران بفروشید. کارمزد صرافی ${f1(MXF*100)}٪.</div>${row('g',[1,5])}${row('s',[10,50])}
+ <h2 style="margin-top:10px">مجوز صادرات و واردات</h2><div class="m">برای معامله در شهرهای بیرون از شاهنشاهی باید ${f(LIC_GOLD)} مثقال طلا نزد دیوان سپرده بگذارید. معامله با بیگانگان فقط با نقره است. هر وقت مجوز را پس بدهید، طلای سپرده برمی‌گردد.</div>${S.lic?`<div class="dn" style="margin:6px 0">مجوز دارید ✓ (${f(S.lic)} مثقال طلا سپرده)</div><button class="o" onclick="licOff()">پس‌دادن مجوز و گرفتن سپرده</button>`:`<button onclick="licOn()" ${M.gold<LIC_GOLD?'disabled':''}>سپردن ${f(LIC_GOLD)} مثقال طلا و گرفتن مجوز</button>${M.gold<LIC_GOLD?'<div class="m">طلای کافی ندارید؛ از صرافی بخرید.</div>':''}`}`}
+function bossHTML(c){return bossHTML0(c)+exHTML(c)}
+function bossHTML0(c){const z=C[c].z,evs=S.ev.filter(e=>e.c==c),other=S.ev.filter(e=>e.c!=c);
  const nx=90-S.day%90,tr=`<div class="m">خراج ساتراپی: هر ۹۰ روز ۱٫۵٪ ثروت بالای ۵٬۰۰۰؛ ${f(nx)} روز دیگر.</div>`;
- if(z!='gov')return`<h2>${z=='temple'?'خزانه معبد':'شورای بازرگانان'}</h2><p>${z=='temple'?'معبد سهم خود را از تولید می‌گیرد و در عوض با ثبات قیمت و بیمه کارگاه‌ها پاسخ می‌دهد. هر ماه بخشی از تولیدات شهر رایگان بین مردم پخش می‌شود و سهمی هم به بازرگانان صاحب خانه می‌رسد (خراج کاهنان ۶٪).':'بازرگانان و ناخدایان شهر را خودشان اداره می‌کنند: عوارض کم، قانون کم، خطر زیاد.'}</p>${tr}`+(evs.length?evs.map(evHTML).join(''):'')+orderCard()+(c=='sur'?councilHTML(c):'');
+ if(z!='gov')return`<h2>${z=='temple'?'خزانه معبد':'شورای بازرگانان'}</h2><p>${z=='temple'?'معبد سهم خود را از تولید می‌گیرد و در عوض با ثبات قیمت و بیمه کارگاه‌ها پاسخ می‌دهد. هر ماه بخشی از تولیدات شهر رایگان بین مردم پخش می‌شود و سهمی هم به بازرگانان صاحب خانه می‌رسد (خراج کاهنان ۶٪).':'بازرگانان و ناخدایان شهر را خودشان اداره می‌کنند: عوارض کم، قانون کم، خطر زیاد.'}</p>${tr}`+(evs.length?evs.map(evHTML).join(''):'')+msCity(c)+(c=='sur'?councilHTML(c):'');
  if(c=='parsa'){const w=(S.aud||0)>S.day;
   return`<div style="display:flex;gap:8px;align-items:center"><img src="assets/ui/people/darius.webp" style="width:72px;height:72px"><div><h2 style="margin:0">دربار داریوش، تخت‌جمشید</h2><span class="m">شاه شاهان فرمان می‌دهد و ساتراپ‌ها اجرا می‌کنند.</span></div></div>`
-  +`<h2 style="margin-top:10px">فرمان‌ها</h2>`+orderCard(1)
+  +`<h2 style="margin-top:10px">فرمان‌ها</h2>`+msCity(c)
   +`<h2 style="margin-top:10px">نیازهای شاه</h2>`+(S.ev.filter(e=>['warbuy','warloan','feast','tender','rent'].includes(e.type)).length?S.ev.filter(e=>['warbuy','warloan','feast','tender','rent'].includes(e.type)).map(e=>e.c==c?evHTML(e):`<div class="car ev">${evIcon(e.type)}<b>${e.name}</b> در ${C[e.c].n} · ${f(e.end-S.day)} روز مانده <button class="o" onclick="cityTap('${e.c}')">رفتن</button></div>`).join(''):'<div class="m">فعلاً نیازی اعلام نشده.</div>')
   +`<h2 style="margin-top:10px">بار عام</h2><p class="m">با تقدیم هدیه به شاه نزد دربار اعتبار می‌گیرید (هر ۶۰ روز یک بار).</p><button onclick="audience()" ${w||S.gold<800?'disabled':''}>تقدیم هدیه (۸۰۰) ${w?'· '+f(S.aud-S.day)+' روز دیگر':''}</button>`+tr}
  const pk=S.perk&&S.perk[c]&&S.perk[c].tax>S.day;
  return`<div style="display:flex;gap:8px;align-items:center"><img src="assets/ui/people/${c=='susa'?'scribe':'satrap'}.webp" style="width:64px;height:64px"><div><h2 style="margin:0">دیوان ساتراپ ${C[c].n}</h2><span class="m">نمایندگان شاه: خراج، پروانه و فرمان‌های دربار.</span></div></div>`
-  +`<h2 style="margin-top:10px">فرمان‌های دربار</h2>`+orderCard()+(evs.length?'<h2 style="margin-top:10px">درخواست‌های این شهر</h2>'+evs.map(evHTML).join(''):'')
+  +`<h2 style="margin-top:10px">فرمان‌های دربار</h2>`+msCity(c)+(evs.length?'<h2 style="margin-top:10px">درخواست‌های این شهر</h2>'+evs.map(evHTML).join(''):'')
   +`<h2 style="margin-top:10px">پروانه معافیت</h2><p class="m">با پرداخت ۴۰۰ دریک، ۳۰ روز عوارض فروش در ${C[c].n} نمی‌پردازید.</p><button onclick="buyPermit('${c}')" ${S.gold<400||pk?'disabled':''}>${pk?'پروانه فعال ('+f(S.perk[c].tax-S.day)+' روز)':'خرید پروانه (۴۰۰)'}</button>`+tr
   +(c=='sardis'?councilHTML(c):'')+``}
 const SHIP=900;
@@ -838,8 +899,7 @@ function councilHTML(c){const n=S.ship?S.ship.n:0,ok=canTrade(c);
  if(c=='sur')h+='<h2 style="margin-top:10px">⚓ سهام کشتیرانی</h2><p class="m">کشتی‌های بازرگانان صور هر ماه سود می‌دهند، ولی گاهی (حدود ۶٪ ماه‌ها) یکی غرق می‌شود. هر سهم '+f(SHIP)+' دریک، حداکثر ۸ سهم، فروش '+f(SHIP*.9)+'.</p><div>سهم شما: <b>'+f(n)+'</b> <button onclick="shipBuy()" '+(n>=8||S.gold<SHIP||!ok?'disabled':'')+'>خرید سهم</button> <button class="o" onclick="shipSell()" '+(n?'':'disabled')+'>فروش سهم</button></div>';
  return h}
 function bldHTML(){const c=S.selCity,k=S.bk,P=propsOf(c),z=C[c].z;const B=t=>`<button class="o" onclick="tab('${t}')">`;
- if(k=='temple'){const pr={sur:'priest-sur',babel:'priest-babel',sardis:'priest-sardis'}[c]||'priest-fire';return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><img src="assets/ui/people/${pr}.webp" style="width:56px;height:56px"><span class="m">کاهن معبد: «پیشکش‌ها و وام معبد با ماست.»</span></div>`+finHTML()}
- if(k=='temple_old')return`<h2>${z=='temple'?'اساگیلا، معبد و خزانه':'معبد '+C[c].n}</h2><p>${z=='temple'?'کاهنان بابل دارایی معبد را وام می‌دهند و سپرده نگه می‌دارند؛ خاندان‌های بازرگان این‌جا شراکت سفر (هرّانو) می‌بندند.':'معبد شهر محل سپرده امن، وام با سود و صرافی نقره است. اعتبار شما نزد کاهنان با پرداخت به‌موقع بالا می‌رود.'}</p><div class="m">اعتبار: ${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)}</div>${B('fin')}رفتن به وام، سپرده و صرافی</button>`;
+ if(k=='temple'){const pr={sur:'priest-sur',babel:'priest-babel',sardis:'priest-sardis'}[c]||'priest-fire';return `<div style="display:flex;gap:8px;align-items:center;margin-bottom:6px"><img src="assets/ui/people/${pr}.webp" style="width:56px;height:56px"><span class="m">${clergyHead(c)}: «وام، سپرده و صرافی ${shrine(c)} در خدمت بازرگانان است.»</span></div>`+finHTML()}
  if(k=='boss')return bossHTML(c);
  if(k=='yard')return`<h2>${c=='sur'?'لنگرگاه':'کاروانسرا'} ${C[c].n}</h2><p>کاروان‌ها این‌جا می‌مانند، بار می‌زنند و راه می‌افتند. کاروان تازه و نگهبان هم این‌جا استخدام می‌شود.</p><div>کاروان‌های حاضر: ${carAt(c).map(x=>x.name).join('، ')||'هیچ'}</div><button onclick="build('car')" ${S.gold<800?'disabled':''}>خرید کاروان این‌جا (۸۰۰)</button> <button onclick="build('guard')" ${S.guard||S.gold<300?'disabled':''}>نگهبان ${S.guard?'✓':'(۳۰۰)'}</button> ${B('cars')}مدیریت کاروان‌ها</button>`;
  if(k=='biz')return`<div class="bzh"><img class="ga" style="width:60px;height:60px" src="${artUrl(({susa:'grain',babel:'date',sur:'purple',parsa:'wine',sardis:'metal',bakhtar:'lapis'})[c]||'farm')}" alt="" onerror="this.style.visibility='hidden'"><div><b>${BIZ[c][1]} ${BIZ[c][0]}</b><div class="m">بنگاه بزرگ ${C[c].n}</div></div></div><p>تا ۵ سهم، هر سهم ۱۰۰۰ دریک. هر ماه ۲ تا ۶٪ سود می‌دهد و گاهی (۵٪ موارد) ۱۰٪ زیان. فروش سهم ۸۰۰ دریک.</p>${P?`<div class="tiles"><div><span class="m">سهم شما</span><b>${f(P.shares)} از ۵</b></div><div><span class="m">صندوق</span><b>${f(S.gold)}</b></div></div><div class="bzb"><button onclick="buyShare('${c}')" ${P.shares>=5||S.gold<1000?'disabled':''}>خرید سهم (۱٬۰۰۰)</button><button class="sell" onclick="sellShare('${c}')" ${P.shares?'':'disabled'}>فروش سهم (۸۰۰)</button></div>${P.shares>=5?'<div class="m">به سقف سهم رسیده‌اید.</div>':S.gold<1000?'<div class="m up">پول کافی برای خرید سهم نیست.</div>':''}`:'<div class="m">برای سرمایه‌گذاری باید در این شهر خانه داشته باشید.</div>'}`;
@@ -848,24 +908,26 @@ function bldHTML(){const c=S.selCity,k=S.bk,P=propsOf(c),z=C[c].z;const B=t=>`<b
  return cityHTML()}
 function plotHTML(){const c=S.selCity,i=S.pi,P=propsOf(c),pl=P&&P.plots[i];
  if(!P)return`<h2>زمین</h2><p>برای ساخت در ${C[c].n} اول باید این‌جا خانه بخرید.</p>${carAt(c).length?`<button onclick="buyHouse('${c}')" ${S.gold<houseCost(c)?'disabled':''}>خرید خانه (${f(houseCost(c))})</button>`:'<div class="m">کاروانتان باید این‌جا باشد.</div>'}`;
- if(pl){const T=PT[pl.t];return`<h2>${T.ic} ${T.n}</h2><p>${T.desc}</p>${(pl.t=='farm'||T.crop)?`<div>محصول: ${G[T.crop||farmGood(c)][0]} · قرارداد: <button class="o" onclick="toggleMode('${c}',${i})">${pl.mode=='share'?'سهم‌بری (پرنوسان)':'اجاره ثابت (۲۰۰ دریک)'}</button></div>`:''}${T.in?`<div class="m">ورودی از انبار همین شهر: ${Object.keys(T.in).map(g=>T.in[g]+' '+G[g][0]).join('، ')} (موجود: ${Object.keys(T.in).map(g=>f(P.wh[g]?P.wh[g].q:0)).join('، ')})</div>`:''}<button class="sell" style="width:100%;margin-top:8px" onclick="if(confirm('فروش ${T.n} به ${f(T.cost*.5)} دریک؟'))sellPlot('${c}',${i})">فروش ملک (${f(T.cost*.5)})</button>`}
+ if(pl){const T=PT[pl.t];return`<h2>${T.ic} ${T.n}</h2><p>${T.desc}</p>${(pl.t=='farm'||T.crop)?`<div>محصول: ${G[T.crop||farmGood(c)][0]} · قرارداد: <button class="o" onclick="toggleMode('${c}',${i})">${pl.mode=='share'?'سهم‌بری (پرنوسان)':'اجاره ثابت (۲۰۰ دریک)'}</button></div>`:''}${T.in?`<div class="m">ورودی از انبار همین شهر: ${Object.keys(T.in).map(g=>T.in[g]+' '+G[g][0]).join('، ')} (موجود: ${Object.keys(T.in).map(g=>f(P.wh[g]?P.wh[g].q:0)).join('، ')})</div>`:''}${upHTML(c,i,pl)}<button class="sell" style="width:100%;margin-top:8px" onclick="if(confirm('فروش ${T.n} به ${f(T.cost*.5)} دریک؟'))sellPlot('${c}',${i})">فروش ملک (${f(T.cost*.5)})</button>`}
  const opts=Object.keys(PT).filter(t=>canBuild(c,t));
- return`<h2>زمین خالی ${f(i+1)} در ${C[c].n}</h2><p class="m">چه بسازیم؟ صندوق شما: <b>${f(S.gold)}</b></p>`+opts.map(t=>{const pc=plotCost(c,t),T=PT[t],ar={grainfarm:'grain',datefarm:'date',herd:'herd',loom:'cloth',winery:'wine',smith:'metal',dye:'purple',mine:'lapis',cedar:'cedar',store:'farm'}[t]||'farm';return`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="${artUrl(ar)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${T.n}</b><div class="m">هزینه‌ی ساخت ${f(pc)} دریک${T.wage?' · دستمزد روزی '+f(T.wage):' · بدون دستمزد'}</div></div></div><div class="m" style="margin:4px 0">${T.desc}</div><button style="width:100%" onclick="buildPlot('${c}',${i},'${t}')" ${S.gold<pc?'disabled':''}>${S.gold<pc?'پول کافی نیست · ':''}ساخت (${f(pc)})</button></div>`}).join('')}
+ return`<h2>زمین خالی ${f(i+1)} در ${C[c].n}</h2><p class="m">چه بسازیم؟ صندوق شما: <b>${f(S.gold)}</b></p>`+opts.map(t=>{const pc=plotCost(c,t),T=PT[t],ar={grainfarm:'grain',datefarm:'date',herd:'herd',loom:'brocade',winery:'wine',smith:'metal',dye:'purple',mine:'lapis',cedar:'cedar',saffron:'saffron',nuts:'nuts',glass:'glass',silk:'silk',store:'farm'}[t]||'farm';return`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="${artUrl(ar)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${T.n}</b><div class="m">هزینه‌ی ساخت ${f(pc)} دریک${T.wage?' · دستمزد روزی '+f(T.wage):' · بدون دستمزد'}</div></div></div><div class="m" style="margin:4px 0">${T.desc}</div><button style="width:100%" onclick="buildPlot('${c}',${i},'${t}')" ${S.gold<pc?'disabled':''}>${S.gold<pc?'پول کافی نیست · ':''}ساخت (${f(pc)})</button></div>`}).join('')}
 function render(){
- document.getElementById('ov').innerHTML=S.choice?`<div class="ov"><div class="box"><h3>${S.choice.title}</h3><p>${S.choice.text}</p>${S.choice.opts.map((t,i)=>`<button onclick="choose(${i})">${t}</button>`).join('')}</div></div>`:'';
+ const mp=S.msPop&&(S.ms||[]).find(m=>m.id==S.msPop);if(S.msPop&&!mp)S.msPop=null;
+ setH(document.getElementById('ov'),!S.choice&&mp?`<div class="ov"><div class="msbox">${msCard(mp,1)}</div></div>`:S.choice?`<div class="ov"><div class="box"><h3>${S.choice.title}</h3><p>${S.choice.text}</p>${S.choice.opts.map((t,i)=>`<button onclick="choose(${i})">${t}</button>`).join('')}</div></div>`:'');
  updateBar();
  const city=!!S.home&&S.view=='city';
  {const sv=city?citySVG(S.selCity):worldSVG();if(sv!==window.LASTSV){const m=document.getElementById('map'),old=m.querySelector('#tl');if(old)old.remove();m.innerHTML=sv;const nt=m.querySelector('#tl');if(old&&nt)nt.replaceWith(old);window.LASTSV=sv}if(city&&!(ART[S.selCity]&&ARTOK[S.selCity]))LBL=[];drawLabels()}
  applyView();drawCars();
- document.getElementById('backfab').innerHTML=city?'<button class="fi" style="background-image:url(assets/ui/fab/world.webp)" onclick="leave()"></button>':'';
- document.body.classList.toggle('incity',city);document.getElementById('places').innerHTML=city?placesHTML(S.selCity):'';
- document.getElementById('chips').innerHTML=city?S.ev.filter(e=>e.c==S.selCity).map(e=>`<button onclick="cityTap('${e.c}')">${evIcon(e.type)}${e.name} · ${f(e.end-S.day)} روز</button>`).join(''):'';
+ setH(document.getElementById('backfab'),city?'<button class="fi" style="background-image:url(assets/ui/fab/world.webp)" onclick="leave()"></button>':'');
+ document.body.classList.toggle('incity',city);setH(document.getElementById('places'),city?placesHTML(S.selCity):'');
+ setH(document.getElementById('chips'),city?S.ev.filter(e=>e.c==S.selCity).map(e=>`<button onclick="cityTap('${e.c}')">${evIcon(e.type)}${e.name} · ${f(e.end-S.day)} روز</button>`).join(''):'');
  updateToast();updateSheet()}
 
 /* ===== v6: بازی نقشه‌محور ===== */
-const TI={ov:'overview',cars:'caravans',wh:'warehouses',fin:'finance'};
-const DT=['ov','cars','wh','fin'];
-const DTN={ov:'امروز',cars:'کاروان‌ها',wh:'انبار و املاک',fin:'مالی',stats:'آمار',shop:'خزانه',news:'اخبار',help:'راهنما',set:'تنظیمات'};
+const TI={ov:'overview',ms:'news',ag:'caravans',cars:'caravans',wh:'warehouses',fin:'finance'};
+const DT=['ov','ms','ag','cars','wh','fin'];
+const DTS={ov:'امروز',ms:'ماموریت',ag:'نماینده',cars:'کاروان',wh:'انبار',fin:'مالی'};
+const DTN={ov:'امروز',ms:'ماموریت‌ها',ag:'نمایندگان تجارتخانه',cars:'کاروان‌ها',wh:'انبار و املاک',fin:'مالی',stats:'آمار',shop:'خزانه',news:'اخبار',help:'راهنما',set:'تنظیمات'};
 const EVIMG={feast:'feast',alms:'alms',portloan:'portloan',portwood:'portwood',warbuy:'warbuy',warloan:'warloan'};const evIcon=t=>EVIMG[t]?`<img src="assets/ui/events/${EVIMG[t]}.webp">`:EVI[t]+' ';
 const EVI={tender:'📜',rent:'🐪',council:'🤝',feast:'🎉',alms:'🕌',portloan:'⚓',portwood:'🪵',warbuy:'⚔️',warloan:'👑'};
 const BT={temple:'معبد',boss:'دیوان / کاخ',yard:'کاروانسرا',biz:'بنگاه بزرگ شهر',house:'خانه و انبار'};
@@ -887,7 +949,7 @@ function taxOf(c){if(holiday())return 0;if(S.k&&S.k.free>S.day)return 0;if(S.per
 function payPat(c,i){const b=POW[c]&&POW[c][i];if(!b||patOn(c,i))return;const x=patCost(b);if(S.gold<x)return;S.gold-=x;S.led.tribute+=x;S.pat=S.pat||{};(S.pat[c]=S.pat[c]||{})[i]=b[3]=='perm'?1e9:S.day+b[3];log(b[3]=='perm'?'خراج بزرگ به '+b[0]+' پرداخت شد؛ «معتمد معبد» شدید و در '+C[c].n+' برای همیشه معافید.':'خراج به '+b[0]+' ('+C[c].n+') پرداخت شد؛ '+f(b[3])+' روز معافید.');pop(b[1]+' '+b[0]+' · معافیت');render()}
 function powHTML(c){const B=POW[c];if(!B)return'';let h='<h2 style="margin-top:8px">قدرت‌های شهر</h2>';
  B.forEach((b,i)=>{const on=patOn(c,i),left=on?(S.pat[c][i]>1e8?'برای همیشه':f(S.pat[c][i]-S.day)+' روز مانده'):'';
-  h+=`<div class="car" style="padding:8px 10px"><img class="ga" style="float:inline-start;margin-inline-start:8px;width:48px;height:48px" src="assets/ui/v6/${b[0].includes('معبد')||b[0].includes('کاهن')?'priest':'satrap'}.webp" alt=""><b>${b[1]} ${b[0]}</b> <span class="m">· سهم از هر فروش ${f(b[2]*100)}٪</span>${b[4]?'<div class="m">'+b[4]+'</div>':''}${on?'<div class="dn">معاف شده‌اید · '+left+'</div>':`<button onclick="payPat('${c}',${i})" ${S.gold<patCost(b)?'disabled':''}>${b[3]=='perm'?'خراج بزرگ و معتمد معبد شدن':'خراج بزرگ'} (${f(patCost(b))})</button>`}</div>`});
+  h+=`<div class="car" style="padding:8px 10px"><img class="ga" style="float:inline-start;margin-inline-start:8px;width:48px;height:48px" src="${b[0].includes('موبد')?'assets/ui/people/priest-fire.webp':b[0].includes('شاه')?'assets/ui/people/darius.webp':artUrl(b[0].includes('معبد')||b[0].includes('کاهن')?'priest':'satrap')}" alt=""><b>${b[1]} ${b[0]}</b> <span class="m">· سهم از هر فروش ${f(b[2]*100)}٪</span>${b[4]?'<div class="m">'+b[4]+'</div>':''}${on?'<div class="dn">معاف شده‌اید · '+left+'</div>':`<button onclick="payPat('${c}',${i})" ${S.gold<patCost(b)?'disabled':''}>${b[3]=='perm'?'خراج بزرگ و معتمد معبد شدن':'خراج بزرگ'} (${f(patCost(b))})</button>`}</div>`});
  return h}
 const discOf=c=>(S.perk&&S.perk[c]&&S.perk[c].disc>S.day)?.75:1;
 const houseCost=c=>Math.round(2000*(HK[c]||1)*discOf(c));
@@ -900,6 +962,126 @@ function upgradeHTML(c){const L=carLv(c);
  const w=upWait(c),p=UPC[L];
  if(w>0)return h+`<div class="m">ارتقا بعدی (${f(p)} دریک): ${f(w)} روز دیگر ممکن می‌شود.</div>`;
  return h+`<button onclick="upgradeCar(${c.id})" ${S.gold<p||!c.at?'disabled':''}>⬆ ارتقا به «${LVN[L+1]}»: ظرفیت ${f(CAPS[L+1])} و سرعت ${f1(SPD[L+1]/SPD[L])} برابر سریع‌تر (${f(p)} دریک)</button>${c.at?'':'<span class="m"> فقط در شهر ممکن است.</span>'}`}
+/* ===== نمایندگان: هر نماینده یک کاروان را روی مسیری تا ۳ شهر (به‌جز شهر خانگی) خودکار می‌گرداند ===== */
+const AG_HIRE=500,AG_WAGE=4,AG_MAX=3,AG_STOPS=3;
+const AGN=['آرتاباز','داتیس','فرناک','بگابوخش','هوتن','ویدرنه','اوتانه','آریارمن','سپیتمه','مگابیز'];
+const AG_IMG='assets/ui/people/agent.webp';
+const agOf=id=>(S.agents||[]).find(a=>a.id==id);
+const agCar=a=>a&&a.car?S.cars.find(c=>c.id==a.car):null;
+const agCities=()=>ids.filter(c=>!C[c].k&&!C[c].f&&!locked(c));
+function agLog(a,t){a.last.unshift(dateStr()+' · '+t);if(a.last.length>5)a.last.pop();log('🧑‍💼 '+a.name+' · '+t)}
+function agHire(){S.agents=S.agents||[];if(S.agents.length>=AG_MAX||S.gold<AG_HIRE)return;S.gold-=AG_HIRE;S.led.wage+=AG_HIRE;
+ const used=S.agents.map(a=>a.name),name=pick(AGN.filter(n=>!used.includes(n)))||'نماینده',id=S.nextAg=(S.nextAg||0)+1;
+ S.agents.push({id,name,car:null,budget:1000,spent:0,noLoss:true,on:false,i:0,stops:[{c:S.home,buy:'',bsrc:'mk',sell:'',sdst:'wh'}],st:{rounds:0,buy:0,sell:0,profit:0},last:[]});
+ log('🧑‍💼 '+name+' نماینده‌ی تجارتخانه شد.');pop('🧑‍💼 '+name+' استخدام شد؛ کاروانی به او بسپارید و مسیرش را بچینید.',5000);render()}
+function agFire(id){const a=agOf(id);if(!a)return;agRelease(id,1);S.agents=S.agents.filter(x=>x!==a);log('🧑‍💼 قرارداد '+a.name+' تمام شد.');render()}
+function agAssign(id,cid){const a=agOf(id),car=S.cars.find(c=>c.id==+cid);if(!a||!car||car.agent||a.car)return;a.car=car.id;car.agent=a.id;car.dest=null;render()}
+function agBuyCar(id){const a=agOf(id);if(!a||a.car||S.gold<800)return;S.gold-=800;S.led.invest+=800;const c=newCar(S.nextCar++);c.at=S.home;S.cars.push(c);log('کاروان تازه برای '+a.name+' در '+C[S.home].n+' خریدید.');agAssign(id,c.id)}
+function agRelease(id,quiet){const a=agOf(id),car=agCar(a);if(!a)return;a.on=false;if(car)delete car.agent;a.car=null;if(!quiet)render()}
+function agSet(id,i,k,v){const a=agOf(id),st=a&&a.stops[i];if(!st)return;st[k]=v;render()}
+function agAdd(id){const a=agOf(id);if(!a||a.stops.length>AG_STOPS)return;const used=a.stops.map(x=>x.c);a.stops.push({c:agCities().find(c=>!used.includes(c))||agCities()[0],buy:'',bsrc:'mk',sell:'',sdst:'mk'});render()}
+function agDel(id,i){const a=agOf(id);if(!a||i<1)return;a.stops.splice(i,1);if(a.i>=a.stops.length)a.i=0;render()}
+function agBudget(id,v){const a=agOf(id);if(!a)return;a.budget=Math.max(0,parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,''))||0);render()}
+function agStart(id){const a=agOf(id),car=agCar(a);if(!a)return;
+ if(!car)return pop('اول یک کاروان به '+a.name+' بسپارید.');if(a.stops.length<2)return pop('دست‌کم یک شهر مقصد برای '+a.name+' بگذارید.');
+ if(!car.at)return pop('صبر کنید کاروان به شهر برسد.');const i=a.stops.findIndex(x=>x.c==car.at);
+ if(i<0)return pop('کاروان باید در یکی از شهرهای مسیر باشد؛ آن را به '+C[S.home].n+' برگردانید.');
+ a.on=true;a.i=i;agLog(a,'کار را در '+C[car.at].n+' شروع کرد.');agentAct(a,car);render()}
+function agStop(id){const a=agOf(id);if(!a)return;a.on=false;agLog(a,'دست نگه داشت؛ کاروان در اولین شهر می‌ماند.');render()}
+/* در هر شهر: اول فروش یا تحویل به انبار، بعد خرید از بازار یا بارگیری از انبار */
+function agentAct(a,car){const st=a.stops[a.i];if(!st||car.at!=st.c)return;const c=st.c,msg=[];
+ if(a.i==0){if(a.began)a.st.rounds++;a.began=1;a.spent=0}
+ const g=st.sell,e=g&&car.cargo[g];
+ if(e){if(st.sdst=='wh'){const W=whOf(c),n=W?Math.min(e.q,whCap(c)-load(W)):0;if(!W)msg.push('این‌جا انبار ندارید');else if(n>0){add(W,g,n,e.c);rem(car.cargo,g,n);msg.push(f(n)+' '+G[g][0]+' به انبار')}else msg.push('انبار پر است')}
+  else{const tax=taxOf(c),q=e.q,basis=e.c;let n=0,rev=0;while(n<q){const p=sp(c,g);if(a.noLoss&&p*(1-tax)<basis)break;rev+=p;S.st[c][g]+=1;n++}
+   if(n){const t=Math.round(rev*tax);S.gold+=rev-t;S.led.sell+=rev;S.led.tax+=t;trade('sell',c,g,n,rev,t,rev-t-basis*n);rem(car.cargo,g,n);a.st.sell+=rev-t;a.st.profit+=rev-t-basis*n;msg.push('فروش '+f(n)+' '+G[g][0]+' ('+f(rev-t)+' دریک)')}
+   if(n<q)msg.push(f(q-n)+' '+G[g][0]+' را زیر قیمت تمام‌شده نفروخت')}}
+ const b=st.buy,room=carCap(car)-load(car.cargo);
+ if(b&&room<=0)msg.push('کاروان پر است');
+ else if(b&&st.bsrc=='wh'){const W=whOf(c),n=W&&W[b]?Math.min(W[b].q,room):0;if(n>0){const cc=W[b].c;rem(W,b,n);add(car.cargo,b,n,cc);msg.push('بارگیری '+f(n)+' '+G[b][0]+' از انبار')}else msg.push('در انبار '+G[b][0]+' نبود')}
+ else if(b){const cap=a.budget>0?a.budget-a.spent:Infinity;let n=0,cost=0;while(n<room&&S.st[c][b]>=1){const p=bp(c,b);if(S.gold<p||cost+p>cap)break;S.gold-=p;S.st[c][b]-=1;cost+=p;n++}
+  if(n){add(car.cargo,b,n,cost/n);S.led.buy+=cost;a.spent+=cost;a.st.buy+=cost;trade('buy',c,b,n,cost,0,0);msg.push('خرید '+f(n)+' '+G[b][0]+' ('+f(cost)+' دریک)')}else msg.push('بودجه یا پول برای خرید '+G[b][0]+' نماند')}
+ see(c);agLog(a,C[c].n+': '+(msg.join('، ')||'کاری نبود'));
+ a.i=(a.i+1)%a.stops.length;agentGo(a,car)}
+function agentGo(a,car){if(!a.on||!car.at)return;const to=a.stops[a.i].c;
+ if(to==car.at){a.on=false;agLog(a,'دو شهر پشت‌سرهم مسیر یکی است؛ مسیر را درست کنید.');return}
+ if(car.rent>S.day){car.agWait=1;return}car.agWait=0;depart(car,to)}
+function agentsTick(){(S.agents||[]).forEach(a=>{S.gold-=AG_WAGE;S.led.wage+=AG_WAGE;const car=agCar(a);if(a.on&&car&&car.at&&car.agWait)agentGo(a,car)})}
+function agentsHTML(){const L=S.agents||[],home=C[S.home].n;
+ let h=`<div class="agi"><img src="${AG_IMG}" data-rt="3" onerror="this.onerror=null;this.src='assets/ui/v6/scribe.webp'"><div><b>نمایندگان تجارتخانه</b><div class="m">نماینده کاروانی را که به او می‌سپارید روی مسیری تا ${f(AG_STOPS)} شهر می‌گرداند و دوباره به ${home} برمی‌گردد. در هر شهر یک کالا می‌فروشد (یا به انبارتان تحویل می‌دهد) و یک کالا می‌خرد (از بازار یا انبارتان). خریدهای بازار در هر دور از سقف بودجه‌ای که می‌گذارید بیشتر نمی‌شود.</div><div class="m">استخدام ${f(AG_HIRE)} دریک · دستمزد روزی ${f(AG_WAGE)} دریک · حداکثر ${f(AG_MAX)} نماینده</div></div></div>`;
+ h+=L.map(agCard).join('');
+ if(L.length<AG_MAX)h+=`<button style="width:100%;margin-top:8px" onclick="agHire()" ${S.gold<AG_HIRE?'disabled':''}>استخدام نماینده (${f(AG_HIRE)} دریک)</button>`;
+ return h}
+function agCard(a){const car=agCar(a),cs=agCities(),gs=v=>`<option value="">— هیچ —</option>`+GN.map(g=>`<option value="${g}" ${v==g?'selected':''}>${G[g][0]}</option>`).join('');
+ const where=!car?'کاروانی ندارد':car.at?'در '+C[car.at].n:'در راه '+C[car.from].n+' ← '+C[car.to].n;
+ let h=`<div class="agc"><div class="bzh"><img class="ga" src="${AG_IMG}" data-rt="3" onerror="this.onerror=null;this.src='assets/ui/v6/scribe.webp'" style="width:52px;height:52px"><div style="flex:1"><b>${a.name}</b><div class="m">${a.on?'<span class="dn">در کار</span>':'متوقف'} · ${car?car.name+' ('+f(load(car.cargo))+'/'+f(carCap(car))+') ':''}${where}</div></div></div>`;
+ if(!car){const free=S.cars.filter(c=>!c.agent&&c.at&&!c.hold);
+  h+=`<div class="agrow"><span>کاروان:</span>${free.length?`<select onchange="agAssign(${a.id},this.value)"><option value="">انتخاب کاروان…</option>${free.map(c=>`<option value="${c.id}">${c.name} · ${C[c.at].n}</option>`).join('')}</select>`:'<span class="m">کاروان آزاد ندارید</span>'}<button class="o" onclick="agBuyCar(${a.id})" ${S.gold<800?'disabled':''}>کاروان تازه (۸۰۰)</button></div>`}
+ h+=`<div class="agrow"><span>سقف خرید هر دور:</span><input class="qin" style="width:90px" inputmode="numeric" value="${f(a.budget)}" onchange="agBudget(${a.id},this.value)"><span class="m">دریک (۰ = بی‌سقف) · این دور ${f(a.spent)}</span></div>
+ <label class="agrow"><input type="checkbox" ${a.noLoss?'checked':''} onchange="agOf(${a.id}).noLoss=this.checked"> زیر قیمت تمام‌شده نفروشد</label>`;
+ h+='<div class="ags">'+a.stops.map((st,i)=>{const own=!!whOf(st.c),cur=a.on&&a.i==i;
+  return`<div class="agst${cur?' cur':''}"><div class="agsh"><b>${f(i+1)}.</b>${i==0?`<b>${C[st.c].n}</b><span class="m">(شهر خانگی · شروع و پایان هر دور)</span>`:`<select onchange="agSet(${a.id},${i},'c',this.value)">${cs.map(c=>`<option value="${c}" ${st.c==c?'selected':''}>${C[c].n}</option>`).join('')}</select><button class="o agx" onclick="agDel(${a.id},${i})">✕</button>`}${cur?'<span class="tg">مقصد بعدی</span>':''}</div>
+  <div class="agl"><span class="agk sell">فروش</span><select onchange="agSet(${a.id},${i},'sell',this.value)">${gs(st.sell)}</select><select onchange="agSet(${a.id},${i},'sdst',this.value)"><option value="mk" ${st.sdst!='wh'?'selected':''}>به بازار</option><option value="wh" ${st.sdst=='wh'?'selected':''} ${own?'':'disabled'}>به انبار من${own?'':' (خانه ندارید)'}</option></select></div>
+  <div class="agl"><span class="agk">خرید</span><select onchange="agSet(${a.id},${i},'buy',this.value)">${gs(st.buy)}</select><select onchange="agSet(${a.id},${i},'bsrc',this.value)"><option value="mk" ${st.bsrc!='wh'?'selected':''}>از بازار</option><option value="wh" ${st.bsrc=='wh'?'selected':''} ${own?'':'disabled'}>از انبار من${own?'':' (خانه ندارید)'}</option></select></div></div>`}).join('')+'</div>';
+ if(a.stops.length<=AG_STOPS)h+=`<button class="o" style="width:100%" onclick="agAdd(${a.id})">+ افزودن شهر به مسیر (${f(a.stops.length-1)} از ${f(AG_STOPS)})</button>`;
+ h+=`<div class="tiles"><div><span class="m">دورهای کامل</span><b>${f(a.st.rounds)}</b></div><div><span class="m">سود فروش‌ها</span><b class="${a.st.profit>=0?'dn':'up'}">${a.st.profit>=0?'+':'−'}${f(Math.abs(a.st.profit))}</b></div></div>`;
+ if(a.last.length)h+='<div class="agrep">'+a.last.map(x=>'<div>'+x+'</div>').join('')+'</div>';
+ h+=`<div class="bzb">${a.on?`<button class="o" onclick="agStop(${a.id})">توقف</button>`:`<button onclick="agStart(${a.id})" ${car&&a.stops.length>1?'':'disabled'}>شروع کار</button>`}${car?`<button class="o" onclick="agRelease(${a.id})">پس‌گرفتن کاروان</button>`:`<button class="sell" onclick="if(confirm('قرارداد ${a.name} تمام شود؟'))agFire(${a.id})">پایان قرارداد</button>`}</div></div>`;
+ return h}
+
+/* ===== ماموریت‌ها: فرمان شاه و درخواست ساتراپ‌ها، موبدان، کاهنان بابل و شوراهای بازرگانان ===== */
+const MS_MAX=3;
+const ISS={
+ king:{n:()=>'داریوش، شاه شاهان',t:'فرمان شاه',img:'assets/ui/people/darius.webp',royal:1,cities:['parsa','susa'],m:[1.6,1.9],why:['جشن دربار','آذوقه‌ی سپاه جاویدان','ساخت کاخ آپادانا','هدیه برای فرستادگان هند'],
+  tx:m=>`به فرمان شاه شاهان: برای ${m.why}، ${f(m.q)} بار ${G[m.g][0]} به ${C[m.c].n} برسان. وفاداری بازرگانان نزد دربار بی‌پاداش نمی‌ماند.`},
+ satrap:{n:c=>'ساتراپ '+C[c].n,t:'درخواست دیوان ساتراپ',img:'assets/ui/people/satrap.webp',royal:1,cities:['sardis','bakhtar'],m:[1.5,1.75],why:['پادگان مرزی','ساخت راه شاهی','خراج سالانه‌ی دربار'],
+  tx:m=>`از دیوان ساتراپی ${C[m.c].n}: برای ${m.why} ${f(m.q)} بار ${G[m.g][0]} لازم است. پیمان را سر وقت به جا آور.`},
+ mobed:{n:c=>'موبد موبدان آتشکده‌ی '+C[c].n,t:'درخواست آتشکده',img:'assets/ui/people/priest-fire.webp',cities:FIRE,m:[1.45,1.7],why:['جشن مهرگان','پذیرایی از زائران آتشکده','نذر نوروزی برای مردم'],
+  tx:m=>`درود بر تو ای بازرگان. برای ${m.why} در آتشکده‌ی ${C[m.c].n} به ${f(m.q)} بار ${G[m.g][0]} نیازمندیم. اهورامزدا یار درستکاران است.`},
+ kahen:{n:()=>'کاهن بزرگ اساگیلا',t:'درخواست معبد بابل',img:'assets/ui/people/priest-babel.webp',cities:['babel'],m:[1.45,1.7],why:['جشن آکیتو','انبار معبد مردوک','پیشکش به ایشتار'],
+  tx:m=>`کاهنان اساگیلا برای ${m.why} ${f(m.q)} بار ${G[m.g][0]} می‌خواهند. مردوک نیکوکاران را فراموش نمی‌کند.`},
+ council:{n:c=>'شورای بازرگانان '+C[c].n,t:'سفارش شورای بازرگانان',img:'assets/ui/people/council.webp',cities:['sur','sardis'],m:[1.4,1.65],why:['محموله‌ی کشتی‌های غرب','بازار بزرگ فصلی','سفارش تاجران یونانی'],
+  tx:m=>`شورای بازرگانان ${C[m.c].n} برای ${m.why} ${f(m.q)} بار ${G[m.g][0]} سفارش می‌دهد. سر وقت تحویل بده تا نامت در دفتر شورا بماند.`}};
+const issName=m=>ISS[m.k].n(m.c);
+const msOffers=()=>(S.ms||[]).filter(m=>m.st=='offer').length;
+function msNew(k,c){const I=ISS[k];c=c||pick(I.cities);const g=pick(GN.filter(x=>!C[c].p.includes(x))),v=G[g][1],q=Math.max(5,Math.min(40,Math.round((300+Math.random()*400)/v))),
+  rw=Math.round(q*v*(I.m[0]+Math.random()*(I.m[1]-I.m[0]))),m={id:S.nextMs=(S.nextMs||0)+1,k,c,g,q,got:0,basis:0,rw,fine:Math.round(rw*.3),dur:Math.max(20,dist(S.home,c)*2+12),exp:S.day+10,st:'offer',why:pick(I.why)};
+ S.ms.push(m);log('📜 '+I.t+' تازه از '+issName(m)+': '+f(q)+' بار '+G[g][0]+' برای '+C[c].n+'.');if(I.royal&&!S.choice&&!S.msPop)S.msPop=m.id;else pop('📜 '+I.t+' تازه رسید؛ «دکان من» ← ماموریت',5000)}
+function msAccept(id){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='offer')return;if(S.ms.filter(x=>x.st=='active').length>=MS_MAX)return pop('حداکثر '+f(MS_MAX)+' ماموریت هم‌زمان می‌شود.');
+ m.st='active';m.due=S.day+m.dur;S.msPop=null;log('📜 ماموریت «'+ISS[m.k].t+'» را پذیرفتید؛ '+f(m.dur)+' روز وقت دارید.');render()}
+function msReject(id){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='offer')return;S.ms=S.ms.filter(x=>x!==m);S.msPop=null;
+ if(ISS[m.k].royal){S.rep=Math.max(0,S.rep-1);log('فرمان '+issName(m)+' را رد کردید؛ یک ستاره از اعتبارتان کم شد.')}render()}
+function msLater(){S.msPop=null;render()}
+function msDeliver(id,src){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='active')return;let store=null;
+ if(src=='wh')store=whOf(m.c);else{const car=S.cars.find(x=>x.id==+src&&x.at==m.c);store=car&&car.cargo}
+ if(!store||!store[m.g])return;const n=Math.min(m.q-m.got,store[m.g].q);if(n<=0)return;m.basis+=store[m.g].c*n;rem(store,m.g,n);m.got+=n;
+ if(m.got>=m.q){S.gold+=m.rw;S.led.sell+=m.rw;trade('sell',m.c,m.g,m.q,m.rw,0,m.rw-m.basis);S.rep=Math.min(6,S.rep+1);S.ms=S.ms.filter(x=>x!==m);
+  log('🏅 ماموریت '+issName(m)+' انجام شد: '+f(m.rw)+' دریک و یک ستاره اعتبار.');pop('🏅 ماموریت انجام شد · +'+f(m.rw)+' دریک',5000)}
+ else log(f(n)+' بار '+G[m.g][0]+' به '+issName(m)+' تحویل شد ('+f(m.got)+' از '+f(m.q)+').');render()}
+function msTick(){S.ms=S.ms||[];if(!S.home)return;
+ S.ms.slice().forEach(m=>{if(m.st=='offer'&&S.day>m.exp){S.ms=S.ms.filter(x=>x!==m);if(S.msPop==m.id)S.msPop=null}
+  else if(m.st=='active'&&S.day>m.due){const back=Math.round(m.got*G[m.g][1]);S.gold+=back;payOrSeize(m.fine);S.led.fine+=m.fine;S.rep=Math.max(0,S.rep-1);S.ms=S.ms.filter(x=>x!==m);
+   log('⚠ ماموریت '+issName(m)+' شکست خورد: '+f(m.fine)+' دریک جریمه و یک ستاره کمتر'+(back?'؛ برای '+f(m.got)+' بار تحویل‌شده '+f(back)+' دریک گرفتید.':'.'));pop('⚠ ماموریت شکست خورد · جریمه '+f(m.fine)+' دریک',5000)}});
+ const offers=S.ms.filter(m=>m.st=='offer').length;
+ if(S.day%20==0&&!S.ms.some(m=>m.k=='king'))msNew('king');
+ else if(S.day==3||(offers<3&&Math.random()<.04))msNew(pick(['satrap','mobed','kahen','council','mobed','council']))}
+function msCard(m,popup){const I=ISS[m.k],act=m.st=='active',left=(act?m.due:m.exp)-S.day,W=whOf(m.c),inWh=W&&W[m.g]?W[m.g].q:0,cs=carAt(m.c).filter(k=>k.cargo[m.g]);
+ let bt;if(!act)bt=`<button onclick="msAccept(${m.id})">پذیرفتن</button>`+(popup?`<button class="no" onclick="msLater()">بعداً</button>`:`<button class="no" onclick="msReject(${m.id})">رد کردن${I.royal?' (−۱ ستاره)':''}</button>`);
+ else bt=(inWh?`<button onclick="msDeliver(${m.id},'wh')">تحویل از انبار (${f(Math.min(inWh,m.q-m.got))})</button>`:'')+cs.map(k=>`<button onclick="msDeliver(${m.id},${k.id})">تحویل از ${k.name} (${f(Math.min(k.cargo[m.g].q,m.q-m.got))})</button>`).join('')+(!inWh&&!cs.length?`<div class="m" style="grid-column:1/-1">${G[m.g][0]} را به ${C[m.c].n} ببرید: در انبارتان در آن شهر یا روی کاروانی که آن‌جاست.</div><button class="no" onclick="cityTap('${m.c}')">${C[m.c].n} روی نقشه</button>`:'');
+ return`<div class="msc${I.royal?' roy':''}"><img class="mseal" src="assets/ui/seal/${m.k}.webp" data-rt="3" onerror="this.remove()" alt=""><div class="msh"><div class="mpw"><img src="${I.img}" data-rt="3" onerror="this.onerror=null;this.src='assets/ui/v6/scribe.webp'" alt=""></div><div class="mst"><span class="mtag">${I.t}</span><b>${issName(m)}</b><span class="m">${act?'مهلت تحویل: '+f(left)+' روز':'این پیشنهاد تا '+f(left)+' روز دیگر می‌ماند'}</span></div></div>
+ <p class="mtx">«${I.tx(m)}»</p>
+ <div class="mrq">${gart(m.g)}<div style="flex:1"><b>${f(m.q)} بار ${G[m.g][0]}</b> · تحویل در ${C[m.c].n}<div class="pbar"><i style="width:${Math.round(m.got/m.q*100)}%"></i></div><span class="m">${f(m.got)} از ${f(m.q)} تحویل شده</span></div></div>
+ <div class="mrw"><span>🏅 پاداش: <b>${f(m.rw)} دریک</b> و یک ستاره اعتبار</span><span class="mpen">⚠ اگر سر وقت نرسد: ${f(m.fine)} دریک جریمه و یک ستاره کمتر</span>${act?'':`<span class="m">پس از پذیرفتن ${f(m.dur)} روز وقت دارید.</span>`}</div>
+ <div class="mbt">${bt}</div></div>`}
+function msHTML(){const L=S.ms||[],act=L.filter(m=>m.st=='active'),off=L.filter(m=>m.st=='offer');
+ let h=`<img src="assets/ui/events/missions-scene.webp" data-rt="3" onerror="this.remove()" alt="" style="width:100%;border-radius:8px;margin-bottom:4px"><div class="m">فرمان‌ها و درخواست‌های شاه، ساتراپ‌ها، موبدان، کاهنان بابل و شوراهای بازرگانان این‌جا می‌رسد. ماموریت را بپذیرید، کالا را به همان شهر ببرید و از انبار یا کاروانی که آن‌جاست تحویل دهید. حداکثر ${f(MS_MAX)} ماموریت هم‌زمان.</div>`;
+ h+='<h2>ماموریت‌های پذیرفته</h2>'+(act.map(m=>msCard(m)).join('')||'<p class="m">هنوز ماموریتی نپذیرفته‌اید.</p>');
+ h+='<h2>پیشنهادهای تازه</h2>'+(off.map(m=>msCard(m)).join('')||'<p class="m">فعلاً پیشنهادی نیست؛ پیک‌ها هر چند روز یک بار می‌رسند.</p>');
+ if(S.ev.length)h+='<h2>رویدادهای شهرها</h2>'+S.ev.map(e=>`<div class="car ev">${evIcon(e.type)}<b>${e.name}</b> · ${C[e.c].n} <span class="m">${f(e.end-S.day)} روز مانده</span><br><button class="o" onclick="cityTap('${e.c}')">جزئیات</button></div>`).join('');
+ return h}
+function msCity(c){const L=(S.ms||[]).filter(m=>m.c==c);return(L.length?L.map(m=>msCard(m)).join(''):'<div class="m">فعلاً ماموریتی از این شهر نیست.</div>')+`<button class="o" onclick="tab('ms')">همه‌ی ماموریت‌ها</button>`}
+function msBrief(){const L=S.ms||[],a=L.filter(m=>m.st=='active').length,o=L.filter(m=>m.st=='offer').length;
+ return`<div class="car" style="display:flex;gap:8px;align-items:center"><img src="assets/ui/people/darius.webp" style="width:48px;height:48px;border-radius:50%"><div style="flex:1"><b>ماموریت‌ها</b><div class="m">${f(a)} پذیرفته · ${f(o)} پیشنهاد تازه</div></div><button onclick="tab('ms')">دیدن</button></div>`}
 /* --- مراسم و درخواست‌های شهرها --- */
 const FEASTS=['نوروز','مهرگان','تیرگان','سده'];
 function newEvent(){const open=homeIds.filter(c=>!S.ev.some(e=>e.c==c));if(!open.length)return;
@@ -972,7 +1154,7 @@ function fitBtn(){delete VW[vk()];applyView()}
 (function(){const vp=document.getElementById('vp'),P=new Map();let tap=null,d0=0;
  const run=a=>{try{(0,eval)(a)}catch(e){console.error(e)}};
  vp.addEventListener('click',e=>{e.stopPropagation();e.preventDefault()},true);
- vp.addEventListener('pointerdown',e=>{P.set(e.pointerId,{x:e.clientX,y:e.clientY});
+ vp.addEventListener('pointerdown',e=>{if(e.isPrimary)P.clear();P.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(P.size==1){const el=e.target.closest&&e.target.closest('[onclick]');tap={x:e.clientX,y:e.clientY,t:Date.now(),act:el?el.getAttribute('onclick'):null,moved:false}}
   else{if(tap)tap.moved=true;const a=[...P.values()];d0=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)}});
  window.addEventListener('pointermove',e=>{const p=P.get(e.pointerId);if(!p)return;
@@ -991,57 +1173,68 @@ const TIPS={
  fields:t=>['مزارع و راه بیرون شهر','کشتزارها، باغ‌ها و راه خاکی کاروان‌ها. غلات و خرمای بازار از همین زمین‌ها می‌آید و کاروان‌ها از همین راه می‌رسند و می‌روند.'],
  land:t=>['زمین خالی','زمینی که می‌شود روی آن مزرعه یا کارگاه ساخت. برای ساختن باید در این شهر خانه داشته باشید.']};
 let tipT=0;
-function tip(k,c){const e=document.getElementById('tip'),d=(TIPS[k]||TIPS.houses)(c||S.selCity);e.innerHTML='<b>'+d[0]+'</b>'+d[1];e.classList.remove('off');clearTimeout(tipT);tipT=setTimeout(tipOff,7000)}
+function tip(k,c){if(S.sheet){closeSheet();return}const e=document.getElementById('tip'),d=(TIPS[k]||TIPS.houses)(c||S.selCity);e.innerHTML='<b>'+d[0]+'</b>'+d[1];e.classList.remove('off');clearTimeout(tipT);tipT=setTimeout(tipOff,7000)}
 function tipOff(){const e=document.getElementById('tip');if(e)e.classList.add('off')}
 function cityTap(c){S.ic=c;S.tab='cityinfo';S.sheet=true;S.col=0;render()}
 document.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(!S.choice&&S.sheet)closeSheet()});
 function closeSheet(){S.sheet=false;render()}
 function toggleCol(){S.col=!S.col;document.getElementById('sheet').classList.toggle('col',!!S.col)}
 const CSUB={parsa:'دیوان و تجارت درباری',susa:'پیوند راه‌های تجاری',babel:'تجارت رودخانه‌ای و معبد',sardis:'زرگری و بازار لیدیا',sur:'بندر و تجارت دریایی',bakhtar:'راه‌های شرقی و لاجورد'};
-function startHTML(){const sel=S.pickHome;return langRow()+'<p class="m">شهر خانگی محل خانه و انبار شماست. بعداً می‌توانید در شهرهای دیگر هم خانه بخرید.</p>'+homeIds.map(c=>{const o=C[c],b=o.z=='gov'?'شروع با ۱۲۰۰ دریک':o.z=='free'?'۹۰۰ دریک + ۱۲ بار '+G[o.p[0]][0]:'۱۰۰۰ دریک + ۲ ستاره اعتبار';return`<div class="bzr${sel==c?' sel':''}"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/city-${c}.webp" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${o.n}</b><div class="m">${CSUB[c]||''}</div><div class="m">${b}</div></div><button class="${sel==c?'':'o'}" onclick="S.pickHome='${c}';S.selCity='${c}';render()">${sel==c?'انتخاب شد':'انتخاب'}</button></div>`}).join('')}
+function startHTML(){const sel=S.pickHome;return langRow()+'<p class="m">شهر خانگی محل خانه و انبار شماست. بعداً می‌توانید در شهرهای دیگر هم خانه بخرید.</p>'+homeIds.map(c=>{const o=C[c],b=o.z=='gov'?'شروع با ۱۲۰۰ دریک':o.z=='free'?'۹۰۰ دریک + ۱۲ بار '+G[o.p[0]][0]:'۱۰۰۰ دریک + ۲ ستاره اعتبار';return`<div class="bzr${sel==c?' sel':''}"><img class="ga" style="width:56px;height:56px" src="${cicon(c)}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${o.n}</b><div class="m">${CSUB[c]||''}</div><div class="m">${b}</div></div><button class="${sel==c?'':'o'}" onclick="S.pickHome='${c}';S.selCity='${c}';render()">${sel==c?'انتخاب شد':'انتخاب'}</button></div>`}).join('')}
 function startActions(){return`<button style="width:100%" ${S.pickHome?'':'disabled'} onclick="if(S.pickHome){const c=S.pickHome;setHome(c);enter(c)}">${S.pickHome?'آغاز تجارت در '+C[S.pickHome].n:'یک شهر انتخاب کنید'}</button>`}
 function sheetTitle(){if(!S.home&&S.tab!='cityinfo')return'انتخاب شهر خانگی';if(DTN[S.tab]&&!DT.includes(S.tab))return DTN[S.tab];const t=S.tab;if(DT.includes(t))return t=='ov'?'دکان من':DTN[t];if(t=='cityinfo')return C[S.ic].n;if(t=='cars'&&S.yc)return(S.yc=='sur'?'لنگرگاه ':'کاروانسرا ')+C[S.yc].n;if(t=='market')return'بازار '+C[S.selCity].n;if(t=='bourse')return'بورس '+C[S.selCity].n;if(t=='plot')return'زمین';if(t=='bld')return S.bk=='biz'?BIZ[S.selCity][1]+' '+BIZ[S.selCity][0]:BT[S.bk]||'';return C[S.selCity].n}
-function sheetBody(){const t=S.tab;if(!S.home&&t!='cityinfo')return startHTML();return t=='bourse'?bourseHTML():t=='market'?marketHTML():t=='bld'?bldHTML():t=='plot'?plotHTML():t=='cityinfo'?cityInfoHTML(S.ic):t=='ov'?dashOv():t=='cars'?carsHTML():t=='wh'?whHTML():t=='stats'?statsHTML():t=='fin'?finHTML():t=='shop'?shopHTML():t=='news'?newsHTML():t=='help'?helpHTML():t=='set'?setHTML():cityHTML()}
+function sheetBody(){const t=S.tab;if(!S.home&&t!='cityinfo')return startHTML();return t=='bourse'?bourseHTML():t=='market'?marketHTML():t=='bld'?bldHTML():t=='plot'?plotHTML():t=='cityinfo'?cityInfoHTML(S.ic):t=='ov'?dashOv():t=='ms'?msHTML():t=='ag'?agentsHTML():t=='cars'?carsHTML():t=='wh'?whHTML():t=='stats'?statsHTML():t=='fin'?finHTML():t=='shop'?shopHTML():t=='news'?newsHTML():t=='help'?helpHTML():t=='set'?setHTML():cityHTML()}
+/* لمس دکمه‌ها: اگر برگه وسط لمس از نو ساخته شود دکمه‌ی زیر انگشت عوض می‌شود و لمس گم می‌شود؛
+   پس تا انگشت پایین است ساختن برگه را عقب می‌اندازیم و اگر خانه‌ی عدد هنوز فعال است آن را می‌بندیم */
+let PRESS=0,SHEET_LATE=false;
+const pressing=()=>Date.now()-PRESS<1500;
+document.addEventListener('pointerdown',e=>{const t=e.target;if(t.closest&&t.closest('#sheet,#hud,#ov,#places,#chips,.fab'))PRESS=Date.now();
+ const a=document.activeElement;if(a&&a!==t&&(a.tagName=='INPUT'||a.tagName=='SELECT')&&!(t.closest&&t.closest('label')&&t.closest('label').contains(a)))a.blur()},true);
+const release=()=>{PRESS=0;if(SHEET_LATE){SHEET_LATE=false;updateSheet()}};
+document.addEventListener('pointerup',()=>setTimeout(release,0),true);document.addEventListener('pointercancel',()=>setTimeout(release,0),true);
+const setH=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
 function updateSheet(){const sh=document.getElementById('sheet');if(!S.home&&!S._st0){S._st0=1;S.sheet=true;S.tab='ov';S.col=0}
  if(!S.sheet){sh.classList.remove('open');return}
- const body=document.getElementById('sbody'),a=document.activeElement;
- if(sh.classList.contains('open')&&sh.contains(a)&&(a.tagName=='INPUT'||a.tagName=='SELECT'))return;
+ const body=document.getElementById('sbody'),a=document.activeElement,key=S.tab+(S.ic||'')+(S.bk||'')+(S.pi||'')+(S.yc||''),same=sh.classList.contains('open')&&sh.dataset.t==key;
+ // while typing in a number box keep the panel as it is, but only for the same panel
+ if(same&&sh.contains(a)&&(a.tagName=='INPUT'||a.tagName=='SELECT'))return;
+ if(same&&pressing()){SHEET_LATE=true;return}
  const st=body.scrollTop;
- document.getElementById('shead').innerHTML=`<h2 onclick="toggleCol()">${sheetTitle()}</h2><button class="o" onclick="event.stopPropagation();closeSheet()">✕</button>`;
- document.getElementById('schips').innerHTML=DT.includes(S.tab)&&S.home?DT.map(t=>`<button class="${S.tab==t?'on2':'o2'}" onclick="tab('${t}')"><img src="assets/ui/sheet/tab-icons/${TI[t]}.webp">${DTN[t]}</button>`).join(''):'';
- body.innerHTML=sheetBody();document.getElementById('sact').innerHTML=(!S.home&&S.tab!='cityinfo')?startActions():S.tab=='market'?marketActions():S.tab=='bourse'?bourseActions():S.tab=='cars'?carsActions():S.tab=='wh'?whActions():S.tab=='cityinfo'&&S.home&&!special(S.ic)?`<button style="width:100%" onclick="enter('${S.ic}')">ورود به شهر</button>`:S.tab=='fin'?'<button class="o" style="width:100%" onclick="openLedger()">دفتر درآمد و هزینه</button>':'';if(sh.dataset.t==S.tab+(S.ic||'')+(S.bk||'')+(S.pi||''))body.scrollTop=st;else body.scrollTop=0;sh.dataset.t=S.tab+(S.ic||'')+(S.bk||'')+(S.pi||'');
+ setH(document.getElementById('shead'),`<h2 onclick="toggleCol()">${sheetTitle()}</h2><button class="o" onclick="event.stopPropagation();closeSheet()">✕</button>`);
+ setH(document.getElementById('schips'),DT.includes(S.tab)&&S.home?DT.map(t=>`<button class="${S.tab==t?'on2':'o2'}" onclick="tab('${t}')"><img src="assets/ui/sheet/tab-icons/${TI[t]}.webp">${DTS[t]}${t=='ms'&&msOffers()?'<i class="bdg">'+f(msOffers())+'</i>':''}</button>`).join(''):'');
+ setH(body,sheetBody());setH(document.getElementById('sact'),(!S.home&&S.tab!='cityinfo')?startActions():S.tab=='market'?marketActions():S.tab=='bourse'?bourseActions():S.tab=='cars'?carsActions():S.tab=='wh'?whActions():S.tab=='cityinfo'&&S.home&&!special(S.ic)?`<button style="width:100%" onclick="enter('${S.ic}')">ورود به شهر</button>`:S.tab=='fin'?'<button class="o" style="width:100%" onclick="openLedger()">دفتر درآمد و هزینه</button>':'');if(same)body.scrollTop=st;else body.scrollTop=0;sh.dataset.t=key;
  sh.classList.toggle('col',!!S.col);sh.classList.add('open')}
 function cityInfoHTML(c){const o=C[c],z=Z[o.z],P=S.props[c],ev=S.ev.filter(e=>e.c==c),rob=z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم';
- let h=`<div class="bzh"><img class="ga" style="width:60px;height:60px" src="assets/ui/v6/city-${c}.webp" alt="" onerror="this.style.visibility='hidden'"><div><b>${o.n}</b><div class="m">${z.n} · عوارض ${f(taxOf(c)*100)}٪ · خطر راه ${rob}</div></div></div><p>${o.note}</p><h2>تولید و تقاضا</h2>${o.p.length?`<div class="bzr">${gart(o.p[0])}<div class="bzt"><b>تولید: ${o.p.map(g=>G[g][0]).join('، ')}</b><div class="m">تقاضا: ${o.d.map(g=>G[g][0]).join('، ')}</div></div></div>`:`<div class="m">تقاضا: ${o.d.map(g=>G[g][0]).join('، ')}</div>`}`;
+ let h=`<div class="bzh"><img class="ga" style="width:60px;height:60px" src="${cicon(c)}" alt="" onerror="this.style.visibility='hidden'"><div><b>${o.n}</b><div class="m">${z.n} · عوارض ${f(taxOf(c)*100)}٪ · خطر راه ${rob}</div></div></div><p>${o.note}</p><h2>تولید و تقاضا</h2>${o.p.length?`<div class="bzr">${gart(o.p[0])}<div class="bzt"><b>تولید: ${o.p.map(g=>G[g][0]).join('، ')}</b><div class="m">تقاضا: ${o.d.map(g=>G[g][0]).join('، ')}</div></div></div>`:`<div class="m">تقاضا: ${o.d.map(g=>G[g][0]).join('، ')}</div>`}`;
  if(!S.home&&special(c))return h+'<div class="m">این‌جا را نمی‌توانید شهر خانگی کنید؛ بعداً با کاروان به آن سر بزنید.</div>';
  if(!S.home){const b=o.z=='gov'?'شروع با ۱۲۰۰ دریک':o.z=='free'?'شروع با ۹۰۰ دریک + ۱۲ بار '+G[o.p[0]][0]:'شروع با ۱۰۰۰ دریک + ۲ ستاره اعتبار معبد';
   return h+`<div class="m">${b}. خانه و انبار شما این‌جا خواهد بود و بعداً می‌توانید در شهرهای دیگر هم خانه بخرید.</div><button onclick="setHome('${c}');enter('${c}')">🏠 شهروند ${o.n} می‌شوم</button>`}
  const here=carAt(c),sn=S.seen[c];
  h+=`<div class="m">${c==S.home?'شهر خانگی شماست ★':'فاصله از '+C[S.home].n+': '+f(dist(S.home,c))+' روز راه'}${P?' · خانه دارید 🏠':''}${here.length?' · کاروان حاضر: '+here.map(k=>k.name).join('، '):''}</div>`;
  h+=`<div class="m" style="margin-top:4px">قیمت‌ها (${age(c)}): `+GN.map(g=>{const p=sn.p[g],b=G[g][1];return`<span class="${p>b*1.15?'up':p<b*.85?'dn':''}">${G[g][0]} ${f(p)}</span>`}).join(' · ')+'</div>';
- if(special(c)){const lk=locked(c);return h+(lk?'<div class="m up" style="margin:6px 0">برای ورود به شهرهای بیرون از شاهنشاهی باید به رتبه‌ی «تاجر بین‌المللی» برسید.</div>':`<div style="margin:8px 0">${o.k?`<button class="o" onclick="S.selCity='${c}';tab('bourse')">🤝 بورس تاجران</button>`:''}</div>${here.length?'':'<div class="m">برای خرید و فروش، کاروانتان باید این‌جا باشد.</div>'}${here.filter(k=>k.hold&&k.rest&&k.rest.length).map(k=>`<button onclick="resume(S.cars.find(x=>x.id==${k.id}))">ادامه‌ی مسیر ${k.name} به ${C[k.fin].n}</button>`).join('')}`)}
+ if(special(c)){const lk=locked(c);return h+(lk?'<div class="m up" style="margin:6px 0">برای ورود به شهرهای بیرون از شاهنشاهی باید به رتبه‌ی «تاجر بین‌المللی» برسید.</div>':`<div style="margin:8px 0">${o.k?`<button class="o" onclick="S.selCity='${c}';tab('bourse')">🤝 بورس تاجران</button>`:`<button class="o" onclick="S.selCity='${c}';tab('market')">🏺 بازار ${o.n} (با نقره)</button>`}</div>${here.length?'':'<div class="m">برای خرید و فروش، کاروانتان باید این‌جا باشد.</div>'}${here.filter(k=>k.hold&&k.rest&&k.rest.length).map(k=>`<button onclick="resume(S.cars.find(x=>x.id==${k.id}))">ادامه‌ی مسیر ${k.name} به ${C[k.fin].n}</button>`).join('')}`)}
  h+=`<div class="bzb" style="margin:8px 0">`+(!P&&here.length?`<button class="o" onclick="buyHouse('${c}')" ${S.gold<houseCost(c)?'disabled':''}>خرید خانه (${f(houseCost(c))})</button>`:'')+'</div>';
  return h+powHTML(c)+ev.map(evHTML).join('')}
-const ROYAL=['داریوش بزرگ، شاه شاهان: ساتراپی‌ها خراج سالانه می‌پردازند و راه شاهی از سارد تا شوش پیک و کاروان را امن نگه می‌دارد.','دریک زرین به فرمان داریوش ضرب می‌شود و در سراسر شاهنشاهی پذیرفته است.','کتیبهٔ بیستون: داریوش شورشیان را شکست داده و فرمانش را به چند زبان نوشته است.','مغان در آتشکده‌ها آتش را روشن نگه می‌دارند و برای شاه دعا می‌کنند.','کاهنان اساگیلا در بابل بر خزانهٔ معبد و تقویم جشن‌ها نظارت می‌کنند.','معماران و کارگران در شوش و تخت‌جمشید مشغول ساخت کاخ‌اند و مصالح از سراسر شاهنشاهی می‌آید.','چشم‌وگوش شاه، بازرسان ساتراپی، گاهی کاروان‌ها و حساب‌ها را وارسی می‌کنند.','پیک‌های شاهی در ایستگاه‌های راه شاهی اسب عوض می‌کنند و پیام را به سرعت می‌رسانند.'];
+const ROYAL=['داریوش بزرگ، شاه شاهان: ساتراپی‌ها خراج سالانه می‌پردازند و راه شاهی از سارد تا شوش پیک و کاروان را امن نگه می‌دارد.','دریک زرین به فرمان داریوش ضرب می‌شود و در سراسر شاهنشاهی پذیرفته است.','کتیبهٔ بیستون: داریوش شورشیان را شکست داده و فرمانش را به چند زبان نوشته است.','موبدان در آتشکده‌ها آتش را روشن نگه می‌دارند و برای شاه دعا می‌کنند.','کاهنان اساگیلا در بابل بر خزانهٔ معبد و تقویم جشن‌ها نظارت می‌کنند.','معماران و کارگران در شوش و تخت‌جمشید مشغول ساخت کاخ‌اند و مصالح از سراسر شاهنشاهی می‌آید.','چشم‌وگوش شاه، بازرسان ساتراپی، گاهی کاروان‌ها و حساب‌ها را وارسی می‌کنند.','پیک‌های شاهی در ایستگاه‌های راه شاهی اسب عوض می‌کنند و پیام را به سرعت می‌رسانند.'];
 function dashOv(){const nw=netWorth(),whV=Math.round(Object.values(S.props).reduce((t,P)=>t+Object.keys(P.wh).reduce((a,g)=>a+P.wh[g].q*G[g][1],0),0)),carV=Math.round(S.cars.reduce((t,c)=>t+Object.keys(c.cargo).reduce((a,g)=>a+c.cargo[g].q*G[g][1],0),0)),nx=RANKS[S.won+1],pr=nx?Math.max(0,Math.min(100,Math.round(nw/nx[1]*100))):100;
- let h=`<div style="display:flex;align-items:center;gap:8px"><img src="assets/ui/rank/rank-${Math.min(5,S.won+1)}.webp" style="width:54px;height:54px"><b>${RANKS[S.won][0]}</b></div><div class="grid"><div>💰 صندوق<b>${f(S.gold)}</b></div><div>📈 ثروت خالص<b>${f(nw)}</b></div><div>📦 موجودی انبار<b>${f(whV)}</b></div><div>🐪 ${f(S.cars.length)} کاروان · بار<b>${f(carV)}</b></div><div>🏠 خانه‌ها<b>${f(Object.keys(S.props).length)}</b></div><div>🏦 سپرده و نقره<b>${f(S.deposit+S.silver*S.rate)}</b></div><div>بدهی<b class="${debts()?'up':''}">${f(debts())}</b></div><div>🌾 زمین و کارگاه<b>${f(Object.values(S.props).reduce((n,P)=>n+P.plots.filter(x=>x).length,0))}</b></div></div><div class="m">رتبه: <b>${RANKS[S.won][0]}</b>${nx?' · بعدی: '+nx[0]+' ('+f(nx[1])+')':''} · اعتبار ${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)}</div><div class="bar2"><i style="width:${pr}%"></i></div>`;
- h+=goalsHTML();h+=`<div style="margin:8px 0;aspect-ratio:4/1;background:url(assets/ui/royal/banner.webp) center/100% 100% no-repeat;position:relative"><div style="position:absolute;left:15%;right:15%;top:30%;bottom:20%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.4;color:#3a2a18;overflow:hidden">${ROYAL[Math.floor(S.day/12)%ROYAL.length]}</div></div>`;if(S.order)h+=orderCard();
- if(S.ev.length)h+='<h2 style="margin-top:8px">مراسم و درخواست‌ها</h2>'+S.ev.map(e=>`<div class="car ev">${EVI[e.type]} <b>${e.name}</b> · ${C[e.c].n} <span class="m">${f(e.end-S.day)} روز مانده</span><br><button class="o" onclick="cityTap('${e.c}')">جزئیات</button></div>`).join('');
+ let h=`<div style="display:flex;align-items:center;gap:8px"><img src="assets/ui/rank/rank-${Math.min(5,S.won+1)}.webp" style="width:54px;height:54px"><b>${RANKS[S.won][0]}</b></div><div class="grid"><div>💰 صندوق<b>${f(S.gold)}</b></div><div>📈 ثروت خالص<b>${f(nw)}</b></div><div>📦 موجودی انبار<b>${f(whV)}</b></div><div>🐪 ${f(S.cars.length)} کاروان · بار<b>${f(carV)}</b></div><div>🏠 خانه‌ها<b>${f(Object.keys(S.props).length)}</b></div><div>🏦 سپرده، طلا و نقره<b>${f(S.deposit+metalsV())}</b></div><div>بدهی<b class="${debts()?'up':''}">${f(debts())}</b></div><div>🌾 زمین و کارگاه<b>${f(Object.values(S.props).reduce((n,P)=>n+P.plots.filter(x=>x).length,0))}</b></div></div><div class="m">رتبه: <b>${RANKS[S.won][0]}</b>${nx?' · بعدی: '+nx[0]+' ('+f(nx[1])+')':''} · اعتبار ${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)}</div><div class="bar2"><i style="width:${pr}%"></i></div>`;
+ h+=goalsHTML();h+=`<div style="margin:8px 0;aspect-ratio:4/1;background:url(assets/ui/royal/banner.webp) center/100% 100% no-repeat;position:relative"><div style="position:absolute;left:15%;right:15%;top:30%;bottom:20%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.4;color:#3a2a18;overflow:hidden">${ROYAL[Math.floor(S.day/12)%ROYAL.length]}</div></div>`;h+=msBrief();
  h+=`<h2 style="margin-top:8px">آخرین اخبار</h2><div id="log">${S.news.slice(0,6).map(x=>'<div>'+x+'</div>').join('')||'<div class="m">هنوز خبری نیست.</div>'}</div><details><summary>همهٔ اخبار</summary><div id="log">${S.news.map(x=>'<div>'+x+'</div>').join('')}</div></details><details><summary>راهنمای بازی</summary>${helpHTML()}</details>`;
   h+=`<div style="display:flex;gap:8px;margin:12px 0 4px"><button class="o" onclick="tab('set')">تنظیمات</button><button class="o" onclick="tab('help')">راهنما</button><button class="o" onclick="tab('news')">اخبار</button></div>`;return h}
 function newsHTML(){const A={'👑':'darius','⚔️':'darius','📜':'scribe','🐪':'caravan','🕌':'priest','⚓':'ship','🪵':'cedar','🎉':'festival-scene','💰':'metal','🌾':'grain'};
  return S.news.length?S.news.map(x=>{const k=Object.keys(A).find(e=>x.includes(e));return`<div class="bzr"><img class="ga" style="width:48px;height:48px" src="${artUrl(k?A[k]:'satrap')}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt">${x}</div></div>`}).join(''):'<p class="m">هنوز خبری نیست.</p>'}
-function helpHTML(){const T=[['شروع تجارت','scribe','روی هر شهر بزنید تا خلاصه‌اش را ببینید؛ «ورود به شهر» شما را به نقشه شهر می‌برد. شهر خانگی را انتخاب کنید و اولین کالا را بخرید.'],['قیمت و سود','metal','قیمت با هر معامله تغییر می‌کند. خرید و فروش هم‌زمان در یک شهر سود ندارد؛ کالا را به شهری ببرید که گران‌تر می‌خرد. عوارض و هزینه‌ی راه از سود کم می‌شود.'],['کاروان‌ها','caravan','هر کاروان ظرفیت و سرعت دارد. مقصد را انتخاب و حرکت را تأیید کنید. کاروانسرا بازار ندارد و فقط بورس تاجران در آن هست؛ در توقف باید مسیر را خودتان ادامه دهید.'],['املاک و تولید','farm','با خرید خانه انبار و اجازه‌ی ساخت دارید. روی زمین‌های خط‌چین مزرعه یا کارگاه بسازید؛ کارگاه‌ها دستمزد روزانه دارند.'],['وام و سپرده','priest','وام و سپرده در معبد است. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر آن را کم می‌کند.'],['رویدادها','festival-scene','جشن، مناقصه، اجاره و درخواست‌های دیوان مهلت دارند. شرایط و پاداش پیش از پذیرش در کارت دیده می‌شود.'],['نقشه','satrap','نقشه را بکشید و با دو انگشت یا دکمه‌های ＋ و － بزرگ و کوچک کنید. بازی وقتی در آن هستید پیش می‌رود و با خروج متوقف می‌شود.']];
+function helpHTML(){const T=[['شروع تجارت','scribe','روی هر شهر بزنید تا خلاصه‌اش را ببینید؛ «ورود به شهر» شما را به نقشه شهر می‌برد. شهر خانگی را انتخاب کنید و اولین کالا را بخرید.'],['قیمت و سود','metal','قیمت با هر معامله تغییر می‌کند. خرید و فروش هم‌زمان در یک شهر سود ندارد؛ کالا را به شهری ببرید که گران‌تر می‌خرد. عوارض و هزینه‌ی راه از سود کم می‌شود.'],['کاروان‌ها','caravan','هر کاروان ظرفیت و سرعت دارد. مقصد را انتخاب و حرکت را تأیید کنید. کاروانسرا بازار ندارد و فقط بورس تاجران در آن هست؛ در توقف باید مسیر را خودتان ادامه دهید.'],['املاک و تولید','farm','با خرید خانه انبار و اجازه‌ی ساخت دارید. روی زمین‌های خط‌چین مزرعه یا کارگاه بسازید؛ کارگاه‌ها دستمزد روزانه دارند.'],['وام و سپرده','priest','وام و سپرده در آتشکده یا معبد هر شهر است. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر آن را کم می‌کند.'],['رویدادها','festival-scene','جشن، مناقصه، اجاره و درخواست‌های دیوان مهلت دارند. شرایط و پاداش پیش از پذیرش در کارت دیده می‌شود.'],['نقشه','satrap','نقشه را بکشید و با دو انگشت یا دکمه‌های ＋ و － بزرگ و کوچک کنید. بازی وقتی در آن هستید پیش می‌رود و با خروج متوقف می‌شود.']];
  return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+``+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
 function updateToast(){const t=document.getElementById('toast');const msg=!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
- if(!msg||S.sheet||S.choice){t.innerHTML='';return}t.innerHTML=`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`}
+ if(!msg||S.sheet||S.choice){setH(t,'');return}setH(t,`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`)}
 
-function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}if(!S.seen[c])see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
+function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}if(!S.seen[c])see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;S.msPop=null;mxInit();if(S.silver){S.mt.silver+=S.silver*(S.rate||1)/S.mx.s;S.silver=0}S.agents=S.agents||[];S.ms=S.ms||[];(S.cars||[]).forEach(c=>{delete c.auto;delete c.route;delete c.ri});
+  if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
 /* بارگیری مطمئن تصاویر: تلاش دوباره و پیش‌بارگذاری */
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!='IMG'||t.dataset.rt>=3)return;const n=(+t.dataset.rt||0)+1;t.dataset.rt=n;const u=(t.dataset.src0||(t.dataset.src0=t.getAttribute('src'))).split('?')[0];setTimeout(()=>{t.src=u+'?r='+n},400*n)},true);
 setTimeout(()=>{['wool','silk','brocade','saffron','nuts','glass','wine','grain','date','purple','cedar','lapis','metal','farm','scribe','priest','satrap','darius','caravan','ship','emblem'].forEach(n=>{const i=new Image();i.src=artUrl(n)})},1500);
 let last=performance.now();
-setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice){step(dt*.5*S.speed)}drawCars();if(S.speed>0)updateBar()},100);
+setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice&&!S.msPop){step(dt*.5*S.speed)}drawCars();if(S.speed>0)updateBar()},100);
 boot();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
