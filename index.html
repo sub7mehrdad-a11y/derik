@@ -186,6 +186,18 @@ h2{font-size:15px;margin:0 0 6px}p{margin:4px 0 8px}
 #sbody .agx{min-height:28px;min-width:28px;margin:0 auto 0 0;padding:0}
 .agrep{font-size:11px;color:var(--mute);border-inline-start:2px solid var(--rule);padding-inline-start:6px;margin:6px 0}
 .exr{border-top:1px solid var(--rule);padding:8px 0}.spk{display:block;width:100%;height:34px;margin:4px 0;background:#e9dfc6;border-radius:6px}
+#coach:empty{display:none}
+#coach{position:fixed;z-index:27;left:50%;transform:translateX(-50%);bottom:calc(52px + env(safe-area-inset-bottom));width:min(94vw,470px);color:#fff6e0;border:solid transparent;border-width:16px;border-image:url(assets/ui/v5/popup-frame.webp) 24 32 fill/16px stretch;padding:0 2px;font-size:13px;line-height:1.7;box-shadow:0 6px 20px #0006}
+body.shopen #coach{bottom:auto;top:calc(60px + env(safe-area-inset-top))}body:not(.incity) #coach{bottom:calc(14px + env(safe-area-inset-bottom))}
+@media(min-width:900px){#coach,body.shopen #coach{left:20px;transform:none;top:auto;bottom:calc(52px + env(safe-area-inset-bottom))}}
+.cch{display:flex;gap:10px;align-items:flex-start}.cch img{width:54px;height:54px;flex:none;object-fit:contain}.cct b{color:#ffe29a;font-size:15px}.cct .m{color:#dccaa6;font-size:11px}
+.ccb{display:flex;gap:6px;justify-content:flex-end;margin-top:6px}
+#coach button{border:solid transparent;border-width:6px 10px;border-image:url(assets/ui/v5/btn-primary.webp) 24 32 fill/6px 10px stretch;background:none;color:#fff6e0;font-weight:700;min-height:34px;margin:0;padding:0 4px}
+#coach button.o{border-image-source:url(assets/ui/v5/btn-secondary.webp);color:#2b2118}
+.tut-hl{animation:tuthl 1.1s ease-in-out infinite!important;position:relative;z-index:2}
+@keyframes tuthl{50%{box-shadow:0 0 0 4px #ffd47a,0 0 18px 6px #ffd47aaa}}
+.tsk{display:flex;gap:8px;align-items:center;justify-content:space-between;border:solid transparent;border-width:8px 12px;border-image:url(assets/ui/v5/card.webp) 18 24 fill/8px 12px stretch;margin:6px 0;padding:2px 2px}
+.tsk.rdy{outline:2px solid #4d7a3a;outline-offset:-4px}.tsk button{flex:none}
 body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 </style></head><body>
 <div id="hud"></div>
@@ -193,7 +205,7 @@ body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 <div class="fab fl" id="zoomfab"><button class="fi" style="background-image:url(assets/ui/fab/zoom-in.webp)" onclick="zoomBtn(1.35)"></button><button class="fi" style="background-image:url(assets/ui/fab/zoom-out.webp)" onclick="zoomBtn(1/1.35)"></button><button class="fi" style="background-image:url(assets/ui/fab/center.webp)" onclick="fitBtn()"></button></div>
 <div class="fab fr" id="backfab"></div>
 <div class="chips" id="chips"></div><div id="places"></div>
-<div id="toast"></div>
+<div id="toast"></div><div id="coach"></div>
 <div id="sheet"><div id="shead"></div><div id="schips"></div><div id="sbody"></div><div id="sact"></div></div><div id="tip" class="off" onclick="tipOff()"></div>
 <div id="ov"></div><div id="pop" role="status" aria-live="polite"></div><div id="adov"></div>
 <script>var LANG=(function(){try{var l=localStorage.getItem('derik-lang');if(l)return l}catch(e){}var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return /Tehran/.test(tz)||/^fa/i.test(navigator.language||'')?'fa':'en'})();if(LANG=='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.write('<script src="lang-en.js"><\/script>')}</script>
@@ -333,7 +345,7 @@ const bp=(c,g)=>Math.max(1,Math.ceil(price(c,g)*1.07)),sp=(c,g)=>Math.max(1,Math
 function newCar(id){return{id,name:'کاروان شتر '+id.toLocaleString(NL),at:S.home,cargo:{},lv:0,up:S.day}}
 function init(home){
  S={v:5,eqv:2,ev:[],out:[],perk:{},nextEv:1,sheet:false,day:1,acc:0,speed:1,gold:1000,home:null,st:{},seen:{},mod:{},wh:{},props:{},selCity:'susa',selCar:1,view:'world',tab:'market',qty:10,tgt:'wh',
-  cars:[],nextCar:2,guard:false,news:[],won:0,tut:1,loans:[],nextLoan:1,silver:0,rate:1,deposit:0,rep:0,order:null,
+  cars:[],nextCar:2,guard:false,news:[],won:0,tu:1,loans:[],nextLoan:1,silver:0,rate:1,deposit:0,rep:0,order:null,
   mt:{gold:0,silver:0},mx:{g:120,s:8,tg:0,ts:0,hg:[],hs:[]},lic:0,agents:[],ms:[],trades:[],pg:{},led:{buy:0,sell:0,tax:0,freight:0,wage:0,tribute:0,fine:0,fee:0,interest:0,idle:0,robbed:0,invest:0}};
  ids.forEach(c=>{S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))});
  ids.forEach(c=>see(c));
@@ -360,24 +372,80 @@ function tradeTarget(){const c=S.selCity,P=propsOf(c),cs=carAt(c),car=cs.find(x=
 /* ===== پاداش و اهداف ===== */
 function K(){return S.k||(S.k={sales:0,prof:0,done:{},streak:0,last:''})}
 function pop(t,ms){const e=document.getElementById('pop');if(!e)return;AU.play('alert');e.innerHTML=t;e.classList.add('show');clearTimeout(pop.t);pop.t=setTimeout(()=>e.classList.remove('show'),ms||3200)}
-const GOALS=[
- ['اولین فروش سودآور',100,()=>K().sales>=1,()=>Math.min(1,K().sales)+'/۱'],
- ['۱۰ فروش سودآور',200,()=>K().sales>=10,()=>f(Math.min(10,K().sales))+'/۱۰'],
- ['۱٬۰۰۰ دریک سود کل',300,()=>K().prof>=1000,()=>f(Math.min(1000,Math.round(K().prof)))+'/۱٬۰۰۰'],
- ['ساخت اولین کارگاه یا مزرعه',300,()=>Object.values(S.props).some(P=>P.plots.some(x=>x)),()=>'۰/۱'],
- ['خرید خانه در شهری دیگر',300,()=>Object.keys(S.props).length>=2,()=>f(Object.keys(S.props).length-1)+'/۱'],
- ['کاروان دوم',300,()=>S.cars.length>=2,()=>f(S.cars.length)+'/۲'],
- ['ارتقای یک کاروان',400,()=>S.cars.some(c=>(c.lv||0)>0),()=>'۰/۱'],
- ['اعتبار ۳ ستاره',300,()=>S.rep>=3,()=>f(Math.min(3,S.rep))+'/۳'],
- ['۵٬۰۰۰ دریک سود کل',800,()=>K().prof>=5000,()=>f(Math.min(5000,Math.round(K().prof)))+'/۵٬۰۰۰'],
- ['۵۰ فروش سودآور',600,()=>K().sales>=50,()=>f(Math.min(50,K().sales))+'/۵۰'],
- ['۲۰٬۰۰۰ دریک سود کل',2000,()=>K().prof>=20000,()=>f(Math.min(20000,Math.round(K().prof)))+'/۲۰٬۰۰۰']];
-function goalCheck(){if(!S.home)return;const k=K();GOALS.forEach(([n,r,ok],i)=>{if(!k.done[i]&&ok()){k.done[i]=1;const d=Math.max(5,Math.round(r/40));k.free=Math.max(k.free||0,S.day)+d;log('هدف انجام شد: «'+n+'» · '+f(d)+' روز بخشودگی عوارض فروش در همه‌ی شهرها.');pop('🏆 '+n+' · '+f(d)+' روز بخشودگی عوارض')}})}
-function goalsHTML(){const k=K(),l=GOALS.map((g,i)=>[g,i]).filter(([g,i])=>!k.done[i]).slice(0,3);
- return`<h2 style="margin-top:8px">اهداف بعدی${k.streak>1?' <span class="m">· '+f(k.streak)+' روز متوالی 🔥</span>':''}</h2>`+(l.length?l.map(([g])=>`<div class="car" style="padding:8px 10px"><b>${g[0]}</b> <span class="m">${g[3]()}</span><br><span class="m">پاداش: ${f(Math.max(5,Math.round(g[1]/40)))} روز بخشودگی عوارض</span></div>`).join(''):'<div class="m">همه‌ی اهداف انجام شد؛ اهداف تازه در راه است.</div>')}
+/* ===== وظایف پیشرفت: کارهای کوچکی که خود بازی می‌دهد؛ اولی‌ها آسان و پرجایزه، بعدی‌ها سخت‌تر ===== */
+const homeLoad=()=>{const P=S.home&&S.props[S.home];return P?load(P.wh)/Math.max(1,whCap(S.home)):0};
+const allPlots=()=>Object.entries(S.props).flatMap(([c,P])=>P.plots.filter(Boolean).map(pl=>({c,pl})));
+const prodPlots=()=>allPlots().filter(x=>x.pl.t!='store');
+const cnt=(v,n)=>f(Math.min(n,Math.floor(v||0)))+' از '+f(n);
+/* rw: g = دریک، d = روز بخشودگی عوارض فروش، r = ستاره‌ی اعتبار، au = مثقال طلا */
+const TASKS=[
+ {id:'vm',t:'به بازار شهرت سر بزن',ok:()=>K().vm,rw:{g:50}},
+ {id:'b1',t:'اولین خریدت را از بازار انجام بده',ok:()=>(K().nb||0)>=1,rw:{g:100}},
+ {id:'s1',t:'اولین فروش سودآور',ok:()=>K().sales>=1,rw:{g:150}},
+ {id:'t3',t:'سه معامله انجام بده',ok:()=>(K().nt||0)>=3,p:()=>cnt(K().nt,3),rw:{g:150}},
+ {id:'go',t:'کاروانت را به شهر دیگری بفرست',ok:()=>(K().sent||0)>=1,rw:{g:150}},
+ {id:'far',t:'در شهری غیر از شهر خودت کالا بفروش',ok:()=>(K().far||0)>=1,rw:{g:200,r:1}},
+ {id:'w30',t:'۳۰٪ انبارت را پر کن',ok:()=>homeLoad()>=.3,p:()=>f(Math.round(homeLoad()*100))+'٪ از ۳۰٪',rw:{g:200}},
+ {id:'bd1',t:'اولین مزرعه، باغ یا کارگاهت را بساز',ok:()=>prodPlots().length>=1,rw:{g:300}},
+ {id:'ma',t:'یک ماموریت را بپذیر',ok:()=>(K().ma||0)>=1,rw:{g:100}},
+ {id:'md',t:'یک ماموریت را کامل تحویل بده',ok:()=>(K().md||0)>=1,rw:{g:300,r:1}},
+ {id:'s10',t:'ده فروش سودآور',ok:()=>K().sales>=10,p:()=>cnt(K().sales,10),rw:{g:300}},
+ {id:'p1k',t:'۱٬۰۰۰ دریک سود کل',ok:()=>K().prof>=1000,p:()=>cnt(K().prof,1000),rw:{g:300,d:5}},
+ {id:'car2',t:'کاروان دوم را بخر',ok:()=>S.cars.length>=2,rw:{g:300}},
+ {id:'up1',t:'یک مزرعه یا کارگاه را ارتقا بده (کارگر یا ابزار)',ok:()=>allPlots().some(x=>x.pl.w||x.pl.tl),rw:{g:300}},
+ {id:'h2',t:'در شهر دوم خانه و انبار بخر',ok:()=>Object.keys(S.props).length>=2,rw:{g:500}},
+ {id:'bd2',t:'در شهر دوم مزرعه یا کارگاه بساز',ok:()=>prodPlots().some(x=>x.c!=S.home),rw:{g:600}},
+ {id:'ag',t:'یک نماینده استخدام کن و به کارش بینداز',ok:()=>(S.agents||[]).some(a=>a.on),rw:{g:400}},
+ {id:'cu',t:'یک کاروان را ارتقا بده',ok:()=>S.cars.some(c=>(c.lv||0)>0),rw:{g:400}},
+ {id:'mx',t:'از صرافی دیوان طلا یا نقره بخر',ok:()=>K().mxb,rw:{g:200}},
+ {id:'r3',t:'اعتبارت را به ۳ ستاره برسان',ok:()=>S.rep>=3,p:()=>cnt(S.rep,3),rw:{g:400,d:7}},
+ {id:'p5k',t:'۵٬۰۰۰ دریک سود کل',ok:()=>K().prof>=5000,p:()=>cnt(K().prof,5000),rw:{g:800}},
+ {id:'s50',t:'پنجاه فروش سودآور',ok:()=>K().sales>=50,p:()=>cnt(K().sales,50),rw:{g:600,d:10}},
+ {id:'st',t:'یک انبار بزرگ بساز',ok:()=>allPlots().some(x=>x.pl.t=='store'),rw:{g:500}},
+ {id:'h3',t:'در سه شهر خانه داشته باش',ok:()=>Object.keys(S.props).length>=3,p:()=>cnt(Object.keys(S.props).length,3),rw:{g:900}},
+ {id:'bd5',t:'پنج مزرعه، باغ یا کارگاه داشته باش',ok:()=>prodPlots().length>=5,p:()=>cnt(prodPlots().length,5),rw:{g:900}},
+ {id:'md3',t:'سه ماموریت را کامل تحویل بده',ok:()=>(K().md||0)>=3,p:()=>cnt(K().md,3),rw:{g:800,r:1}},
+ {id:'tl3',t:'ابزار یک ساختمان را به مرحله‌ی ۳ برسان',ok:()=>allPlots().some(x=>(x.pl.tl||0)>=3),rw:{g:800}},
+ {id:'lic',t:'مجوز صادرات و واردات بگیر',ok:()=>!!S.lic,rw:{g:600}},
+ {id:'p20k',t:'۲۰٬۰۰۰ دریک سود کل',ok:()=>K().prof>=20000,p:()=>cnt(K().prof,20000),rw:{g:2000,d:15}},
+ {id:'rk3',t:'به رتبه‌ی «تاجر بین‌المللی» برس',ok:()=>S.won>=3,rw:{g:2000,au:1}}];
+const rwText=r=>[r.g?f(r.g)+' دریک':'',r.d?f(r.d)+' روز بخشودگی عوارض':'',r.r?f(r.r)+' ستاره‌ی اعتبار':'',r.au?f(r.au)+' مثقال طلا':''].filter(Boolean).join(' + ');
+const taskReady=()=>TASKS.filter(t=>K().tr&&K().tr[t.id]&&!K().tc[t.id]);
+function taskCheck(){if(!S.home)return;const k=K();k.tr=k.tr||{};k.tc=k.tc||{};
+ TASKS.forEach(t=>{if(!k.tr[t.id]&&!k.tc[t.id]&&t.ok()){k.tr[t.id]=1;pop('✅ وظیفه انجام شد: «'+t.t+'» · جایزه در «دکان من»',4500)}})}
+function taskClaim(id){const k=K(),t=TASKS.find(x=>x.id==id);if(!t||!k.tr[id]||k.tc[id])return;k.tc[id]=1;const r=t.rw;
+ if(r.g){S.gold+=r.g;S.led.inc=(S.led.inc||0)+r.g}if(r.d)k.free=Math.max(k.free||0,S.day)+r.d;if(r.r)S.rep=Math.min(6,S.rep+r.r);if(r.au){mxInit();S.mt.gold+=r.au}
+ AU.play('coin');log('🏆 جایزه‌ی وظیفه‌ی «'+t.t+'»: '+rwText(r)+'.');pop('🏆 '+rwText(r),3500);render()}
+function tasksHTML(){const k=K();k.tr=k.tr||{};k.tc=k.tc||{};const ready=taskReady(),next=TASKS.filter(t=>!k.tc[t.id]&&!k.tr[t.id]).slice(0,3),done=Object.keys(k.tc).length;
+ let h=`<h2 style="margin-top:8px">وظایف پیشرفت <span class="m">· ${f(done)} از ${f(TASKS.length)}${k.streak>1?' · '+f(k.streak)+' روز متوالی 🔥':''}</span></h2>`;
+ h+=ready.map(t=>`<div class="tsk rdy"><div><b>✅ ${t.t}</b><div class="m">جایزه: ${rwText(t.rw)}</div></div><button onclick="taskClaim('${t.id}')">دریافت جایزه</button></div>`).join('');
+ h+=next.map(t=>`<div class="tsk"><div><b>${t.t}</b><div class="m">${t.p?t.p()+' · ':''}جایزه: ${rwText(t.rw)}</div></div></div>`).join('');
+ if(!ready.length&&!next.length)h+='<div class="m">همه‌ی وظایف را انجام داده‌اید؛ آفرین بر شما!</div>';
+ return h}
+function goalCheck(){taskCheck()}
+
+/* ===== آموزش شروع بازی: راهنمای قدم‌به‌قدم بالای صفحه که با کارهای خود بازیکن جلو می‌رود ===== */
+const TUT=[null,
+ {t:'به دریک خوش آمدی!',x:()=>`تو بازرگان تازه‌کاری در ${C[S.home].n} هستی. راه ثروت ساده است: کالا را جایی که ارزان است بخر و جایی که گران است بفروش. این آموزش کوتاه اولین سفر تجاری‌ات را با هم انجام می‌دهد.`,btn:'شروع آموزش'},
+ {t:'نقشه‌ی شهر',x:()=>'نقشه را با انگشت بکش و با دو انگشت بزرگ و کوچک کن. اسم هر جا روی نقشه نوشته شده. پایین صفحه نوار «رفتن به» است؛ روی «بازار» بزن.',sel:'#places button:first-child,#lbls .lbl[onclick="bld(\'market\')"]',done:()=>S.view=='city'&&S.tab=='market'&&S.sheet},
+ {t:'بازار',x:()=>'هر ردیف یک کالاست. قیمت سبز ▼ ارزان است و قرمز ▲ گران. برچسب «تولیدی» یعنی این شهر خودش آن را می‌سازد و معمولاً ارزان است. یک کالای ارزان را انتخاب کن و «خرید» را بزن.',sel:'#sact .ag button:first-child',done:()=>(K().nb||0)>=1},
+ {t:'کالا در انبار توست',x:()=>'سود از بردن کالا به شهری است که آن را گران‌تر می‌خرد. «دکان من» (بالای صفحه) را بزن و برو به تب «کاروان».',sel:'#hud .shopb,#schips button[onclick="tab(\'cars\')"]',done:()=>S.tab=='cars'&&S.sheet},
+ {t:'بارگیری کاروان',x:()=>'در کارت کاروان، کنار کالای انبار «بارگیری» یا «همه» را بزن تا بار روی کاروان برود.',sel:'#sbody button[onclick^="loadCar"]',done:()=>S.cars.some(c=>load(c.cargo)>0)},
+ {t:'انتخاب مقصد',x:()=>'در فهرست «مقصد» شهری را انتخاب کن که این کالا را گران‌تر می‌خرد. (روی هر شهر نقشه‌ی جهان بزنی، «تقاضا»ی آن را می‌بینی.) بعد پایین «تأیید حرکت» را بزن.',sel:'#sact button[onclick="dispatch()"],#sbody .bzr:not(.sel) button[onclick^="setDest"]',done:()=>(K().sent||0)>=1},
+ {t:'سفر کاروان',x:()=>'کاروان در راه است. با دکمه‌های سرعت بالای صفحه زمان را تندتر کن. اگر در کاروانسرا توقف کرد، «ادامه‌ی مسیر» را بزن. وقتی رسید، روی شهر بزن، «بازار» را باز کن و بارت را بفروش.',sel:'#hud .z1 .sb:nth-child(3),#hud .z1 .sb:nth-child(4)',done:()=>(K().far||0)>=1},
+ {t:'آفرین، بازرگان!',x:()=>'اولین سفر تجاری‌ات تمام شد. حالا در «دکان من» ← «امروز» وظایف پیشرفت جایزه می‌دهند؛ ماموریت‌های شاه و موبدان را بپذیر؛ در شهرهای دیگر خانه بخر، مزرعه و کارگاه بساز و ارتقا بده؛ و برای مسیرهای تکراری نماینده استخدام کن. راهنمای کامل در «دکان من» ← «راهنما» است.',btn:'پایان آموزش'}];
+function tutNext(){if(!S.tu)return;S.tu++;if(S.tu>=TUT.length)S.tu=0;AU.play('coin');render()}
+function tutSkip(){S.tu=0;log('آموزش بسته شد؛ هر وقت خواستید از «راهنما» دوباره ببینید.');render()}
+function tutRestart(){if(!S.home)return;S.tu=1;S.sheet=false;S.view='city';S.selCity=S.home;render()}
+function tutHTML(){const st=S.home&&S.tu&&TUT[S.tu];if(!st)return'';
+ return`<div class="cch"><img src="assets/ui/people/agent.webp" data-rt="3" onerror="this.onerror=null;this.src='assets/ui/v6/scribe.webp'" alt=""><div class="cct"><b>${st.t}</b> <span class="m">${f(S.tu)} از ${f(TUT.length-1)}</span><div>${st.x()}</div></div></div><div class="ccb">${st.btn?`<button onclick="tutNext()">${st.btn}</button>`:''}<button class="o" onclick="tutSkip()">رد کردن آموزش</button></div>`}
+/* هر بار صفحه کشیده می‌شود: اگر قدم فعلی انجام شده، قدم بعد؛ و دکمه‌ی هدف را چشمک‌زن کن */
+function tutApply(){const st=S.home&&S.tu&&TUT[S.tu];if(st&&st.done&&st.done()){S.tu++;if(S.tu>=TUT.length)S.tu=0;AU.play('coin')}
+ setH(document.getElementById('coach'),tutHTML());document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));
+ const s2=S.home&&S.tu&&TUT[S.tu];if(s2&&s2.sel)document.querySelectorAll(s2.sel).forEach(e=>e.classList.add('tut-hl'))}
 function dailyGift(){const k=K(),d=new Date(),t=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(k.last==t)return;const y=new Date(d-864e5),yt=y.getFullYear()+'-'+y.getMonth()+'-'+y.getDate();k.streak=k.last==yt?k.streak+1:1;k.last=t;
  if(!S.home)return;const dd=Math.min(k.streak,5)*2;k.free=Math.max(k.free||0,S.day)+dd;log('فرمان شاه به مناسبت بازگشت شما: '+f(dd)+' روز بخشودگی عوارض فروش.');setTimeout(()=>pop('👑 '+f(k.streak)+' روز متوالی · '+f(dd)+' روز بخشودگی عوارض'),600)}
-function trade(t,c,g,q,total,tax,profit){AU.play('coin');S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?' · معامله‌ی درخشان!':''));goalCheck()}}}
+function trade(t,c,g,q,total,tax,profit){AU.play('coin');{const k=K();k.nt=(k.nt||0)+1;if(t=='buy')k.nb=(k.nb||0)+1;else if(c!=S.home)k.far=(k.far||0)+1}S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?' · معامله‌ی درخشان!':''))}}goalCheck()}
 function buy(g,n){const t=tradeTarget();if(!t)return;const c=S.selCity;
  n=Math.min(n,t.cap-load(t.store),Math.floor(S.st[c][g]));let k=0,cost=0;
  if(FOR(c)&&!S.lic)return;while(k<n){const p=bp(c,g);if(!canPay(c,p))break;payM(c,p);S.st[c][g]-=1;cost+=p;k++}
@@ -403,7 +471,7 @@ const pfx=v=>`<b>${v<0?'−':'+'}${f(Math.abs(v))}</b>`;
 const BQ={};const bq=(c,i)=>Math.max(1,BQ[c+i]||10);
 function setBq(c,i,v){BQ[c+i]=Math.max(1,Math.min(9999,parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)))||10));render()}
 /* تصویر کالاها فقط در assets/ui/goods هست؛ بقیه (کاهن، کاروان، شهر...) در assets/ui/v6 */
-const GOODIMG=['argh','brocade','cedar','cloth','date','glass','grain','lapis','metal','nuts','saffron','silk','wine','wool'];
+const GOODIMG=['gold','silver','argh','brocade','cedar','cloth','date','glass','grain','lapis','metal','nuts','saffron','silk','wine','wool'];
 const artUrl=n=>{if(n=='purple')n='argh';return GOODIMG.includes(n)?'assets/ui/goods/'+n+'.webp':'assets/ui/v6/'+n+'.webp'};
 /* آیکون هر شهر همان نقاشی‌اش روی نقشه‌ی جهان است (assets/ui/cityicon، بریده از world-v6) */
 const cicon=c=>'assets/ui/cityicon/'+c+'.webp';
@@ -424,7 +492,7 @@ function loadCar(g,n){const car=selC();if(!car||!car.at)return;const W=whOf(car.
  n=Math.min(n,W[g].q,carCap(car)-load(car.cargo));if(n<=0)return;const c=W[g].c;rem(W,g,n);add(car.cargo,g,n,c);render()}
 function unloadCar(g,n){const car=selC();if(!car||!car.at||!car.cargo[g])return;const W=whOf(car.at);if(!W)return;
  n=Math.min(n,car.cargo[g].q,whCap(car.at)-load(W));if(n<=0)return;const c=car.cargo[g].c;rem(car.cargo,g,n);add(W,g,n,c);render()}
-function dispatch(){const car=selC();if(!car||!car.at||!car.dest||car.dest==car.at||car.agent)return;
+function dispatch(){const car=selC();if(!car||!car.at||!car.dest||car.dest==car.at||car.agent)return;K().sent=(K().sent||0)+1;
  log(car.name+' از '+C[car.at].n+' به '+C[car.dest].n+' حرکت کرد'+(load(car.cargo)?' با '+f(load(car.cargo))+' بار.':'.'));
  depart(car,car.dest);S.view='world';S.sheet=false;render()}
 function depart(car,to){if(car.rent>S.day){pop('🐪 این کاروان تا روز '+f(car.rent)+' در خدمت دربار است');return}const P=pathOf(car.at,to).slice(1);car.fin=to;car.rest=P.slice(1);car.hold=false;car.from=car.at;car.to=P[0];car.at=null;car.prog=0;car.tot=dist0(car.from,car.to)}
@@ -582,7 +650,7 @@ function setDest(c){if(locked(c)||C[c].k)return;const car=selC();if(car)car.dest
 function tab(t){S.yc=null;S.tab=t;S.sheet=true;S.col=0;render()}
 function setQty(v){S.qty=Math.min(999,Math.max(1,Math.floor(+v||1)));render()}
 function yardTap(c){S.selCity=c;S.tab='cars';S.yc=c;S.sheet=true;S.col=0;const k=carAt(c)[0];if(k)S.selCar=k.id;render()}
-function bld(k){S.bk=k;S.tab=k=='market'?'market':'bld';S.sheet=true;S.col=0;render()}
+function bld(k){if(k=='market')K().vm=1;S.bk=k;S.tab=k=='market'?'market':'bld';S.sheet=true;S.col=0;render()}
 function plotClick(i){S.pi=i;S.tab='plot';S.sheet=true;S.col=0;render()}
 function age(c){const a=S.day-S.seen[c].day;return a<1?'امروز':f(a)+' روز پیش'}
 function hint(){if(!S.home)return'شهر خانگی را انتخاب کنید.';const mov=S.cars.filter(c=>!c.at),hc=carAt(S.home);
@@ -863,7 +931,7 @@ function mxTick(){mxInit();const X=S.mx,war=S.ev.some(e=>e.type=='warbuy'||e.typ
  ['g','s'].forEach(k=>{if(Math.random()<.04)X['t'+k]=(Math.random()-.5)*.012;const r=X['t'+k]+(k=='g'&&war?.002:0)+.014*rn()+.03*Math.log(MX0[k]/X[k]);
   X[k]=Math.min(MX0[k]*1.8,Math.max(MX0[k]*.55,X[k]*Math.exp(r)));const h=X['h'+k];h.push(+X[k].toFixed(2));if(h.length>90)h.shift()})}
 const metalsV=()=>{const M=S.mt||{},X=S.mx||MX0;return(M.gold||0)*X.g+(M.silver||0)*X.s+(S.lic||0)*X.g};
-function mxBuy(m,q){mxInit();const p=S.mx[m]*(1+MXF);q=Math.min(q,Math.floor(S.gold/p));if(q<=0)return;S.gold-=q*p;S.mt[m=='g'?'gold':'silver']+=q;log('صرافی: خرید '+f(q)+' مثقال '+MXN[m]+' به '+f(q*p)+' دریک.');render()}
+function mxBuy(m,q){mxInit();const p=S.mx[m]*(1+MXF);q=Math.min(q,Math.floor(S.gold/p));if(q<=0)return;S.gold-=q*p;S.mt[m=='g'?'gold':'silver']+=q;K().mxb=1;log('صرافی: خرید '+f(q)+' مثقال '+MXN[m]+' به '+f(q*p)+' دریک.');render()}
 function mxSell(m,q){mxInit();const k=m=='g'?'gold':'silver';q=Math.min(q,S.mt[k]);if(q<=0)return;const p=S.mx[m]*(1-MXF);S.mt[k]-=q;if(S.mt[k]<1e-6)S.mt[k]=0;S.gold+=q*p;log('صرافی: فروش '+f1(q)+' مثقال '+MXN[m]+' به '+f(q*p)+' دریک.');render()}
 function licOn(){mxInit();if(S.lic||S.mt.gold<LIC_GOLD)return;S.mt.gold-=LIC_GOLD;S.lic=LIC_GOLD;log('مجوز صادرات و واردات گرفتید؛ '+f(LIC_GOLD)+' مثقال طلا نزد دیوان سپرده شد.');pop('📜 مجوز صادرات و واردات صادر شد');render()}
 function licOff(){if(!S.lic)return;mxInit();S.mt.gold+=S.lic;log('مجوز صادرات و واردات را پس دادید؛ '+f(S.lic)+' مثقال طلای سپرده برگشت.');S.lic=0;render()}
@@ -921,7 +989,7 @@ function render(){
  setH(document.getElementById('backfab'),city?'<button class="fi" style="background-image:url(assets/ui/fab/world.webp)" onclick="leave()"></button>':'');
  document.body.classList.toggle('incity',city);setH(document.getElementById('places'),city?placesHTML(S.selCity):'');
  setH(document.getElementById('chips'),city?S.ev.filter(e=>e.c==S.selCity).map(e=>`<button onclick="cityTap('${e.c}')">${evIcon(e.type)}${e.name} · ${f(e.end-S.day)} روز</button>`).join(''):'');
- updateToast();updateSheet()}
+ taskCheck();updateToast();updateSheet();tutApply()}
 
 /* ===== v6: بازی نقشه‌محور ===== */
 const TI={ov:'overview',ms:'news',ag:'caravans',cars:'caravans',wh:'warehouses',fin:'finance'};
@@ -1048,14 +1116,14 @@ function msNew(k,c){const I=ISS[k];c=c||pick(I.cities);const g=pick(GN.filter(x=
   rw=Math.round(q*v*(I.m[0]+Math.random()*(I.m[1]-I.m[0]))),m={id:S.nextMs=(S.nextMs||0)+1,k,c,g,q,got:0,basis:0,rw,fine:Math.round(rw*.3),dur:Math.max(20,dist(S.home,c)*2+12),exp:S.day+10,st:'offer',why:pick(I.why)};
  S.ms.push(m);log('📜 '+I.t+' تازه از '+issName(m)+': '+f(q)+' بار '+G[g][0]+' برای '+C[c].n+'.');if(I.royal&&!S.choice&&!S.msPop)S.msPop=m.id;else pop('📜 '+I.t+' تازه رسید؛ «دکان من» ← ماموریت',5000)}
 function msAccept(id){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='offer')return;if(S.ms.filter(x=>x.st=='active').length>=MS_MAX)return pop('حداکثر '+f(MS_MAX)+' ماموریت هم‌زمان می‌شود.');
- m.st='active';m.due=S.day+m.dur;S.msPop=null;log('📜 ماموریت «'+ISS[m.k].t+'» را پذیرفتید؛ '+f(m.dur)+' روز وقت دارید.');render()}
+ m.st='active';m.due=S.day+m.dur;S.msPop=null;K().ma=(K().ma||0)+1;log('📜 ماموریت «'+ISS[m.k].t+'» را پذیرفتید؛ '+f(m.dur)+' روز وقت دارید.');render()}
 function msReject(id){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='offer')return;S.ms=S.ms.filter(x=>x!==m);S.msPop=null;
  if(ISS[m.k].royal){S.rep=Math.max(0,S.rep-1);log('فرمان '+issName(m)+' را رد کردید؛ یک ستاره از اعتبارتان کم شد.')}render()}
 function msLater(){S.msPop=null;render()}
 function msDeliver(id,src){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='active')return;let store=null;
  if(src=='wh')store=whOf(m.c);else{const car=S.cars.find(x=>x.id==+src&&x.at==m.c);store=car&&car.cargo}
  if(!store||!store[m.g])return;const n=Math.min(m.q-m.got,store[m.g].q);if(n<=0)return;m.basis+=store[m.g].c*n;rem(store,m.g,n);m.got+=n;
- if(m.got>=m.q){S.gold+=m.rw;S.led.sell+=m.rw;trade('sell',m.c,m.g,m.q,m.rw,0,m.rw-m.basis);S.rep=Math.min(6,S.rep+1);S.ms=S.ms.filter(x=>x!==m);
+ if(m.got>=m.q){K().md=(K().md||0)+1;S.gold+=m.rw;S.led.sell+=m.rw;trade('sell',m.c,m.g,m.q,m.rw,0,m.rw-m.basis);S.rep=Math.min(6,S.rep+1);S.ms=S.ms.filter(x=>x!==m);
   log('🏅 ماموریت '+issName(m)+' انجام شد: '+f(m.rw)+' دریک و یک ستاره اعتبار.');pop('🏅 ماموریت انجام شد · +'+f(m.rw)+' دریک',5000)}
  else log(f(n)+' بار '+G[m.g][0]+' به '+issName(m)+' تحویل شد ('+f(m.got)+' از '+f(m.q)+').');render()}
 function msTick(){S.ms=S.ms||[];if(!S.home)return;
@@ -1193,7 +1261,7 @@ document.addEventListener('pointerdown',e=>{const t=e.target;if(t.closest&&t.clo
 const release=()=>{PRESS=0;if(SHEET_LATE){SHEET_LATE=false;updateSheet()}};
 document.addEventListener('pointerup',()=>setTimeout(release,0),true);document.addEventListener('pointercancel',()=>setTimeout(release,0),true);
 const setH=(el,h)=>{if(el._h!==h){el._h=h;el.innerHTML=h}};
-function updateSheet(){const sh=document.getElementById('sheet');if(!S.home&&!S._st0){S._st0=1;S.sheet=true;S.tab='ov';S.col=0}
+function updateSheet(){const sh=document.getElementById('sheet');document.body.classList.toggle('shopen',!!S.sheet);if(!S.home&&!S._st0){S._st0=1;S.sheet=true;S.tab='ov';S.col=0}
  if(!S.sheet){sh.classList.remove('open');return}
  const body=document.getElementById('sbody'),a=document.activeElement,key=S.tab+(S.ic||'')+(S.bk||'')+(S.pi||'')+(S.yc||''),same=sh.classList.contains('open')&&sh.dataset.t==key;
  // while typing in a number box keep the panel as it is, but only for the same panel
@@ -1218,17 +1286,31 @@ function cityInfoHTML(c){const o=C[c],z=Z[o.z],P=S.props[c],ev=S.ev.filter(e=>e.
 const ROYAL=['داریوش بزرگ، شاه شاهان: ساتراپی‌ها خراج سالانه می‌پردازند و راه شاهی از سارد تا شوش پیک و کاروان را امن نگه می‌دارد.','دریک زرین به فرمان داریوش ضرب می‌شود و در سراسر شاهنشاهی پذیرفته است.','کتیبهٔ بیستون: داریوش شورشیان را شکست داده و فرمانش را به چند زبان نوشته است.','موبدان در آتشکده‌ها آتش را روشن نگه می‌دارند و برای شاه دعا می‌کنند.','کاهنان اساگیلا در بابل بر خزانهٔ معبد و تقویم جشن‌ها نظارت می‌کنند.','معماران و کارگران در شوش و تخت‌جمشید مشغول ساخت کاخ‌اند و مصالح از سراسر شاهنشاهی می‌آید.','چشم‌وگوش شاه، بازرسان ساتراپی، گاهی کاروان‌ها و حساب‌ها را وارسی می‌کنند.','پیک‌های شاهی در ایستگاه‌های راه شاهی اسب عوض می‌کنند و پیام را به سرعت می‌رسانند.'];
 function dashOv(){const nw=netWorth(),whV=Math.round(Object.values(S.props).reduce((t,P)=>t+Object.keys(P.wh).reduce((a,g)=>a+P.wh[g].q*G[g][1],0),0)),carV=Math.round(S.cars.reduce((t,c)=>t+Object.keys(c.cargo).reduce((a,g)=>a+c.cargo[g].q*G[g][1],0),0)),nx=RANKS[S.won+1],pr=nx?Math.max(0,Math.min(100,Math.round(nw/nx[1]*100))):100;
  let h=`<div style="display:flex;align-items:center;gap:8px"><img src="assets/ui/rank/rank-${Math.min(5,S.won+1)}.webp" style="width:54px;height:54px"><b>${RANKS[S.won][0]}</b></div><div class="grid"><div>💰 صندوق<b>${f(S.gold)}</b></div><div>📈 ثروت خالص<b>${f(nw)}</b></div><div>📦 موجودی انبار<b>${f(whV)}</b></div><div>🐪 ${f(S.cars.length)} کاروان · بار<b>${f(carV)}</b></div><div>🏠 خانه‌ها<b>${f(Object.keys(S.props).length)}</b></div><div>🏦 سپرده، طلا و نقره<b>${f(S.deposit+metalsV())}</b></div><div>بدهی<b class="${debts()?'up':''}">${f(debts())}</b></div><div>🌾 زمین و کارگاه<b>${f(Object.values(S.props).reduce((n,P)=>n+P.plots.filter(x=>x).length,0))}</b></div></div><div class="m">رتبه: <b>${RANKS[S.won][0]}</b>${nx?' · بعدی: '+nx[0]+' ('+f(nx[1])+')':''} · اعتبار ${'★'.repeat(S.rep)+'☆'.repeat(6-S.rep)}</div><div class="bar2"><i style="width:${pr}%"></i></div>`;
- h+=goalsHTML();h+=`<div style="margin:8px 0;aspect-ratio:4/1;background:url(assets/ui/royal/banner.webp) center/100% 100% no-repeat;position:relative"><div style="position:absolute;left:15%;right:15%;top:30%;bottom:20%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.4;color:#3a2a18;overflow:hidden">${ROYAL[Math.floor(S.day/12)%ROYAL.length]}</div></div>`;h+=msBrief();
+ h+=tasksHTML();h+=`<div style="margin:8px 0;aspect-ratio:4/1;background:url(assets/ui/royal/banner.webp) center/100% 100% no-repeat;position:relative"><div style="position:absolute;left:15%;right:15%;top:30%;bottom:20%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:11px;line-height:1.4;color:#3a2a18;overflow:hidden">${ROYAL[Math.floor(S.day/12)%ROYAL.length]}</div></div>`;h+=msBrief();
  h+=`<h2 style="margin-top:8px">آخرین اخبار</h2><div id="log">${S.news.slice(0,6).map(x=>'<div>'+x+'</div>').join('')||'<div class="m">هنوز خبری نیست.</div>'}</div><details><summary>همهٔ اخبار</summary><div id="log">${S.news.map(x=>'<div>'+x+'</div>').join('')}</div></details><details><summary>راهنمای بازی</summary>${helpHTML()}</details>`;
   h+=`<div style="display:flex;gap:8px;margin:12px 0 4px"><button class="o" onclick="tab('set')">تنظیمات</button><button class="o" onclick="tab('help')">راهنما</button><button class="o" onclick="tab('news')">اخبار</button></div>`;return h}
 function newsHTML(){const A={'👑':'darius','⚔️':'darius','📜':'scribe','🐪':'caravan','🕌':'priest','⚓':'ship','🪵':'cedar','🎉':'festival-scene','💰':'metal','🌾':'grain'};
  return S.news.length?S.news.map(x=>{const k=Object.keys(A).find(e=>x.includes(e));return`<div class="bzr"><img class="ga" style="width:48px;height:48px" src="${artUrl(k?A[k]:'satrap')}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt">${x}</div></div>`}).join(''):'<p class="m">هنوز خبری نیست.</p>'}
-function helpHTML(){const T=[['شروع تجارت','scribe','روی هر شهر بزنید تا خلاصه‌اش را ببینید؛ «ورود به شهر» شما را به نقشه شهر می‌برد. شهر خانگی را انتخاب کنید و اولین کالا را بخرید.'],['قیمت و سود','metal','قیمت با هر معامله تغییر می‌کند. خرید و فروش هم‌زمان در یک شهر سود ندارد؛ کالا را به شهری ببرید که گران‌تر می‌خرد. عوارض و هزینه‌ی راه از سود کم می‌شود.'],['کاروان‌ها','caravan','هر کاروان ظرفیت و سرعت دارد. مقصد را انتخاب و حرکت را تأیید کنید. کاروانسرا بازار ندارد و فقط بورس تاجران در آن هست؛ در توقف باید مسیر را خودتان ادامه دهید.'],['املاک و تولید','farm','با خرید خانه انبار و اجازه‌ی ساخت دارید. روی زمین‌های خط‌چین مزرعه یا کارگاه بسازید؛ کارگاه‌ها دستمزد روزانه دارند.'],['وام و سپرده','priest','وام و سپرده در آتشکده یا معبد هر شهر است. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر آن را کم می‌کند.'],['رویدادها','festival-scene','جشن، مناقصه، اجاره و درخواست‌های دیوان مهلت دارند. شرایط و پاداش پیش از پذیرش در کارت دیده می‌شود.'],['نقشه','satrap','نقشه را بکشید و با دو انگشت یا دکمه‌های ＋ و － بزرگ و کوچک کنید. بازی وقتی در آن هستید پیش می‌رود و با خروج متوقف می‌شود.']];
- return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+``+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
-function updateToast(){const t=document.getElementById('toast');const msg=!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
+function helpHTML(){const T=[
+ ['هدف بازی','scribe','شما بازرگانی تازه‌کار در شاهنشاهی هخامنشی هستید و با ۱٬۰۰۰ دریک شروع می‌کنید. با خرید ارزان و فروش گران، ساختن مزرعه و کارگاه و انجام ماموریت‌ها ثروتمند شوید. رتبه‌ها با ثروت خالص بالا می‌روند: دکان‌دار، تاجر محلی (۳٬۰۰۰)، تاجر بین‌شهری (۸٬۰۰۰)، تاجر بین‌المللی (۲۵٬۰۰۰) و بازرگان ساتراپی (۸۰٬۰۰۰). هر ارتقا چند روز بخشودگی عوارض می‌دهد و از تاجر بین‌المللی شهرهای بیرون از شاهنشاهی باز می‌شوند.'],
+ ['نقشه و شهرها','emblem','روی هر شهر نقشه‌ی جهان بزنید تا تولید، تقاضا، عوارض و خطر راهش را ببینید و «ورود به شهر» را بزنید. در نقشه‌ی شهر اسم هر جا نوشته شده و نوار «رفتن به» پایین صفحه شما را مستقیم به بازار، خانه، کاروانسرا، آتشکده یا معبد، دیوان، بنگاه و زمین‌های خالی می‌برد. نقشه را با انگشت بکشید و با دو انگشت یا دکمه‌های + و − بزرگ و کوچک کنید.'],
+ ['بازار و قیمت‌ها','saffron','قیمت سبز ▼ ارزان و قرمز ▲ گران است. «تولیدی» یعنی شهر آن کالا را می‌سازد و ارزان‌تر است؛ «پرتقاضا» یعنی شهر آن را لازم دارد و گران‌تر می‌خرد. هر خرید قیمت را کمی بالا و هر فروش کمی پایین می‌برد؛ کالاهای گران مثل زعفران و حریر بازار کم‌عمق‌تری دارند. خرید ۷٪ بالاتر و فروش ۷٪ پایین‌تر از قیمت میانی است، پس خرید و فروش در یک شهر سود ندارد.'],
+ ['فصل، فاصله و جشن‌ها','festival-scene','هرچه از شهر تولیدکننده دورتر باشید کالا گران‌تر است. هر کالای کشاورزی فصل برداشت دارد: سر برداشت ارزان و شش ماه بعد گران. غلات تیر، پشم اردیبهشت، پیله‌ی ابریشم خرداد، خشکبار شهریور، انگور و خرما مهر، گل زعفران آبان. در نوروز کالاهای جشن ۱۵٪ و در جشن هر شهر ۲۵٪ گران‌تر می‌شوند؛ برچسب‌های «فصل برداشت»، «فصل کم‌یابی» و «جشن» در بازار پیداست.'],
+ ['کاروان‌ها و کاروانسراها','caravan','هر کاروان ظرفیت و سرعت دارد و در کاروانسرای شهرتان تا سه بار ارتقا می‌یابد. کالا را از انبار «بارگیری» کنید، مقصد را انتخاب و «تأیید حرکت» را بزنید. هر روز سفر ۲ دریک خرج دارد و راه‌های دور و مرزی خطر راهزن دارند؛ نگهبان این خطر را ۷۰٪ کم می‌کند. کاروان در کاروانسراهای میان راه توقف می‌کند؛ آن‌جا بورس تاجران هست و باید «ادامه‌ی مسیر» را بزنید.'],
+ ['خانه و انبار','farm','در شهر خانگی خانه و انبار دارید. در هر شهر دیگری که کاروانتان آن‌جاست می‌توانید خانه بخرید: انبار ۲۰۰ باری، خرید و فروش بدون کاروان، اجازه‌ی ساخت روی زمین‌های آن شهر و سهم در بنگاه بزرگ شهر. انبار بزرگ ۳۰۰ بار جا اضافه می‌کند.'],
+ ['مزرعه، باغ و کارگاه','herd','هر شهر برای کالاهایی که تولید می‌کند مزرعه، باغ یا کارگاه دارد؛ مثلاً زعفران‌زار و نوغان‌داری در باختر، آبگینه‌گری در بابل و صور. مزرعه‌ها و باغ‌ها هر ۳۰ روز برداشت می‌دهند (نزدیک فصل برداشت بیشتر) و قرارداد سهم‌بری یا اجاره‌ی ثابت دارند. کارگاه‌ها هر روز تولید می‌کنند و دستمزد دارند. هر ساختمان سه مرحله کارگر تازه (+۳۵٪) و سه مرحله ابزار بهتر (+۲۵٪) دارد.'],
+ ['نمایندگان','scribe','در «دکان من» ← «نماینده» یک نماینده استخدام کنید و کاروانی به او بسپارید. برای شهر خانگی و تا سه شهر دیگر بگویید در هر شهر چه کالایی را بفروشد یا به انبارتان تحویل دهد و چه کالایی را از بازار یا انبار بخرد. سقف خرید هر دور را تعیین کنید تا بیش از آن خرج نکند.'],
+ ['ماموریت‌ها','darius','شاه، ساتراپ‌ها، موبدان، کاهنان بابل و شوراهای بازرگانان کالا سفارش می‌دهند. ماموریت را بپذیرید، کالا را به همان شهر ببرید و از انبار یا کاروانی که آن‌جاست تحویل دهید. پاداش طلا و اعتبار است؛ اگر سر وقت نرسد جریمه می‌شوید و اعتبار کم می‌شود. رد کردن فرمان شاه یا ساتراپ هم یک ستاره کم می‌کند.'],
+ ['وظایف پیشرفت','emblem','جدا از ماموریت‌های دولتی، خود بازی کارهای کوچکی برای پیشرفت شما می‌دهد: اولین خرید، سه معامله، پر کردن ۳۰٪ انبار، ساختن مزرعه، خانه در شهر دوم و … . روزهای اول آسان‌اند و بعد سخت‌تر می‌شوند. وقتی انجام شد، در «دکان من» ← «امروز» دکمه‌ی «دریافت جایزه» را بزنید.'],
+ ['عوارض و قدرت‌های شهر','satrap','هر فروش در بازار عوارض دارد که به قدرت‌های شهر (شاه، موبدان، ساتراپ، کاهنان یا شورا) می‌رسد. با «خراج بزرگ» برای مدتی از سهم هر قدرت معاف می‌شوید؛ با پروانه‌ی دیوان ۳۰ روز در یک شهر معافید. در ۱۳ روز نوروز همه‌ی عوارض بخشوده است و هر ۹۰ روز ۱٫۵٪ ثروت بالای ۵٬۰۰۰ دریک خراج ساتراپی می‌رود.'],
+ ['وام، سپرده و هرّانو','priest','در آتشکده یا معبد هر شهر وام ۶۰ روزه با ۵٪ سود بگیرید یا پول سپرده بگذارید. قرارداد هرّانو با خاندان بازرگان سرمایه می‌دهد و ۴۰٪ سودش را می‌گیرد. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر جریمه و ستاره‌ی کمتر دارد.'],
+ ['طلا، نقره و تجارت خارجی','gold','در اداره‌ی دولتی هر شهر (دیوان، خزانه‌ی معبد یا شورا) صرافی هست: دریک بدهید و طلا یا نقره بگیرید. قیمت هر روز نوسان دارد؛ نمودار ۹۰ روزه را ببینید، ارزان بخرید و گران بفروشید. معامله با شهرهای بیگانه فقط با نقره است و مجوز صادرات و واردات می‌خواهد: ۵ مثقال طلا نزد دیوان سپرده بگذارید. شاه هر نوروز یک سکه‌ی طلا هدیه می‌دهد.'],
+ ['زمان و رویدادها','festival-scene','بالای صفحه زمان را متوقف کنید یا تندتر کنید. هر چند روز رویدادی پیش می‌آید: خبر بازار، بار رهاشده، بازرس راه، جشن‌ها و مناقصه‌ها. رویدادهای هر شهر در «دکان من» ← «ماموریت» و روی همان شهر دیده می‌شوند.']];
+ return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+(S.home?'<button class="o" onclick="tutRestart()">🎓 دیدن دوباره‌ی آموزش</button> ':'')+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
+function updateToast(){const t=document.getElementById('toast');const msg=S.home&&S.tu?'':!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
  if(!msg||S.sheet||S.choice){setH(t,'');return}setH(t,`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`)}
 
-function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}if(!S.seen[c])see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;S.msPop=null;mxInit();if(S.silver){S.mt.silver+=S.silver*(S.rate||1)/S.mx.s;S.silver=0}S.agents=S.agents||[];S.ms=S.ms||[];(S.cars||[]).forEach(c=>{delete c.auto;delete c.route;delete c.ri});
+function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}if(!S.seen[c])see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;S.msPop=null;if(S.tu===undefined)S.tu=0;mxInit();if(S.silver){S.mt.silver+=S.silver*(S.rate||1)/S.mx.s;S.silver=0}S.agents=S.agents||[];S.ms=S.ms||[];(S.cars||[]).forEach(c=>{delete c.auto;delete c.route;delete c.ri});
   if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
 /* بارگیری مطمئن تصاویر: تلاش دوباره و پیش‌بارگذاری */
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!='IMG'||t.dataset.rt>=3)return;const n=(+t.dataset.rt||0)+1;t.dataset.rt=n;const u=(t.dataset.src0||(t.dataset.src0=t.getAttribute('src'))).split('?')[0];setTimeout(()=>{t.src=u+'?r='+n},400*n)},true);
