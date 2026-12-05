@@ -198,6 +198,9 @@ body.shopen #coach{bottom:auto;top:calc(60px + env(safe-area-inset-top))}body:no
 @keyframes tuthl{50%{box-shadow:0 0 0 4px #ffd47a,0 0 18px 6px #ffd47aaa}}
 .tsk{display:flex;gap:8px;align-items:center;justify-content:space-between;border:solid transparent;border-width:8px 12px;border-image:url(assets/ui/v5/card.webp) 18 24 fill/8px 12px stretch;margin:6px 0;padding:2px 2px}
 .tsk.rdy{outline:2px solid #4d7a3a;outline-offset:-4px}.tsk button{flex:none}
+#lbls .lbl.car{background:linear-gradient(#fff1c2,#e6b45a);color:#3a2408;border-color:#7a4a12;font-size:12.5px;animation:carp 1.6s ease-in-out infinite}
+#lbls .lbl.car.mv{font-size:11px;padding:0 7px;animation:none}#lbls .lbl.car.sel{outline:2px solid #fff}
+@keyframes carp{50%{box-shadow:0 0 0 5px #ffd47a99}}
 body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 </style></head><body>
 <div id="hud"></div>
@@ -288,7 +291,7 @@ if(LANG=='en'){const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerH
 function setLang(l){try{localStorage.setItem('derik-lang',l)}catch(e){}location.reload()}
 const langRow=()=>`<div class="car" style="display:flex;gap:8px;align-items:center;justify-content:center"><button class="${LANG=='fa'?'':'o'}" onclick="setLang('fa')">فارسی</button><button class="${LANG=='en'?'':'o'}" onclick="setLang('en')">English</button></div>`;
 /* ===== تنظیمات و صدا ===== */
-const SET=(()=>{let o={music:1,mv:.5,sfx:1,sv:.7,low:0};try{Object.assign(o,JSON.parse(localStorage.getItem('derik-set')||'{}'))}catch(e){}return o})();
+const SET=(()=>{let o={music:1,mv:.5,sfx:1,sv:.7,low:0,mpause:1};try{Object.assign(o,JSON.parse(localStorage.getItem('derik-set')||'{}'))}catch(e){}return o})();
 function saveSet(){try{localStorage.setItem('derik-set',JSON.stringify(SET))}catch(e){}}
 const AU={ctx:null,mus:null,
  init(){if(this.ctx||this.mus)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -305,7 +308,7 @@ document.addEventListener('visibilitychange',()=>AU.sync());
 function setHTML(){const row=(t,sub,ctl)=>`<div class="bzr"><div class="bzt"><b>${t}</b><div class="m">${sub}</div></div>${ctl}</div>`,
  sw=k=>`<button class="${SET[k]?'':'o'}" onclick="setOpt('${k}',${SET[k]?0:1})">${SET[k]?'روشن':'خاموش'}</button>`,
  rg=(k,t)=>`<div style="padding:2px 6px 8px"><div class="m">${t}</div><input type="range" min="0" max="1" step=".05" value="${SET[k]}" oninput="setOpt('${k}',+this.value,1)" ${k=='sv'?`onchange="AU.play('coin')"`:''} style="width:100%"></div>`;
- return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button><button class="o" onclick="tab('news')">اخبار</button></div></div>`}
+ return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>زمان</h2>${row('توقف زمان در منوها','وقتی بازار یا هر منوی دیگری باز است روزها نمی‌گذرد تا با خیال راحت معامله کنید',sw('mpause'))}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button><button class="o" onclick="tab('news')">اخبار</button></div></div>`}
 const NL=LANG=='en'?'en-US':'fa';
 const f=n=>(Math.round(n)||0).toLocaleString(NL);
 const f1=n=>(Math.round(n*10)/10).toLocaleString(NL);
@@ -499,12 +502,12 @@ function depart(car,to){if(car.rent>S.day){pop('🐪 این کاروان تا ر
 function resume(car){if(!car.at||!car.rest||!car.rest.length)return;const nx=car.rest.shift();car.hold=false;car.from=car.at;car.to=nx;car.at=null;car.prog=0;car.tot=dist0(car.from,nx);log(car.name+' از '+C[car.from].n+' به راه افتاد.');S.view='world';S.sheet=false;render()}
 function arrive(car){const to=car.to;car.at=to;delete car.to;
  const risk=Math.min(.3,car.tot*.01*(Z[C[car.from].z].rob+Z[C[to].z].rob)/2*(S.guard?.3:1));
- if(load(car.cargo)>0&&Math.random()<risk){const pct=.15+Math.random()*.2;let lost=0;
-  Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log('راهزنان به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!')}
- log(car.name+' به '+C[to].n+' رسید.');see(to);
+ let rob='';if(load(car.cargo)>0&&Math.random()<risk){const pct=.15+Math.random()*.2;let lost=0;
+  Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log('راهزنان به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!');rob=' · 🏴 راهزنان '+f(lost)+' بار بردند!'}
+ log(car.name+' به '+C[to].n+' رسید.');see(to);if(!car.agent||rob)pop('🐪 '+car.name+' به '+C[to].n+' رسید'+rob,rob?6000:3500);
  if(car.rest&&car.rest.length){car.hold=true;car.holdDay=S.day;log(car.name+' در '+C[to].n+' استراحت می‌کند'+(car.agent?'.':'؛ هر وقت خواستید ادامه‌ی مسیر را بزنید.'));if(!car.agent){S.selCity=to;S.selCar=car.id}render();return}
  delete car.rest;delete car.fin;
- if(car.agent){const a=agOf(car.agent);if(a&&a.on)agentAct(a,car)}else{S.selCity=to;S.selCar=car.id}render()}
+ if(car.agent){const a=agOf(car.agent);if(a&&a.on){if(a.stops[a.i]&&car.at==a.stops[a.i].c)agentAct(a,car);else agentGo(a,car)}}else{S.selCity=to;S.selCar=car.id}render()}
 function ask(title,text,opts){S.choice={title,text,opts:opts.map(o=>o.t)};S._fns=opts.map(o=>o.fn);render()}
 function choose(i){const fn=S._fns&&S._fns[i];S.choice=null;S._fns=null;if(fn)fn();render()}
 const anyCar=()=>S.cars.find(c=>c.at&&c.at!=S.home&&load(c.cargo)>0)||S.cars.find(c=>c.at);
@@ -533,7 +536,10 @@ function event(){const r=Math.random(),pick=a=>a[Math.floor(Math.random()*a.leng
    ask('بازرس راه','در راه '+C[car.to].n+' بازرسی راه کاروان را نگه داشته و «هدیه» می‌خواهد: ۸۰ دریک. در غیر این صورت کاروان دو روز معطل می‌شود.',[
     {t:'۸۰ دریک می‌دهم',fn:()=>{if(S.gold<80){car.prog=Math.max(0,car.prog-2);log('پول کافی نبود؛ کاروان دو روز معطل شد.');return}S.gold-=80;S.led.fine+=80;log('هدیه داده شد؛ کاروان ادامه داد.')}},
     {t:'نمی‌دهم (۲ روز تأخیر)',fn:()=>{car.prog=Math.max(0,car.prog-2);log('کاروان دو روز معطل شد.')}}])},
-  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.')},
+  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.');pop('🌪 طوفان شن: '+car.name+' یک‌ونیم روز عقب افتاد',5000)},
+  /* طوفان سخت: کاروان نیمه‌ی راه به شهری که از آن آمده برمی‌گردد */
+  ()=>{const car=S.cars.find(c=>!c.at&&c.prog>.5&&c.prog<c.tot-.5);if(!car)return;const back=car.from;car.from=car.to;car.to=back;car.prog=Math.max(0,car.tot-car.prog);car.rest=[];car.fin=back;car.dest=null;
+   log('🌪 طوفان شن راه '+car.name+' را بست؛ کاروان به '+C[back].n+' برمی‌گردد و باید دوباره راهی شود.');pop('🌪 طوفان شن! '+car.name+' به '+C[back].n+' برمی‌گردد',7000)},
   ()=>{const g=pick(GN),c=pick(ids),truth=Math.random()<.6;ask('شایعه بازار','در کاروانسرا می‌گویند '+G[g][0]+' در '+C[c].n+' به‌زودی گران می‌شود. به این خبر اعتماد می‌کنید؟',[
     {t:'یادم می‌ماند',fn:()=>{if(truth){S.mod[g]={c,f:1.6,t:30};log('شایعه درست بود: '+G[g][0]+' در '+C[c].n+' گران شد.')}else log('شایعه دروغ بود؛ قیمت '+G[g][0]+' در '+C[c].n+' تغییری نکرد.')}}])},
   ()=>{if(!Object.values(S.props).some(P=>P.plots.some(x=>x&&x.t=='loom')))return;ask('بافنده ماهر','بافنده‌ای از سارد کار می‌خواهد: ۲۰۰ دریک پیش، و تا ۳۰ روز بافندگی‌های شما دو برابر تولید می‌کنند.',[
@@ -645,6 +651,9 @@ function adReady(){return (K().adNext||0)<=Date.now()&&adLeft()>0}
 function watchAd(t){if(!adReady())return;ADS.show('reward',ok=>{if(!ok)return;const k=K();k.adN=(k.adN||0)+1;k.adNext=Date.now()+ADS.cfg.rewardCool*1000;const d=ADS.cfg.rewardDays;if(t=='fee'){k.nofee=Math.max(k.nofee||0,S.day)+d;log('پاداش تماشای تبلیغ: '+f(d)+' روز هزینه‌ی راه و کارمزرها صفر است.');pop('🎬 '+f(d)+' روز بدون هزینه‌ی راه و کارمزر')}else{k.free=Math.max(k.free||0,S.day)+d;log('پاداش تماشای تبلیغ: '+f(d)+' روز بخشودگی عوارض فروش در همه‌ی شهرها.');pop('🎬 '+f(d)+' روز بخشودگی عوارض')}})}
 function adCard(){const k=K(),w=Math.max(0,Math.ceil(((k.adNext||0)-Date.now())/60000)),d=ADS.cfg.rewardDays,on=adReady(),fl=Math.max(0,(k.free||0)-S.day),nl=Math.max(0,(k.nofee||0)-S.day);return`<div class="car"><b>🎬 با تماشای تبلیغ، بخشودگی شاه بگیرید</b><div class="m">هر تبلیغ ${f(d)} روز. امروز ${f(adLeft())} بار دیگر ممکن است${w&&adLeft()?' · '+f(w)+' دقیقه‌ی دیگر':''}.${fl?' · بخشودگی عوارض: '+f(fl)+' روز':''}${nl?' · بدون هزینه‌ی راه: '+f(nl)+' روز':''}</div><button onclick="watchAd('tax')" ${on?'':'disabled'}>معافیت از عوارض فروش</button> <button onclick="watchAd('fee')" ${on?'':'disabled'}>هزینه‌ی راه و کارمزر صفر</button></div>`}
 function leave(){ADS.inter();S.view='world';S.sheet=false;render()}
+function findCar(id){const c=S.cars.find(x=>x.id==id);if(!c)return;S.selCar=id;S.view='world';S.sheet=false;render();
+ const[x,y]=carPos(c),v=getV(),o=VW[vk()];o.w=Math.min(v.w,320);const n=getV();o.x=x-n.w/2;o.y=y-n.h/2;applyView();
+ document.querySelectorAll('#lbls .lbl.car').forEach(e=>{const l=LBL[+e.dataset.i];if(l&&(l.cid==id||l.act==`selCar(${id})`)){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}})}
 function selCar(i){S.selCar=i;const k=selC();if(k&&k.at)S.selCity=k.at;tab('cars')}
 function setDest(c){if(locked(c)||C[c].k)return;const car=selC();if(car)car.dest=c;render()}
 function tab(t){S.yc=null;S.tab=t;S.sheet=true;S.col=0;render()}
@@ -666,18 +675,23 @@ function hint(){if(!S.home)return'شهر خانگی را انتخاب کنید.'
  if(mov.length)return'کاروان در راه است (🐪). سرعت را بالا ببرید.';
  return'هدف بعدی: «'+(RANKS[S.won+1]?RANKS[S.won+1][0]:'—')+'». «دکان من» ← آمار می‌گوید پولتان کجا می‌رود.'}
 
+const menuPause=()=>!!(SET.mpause&&S.home&&S.sheet);
 function updateBar(){const h=document.getElementById('hud'),put=x=>{if(h._v!==x){h._v=x;h.innerHTML=x}};
  if(!S.home){put('<div class="z" style="width:100%"><b>دریک: راه‌های شاهی</b></div>');return}
- put(`<div class="z z1">${[[0,'pause'],[1,'play'],[2,'fast'],[4,'faster']].map(([n,t])=>`<button class="sb" style="background-image:url(assets/ui/hud/btn-speed-${t}${S.speed==n?'-on':''}.webp)" onclick="setSpeed(${n})"></button>`).join('')}</div><div class="z z2"><span title="روز ${f(S.day)} · سال ${f(dateParts().y)}"><b>${dateStr()}</b></span><span><img src="assets/ui/hud/coin.webp"><b class="${S.gold<0?'up':''}">${f(S.gold)}</b></span></div><div class="z z3"><button class="shopb" onclick="tab(msOffers()?'ms':'ov')"><span>دکان من</span>${msOffers()?'<i class="bdg">'+f(msOffers())+'</i>':''}</button></div>`)}
+ put(`<div class="z z1">${[[0,'pause'],[1,'play'],[2,'fast'],[4,'faster']].map(([n,t])=>`<button class="sb" style="background-image:url(assets/ui/hud/btn-speed-${t}${S.speed==n?'-on':''}.webp)" onclick="setSpeed(${n})"></button>`).join('')}</div><div class="z z2"><span title="روز ${f(S.day)} · سال ${f(dateParts().y)}"><b>${menuPause()&&S.speed>0?'⏸ ':''}${dateStr()}</b></span><span><img src="assets/ui/hud/coin.webp"><b class="${S.gold<0?'up':''}">${f(S.gold)}</b></span></div><div class="z z3"><button class="shopb" onclick="tab(msOffers()?'ms':'ov')"><span>دکان من</span>${msOffers()?'<i class="bdg">'+f(msOffers())+'</i>':''}</button></div>`)}
 
 /* ---------- نقشه جهان ---------- */
 function carPos(c){if(c.at){const k=carAt(c.at).indexOf(c);return[C[c.at].x-32,C[c.at].y+14+k*12]}
  const t=c.prog/c.tot,a=C[c.from],b=C[c.to];return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t]}
 const CFACE=[1,1,-1,1];
 function carFlip(c){if(!c.at&&c.from&&c.to)c.dir=C[c.to].x>=C[c.from].x?1:-1;return(c.dir||1)*CFACE[Math.min(3,c.lv||0)]}
-function drawCars(){S.cars.forEach(c=>{const el=document.getElementById('car'+c.id);if(!el)return;const[p,q]=carPos(c);el.setAttribute('transform',`translate(${p},${q})`);const im=document.getElementById('cvi'+c.id);if(im)im.setAttribute('transform','scale('+carFlip(c)+',1)')})}
+function drawCars(){if(S.view!='city'||!S.home){let mv=0;LBL.forEach(l=>{if(l.cid){const c=S.cars.find(x=>x.id==l.cid);if(c&&!c.at){const[x,y]=carPos(c);l.x=x;l.y=y-15;mv=1}}});if(mv)placeLabels()}S.cars.forEach(c=>{const el=document.getElementById('car'+c.id);if(!el)return;const[p,q]=carPos(c);el.setAttribute('transform',`translate(${p},${q})`);const im=document.getElementById('cvi'+c.id);if(im)im.setAttribute('transform','scale('+carFlip(c)+',1)')})}
 let MAPOK=true;
-function worldSVG(){LBL=[];ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S.home?'★ ':'')+(C[c].l||C[c].n),`cityTap('${c}')`,'city'+(c==S.home?' home':'')+(locked(c)?' lk':'')));let m=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c4"/><stop offset="1" stop-color="#dcc79a"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#skyg)"/>`+(MAPOK?`<image href="assets/world-v6.webp" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none" onerror="MAPOK=false;render()"/><g id="tl"></g>`:`
+const carShort=c=>c.name.replace('کاروان شتر','کاروان');
+function carLabels(){const byC={};S.cars.forEach(c=>{if(c.at)(byC[c.at]=byC[c.at]||[]).push(c)});
+ Object.entries(byC).forEach(([c,cs])=>lbl(C[c].x,C[c].y-24,'🐪 '+(cs.length>1?f(cs.length)+' کاروان':carShort(cs[0])),`selCar(${(cs.find(x=>x.id==S.selCar)||cs[0]).id})`,'car'));
+ S.cars.filter(c=>!c.at).forEach(c=>{const[x,y]=carPos(c);LBL.push({x,y:y-15,t:'🐪 '+f(c.id),act:`selCar(${c.id})`,cl:'car mv'+(c.id==S.selCar?' sel':''),cid:c.id})})}
+function worldSVG(){LBL=[];carLabels();ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S.home?'★ ':'')+(C[c].l||C[c].n),`cityTap('${c}')`,'city'+(c==S.home?' home':'')+(locked(c)?' lk':'')));let m=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c4"/><stop offset="1" stop-color="#dcc79a"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#skyg)"/>`+(MAPOK?`<image href="assets/world-v6.webp" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none" onerror="MAPOK=false;render()"/><g id="tl"></g>`:`
 <path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380 Z" fill="var(--sea)"/><path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
 <path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290 L600,380 Z" fill="var(--sea)"/><path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
 <path d="M470,0 C480,30 520,40 600,30 L600,0 Z" fill="var(--sea)" opacity=".8"/>
@@ -760,7 +774,7 @@ function placeLabels(){const g=document.getElementById('lbls');if(!g)return;cons
   if(x>0&&x<pw&&hw*2<pw)x=Math.min(pw-hw,Math.max(hw,x));e.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) translate(-50%,-50%)`})}
 /* نوار «رفتن به»: با یک لمس نقشه روی آن جا می‌رود و پنجره‌اش باز می‌شود */
 const PLC=['market','house','yard','temple','boss','biz','plots'];
-function placeName(k,c){const z=C[c].z;return k=='market'?'بازار':k=='house'?(propsOf(c)?'خانه تو':'خانه برای فروش'):k=='yard'?(c=='sur'?'بندر':'کاروانسرا'):k=='temple'?shrineKind(c):k=='boss'?(z=='gov'?'کاخ و دیوان':z=='temple'?'خزانه معبد':'شورای بازرگانان'):k=='biz'?BIZ[c][0]:'زمین‌های خالی'}
+function placeName(k,c){const z=C[c].z;return k=='market'?'بازار':k=='house'?(propsOf(c)?'خانه تو':'خانه برای فروش'):k=='yard'?(c=='sur'?'بندر':'کاروانسرا')+(carAt(c).length?' 🐪'+f(carAt(c).length):''):k=='temple'?shrineKind(c):k=='boss'?(z=='gov'?'کاخ و دیوان':z=='temple'?'خزانه معبد':'شورای بازرگانان'):k=='biz'?BIZ[c][0]:'زمین‌های خالی'}
 function placesHTML(c){return PLC.map(k=>`<button class="${k=='house'&&propsOf(c)?'hm':''}" onclick="goPlace('${k}')">${placeName(k,c)}</button>`).join('')}
 function goPlace(k){const c=S.selCity,A=ART[c],act=k=='yard'?`yardTap('${c}')`:k=='plots'?null:`bld('${k}')`;
  if(A&&ARTOK[c]){let r=A.lay[k];if(k=='plots'){const P=propsOf(c),i=P?A.plots.findIndex((x,j)=>!P.plots[j]):0;r=A.plots[Math.max(0,i)]}
@@ -793,6 +807,7 @@ function artSVG(c){const A=ART[c],P=propsOf(c),z=C[c].z;CH=A.h||380;const AI=art
  m+=hit("bld('biz')",A.lay.biz,'',BIZ[c][0],'سرمایه‌گذاری');
  m+=hit("bld('house')",A.lay.house,P?'home':'sale',P?'خانه تو':'خانه برای فروش',null,P?'#f7d77a22':'#ffffff22',!P);
  m+=hit("yardTap('"+c+"')",A.lay.yard,'',c=='sur'?'بندر و اسکله':'کاروانسرا','کاروان‌ها، نگهبان');
+ {const cs=carAt(c);if(cs.length){const[x,y,w]=pc(A.lay.yard);lbl(x+w/2,y-4,'🐪 '+(cs.length>1?f(cs.length)+' کاروان این‌جاست':carShort(cs[0])+' این‌جاست'),"yardTap('"+c+"')",'car')}}
  A.plots.forEach((r,i)=>{const pl=P&&P.plots[i];
   m+=hit(`plotClick(${i})`,r,'plot',pl?PT[pl.t].n:(P?'زمین خالی':'زمین'),null,pl?'#9fd06a22':'#ffffff1a',!pl,null,pl?(()=>{const sn=PT[pl.t].spr||pl.t;return BA[sn+'-'+c]?'assets/b/'+sn+'-'+c+'.webp':BA[sn]?'assets/b/'+sn+'.webp':null})():null)});
  return m}
@@ -862,7 +877,7 @@ function carsHTML(){let h=S.yc?yardPanel(S.yc):'<h2>کاروان‌ها</h2>';
  S.cars.forEach(c=>{const sel=c.id==S.selCar;
   const st=c.at?`در <b>${C[c.at].n}</b>`:`در راه ${C[c.from].n} ← ${C[c.to].n} (${f(c.tot-c.prog)} روز تا رسیدن)${c.fin&&c.fin!=c.to?' · مقصد نهایی '+C[c.fin].n:''}`;
   const ld=load(c.cargo),cp=carCap(c);
-  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b><div class="m">${LVN[carLv(c)]} ${'★'.repeat(carLv(c)+1)} · ظرفیت ${f(cp)} · سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.agent?' · در اختیار نماینده '+((agOf(c.agent)||{}).name||''):''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?' · پر':!ld?' · خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
+  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b> <button class="o" style="min-height:30px;padding:0 6px;font-size:12px" onclick="event.stopPropagation();findCar(${c.id})">📍 روی نقشه</button><div class="m">${LVN[carLv(c)]} ${'★'.repeat(carLv(c)+1)} · ظرفیت ${f(cp)} · سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.agent?' · در اختیار نماینده '+((agOf(c.agent)||{}).name||''):''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?' · پر':!ld?' · خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
   if(c.at&&c.hold&&c.rest&&c.rest.length)h+=`<div class="m up" style="margin:4px 0">در ${C[c.at].n} توقف کرده‌اید (مقصد: ${C[c.fin].n}).</div><button onclick="resume(S.cars.find(x=>x.id==${c.id}))">ادامه‌ی مسیر به ${C[c.fin].n}</button>`;
   if(sel&&c.agent)h+=`<div class="m" style="margin:6px 0">🧑‍💼 این کاروان را ${(agOf(c.agent)||{}).name||'نماینده'} اداره می‌کند.</div><button class="o" onclick="tab('ag')">مدیریت نماینده</button>`;
   if(sel){const ks=Object.keys(c.cargo);h+=(S.yc&&propsOf(S.yc)&&c.at==S.yc)?upgradeHTML(c):'';
@@ -1113,7 +1128,7 @@ const ISS={
 const issName=m=>ISS[m.k].n(m.c);
 const msOffers=()=>(S.ms||[]).filter(m=>m.st=='offer').length;
 function msNew(k,c){const I=ISS[k];c=c||pick(I.cities);const g=pick(GN.filter(x=>!C[c].p.includes(x))),v=G[g][1],q=Math.max(5,Math.min(40,Math.round((300+Math.random()*400)/v))),
-  rw=Math.round(q*v*(I.m[0]+Math.random()*(I.m[1]-I.m[0]))),m={id:S.nextMs=(S.nextMs||0)+1,k,c,g,q,got:0,basis:0,rw,fine:Math.round(rw*.3),dur:Math.max(20,dist(S.home,c)*2+12),exp:S.day+10,st:'offer',why:pick(I.why)};
+  rw=Math.round(q*v*(I.m[0]+Math.random()*(I.m[1]-I.m[0]))),m={id:S.nextMs=(S.nextMs||0)+1,k,c,g,q,got:0,basis:0,rw,fine:Math.round(rw*.3),dur:Math.max(40,dist(S.home,c)*3+25),exp:S.day+25,st:'offer',why:pick(I.why)};
  S.ms.push(m);log('📜 '+I.t+' تازه از '+issName(m)+': '+f(q)+' بار '+G[g][0]+' برای '+C[c].n+'.');if(I.royal&&!S.choice&&!S.msPop)S.msPop=m.id;else pop('📜 '+I.t+' تازه رسید؛ «دکان من» ← ماموریت',5000)}
 function msAccept(id){const m=S.ms.find(x=>x.id==id);if(!m||m.st!='offer')return;if(S.ms.filter(x=>x.st=='active').length>=MS_MAX)return pop('حداکثر '+f(MS_MAX)+' ماموریت هم‌زمان می‌شود.');
  m.st='active';m.due=S.day+m.dur;S.msPop=null;K().ma=(K().ma||0)+1;log('📜 ماموریت «'+ISS[m.k].t+'» را پذیرفتید؛ '+f(m.dur)+' روز وقت دارید.');render()}
@@ -1131,7 +1146,7 @@ function msTick(){S.ms=S.ms||[];if(!S.home)return;
   else if(m.st=='active'&&S.day>m.due){const back=Math.round(m.got*G[m.g][1]);S.gold+=back;payOrSeize(m.fine);S.led.fine+=m.fine;S.rep=Math.max(0,S.rep-1);S.ms=S.ms.filter(x=>x!==m);
    log('⚠ ماموریت '+issName(m)+' شکست خورد: '+f(m.fine)+' دریک جریمه و یک ستاره کمتر'+(back?'؛ برای '+f(m.got)+' بار تحویل‌شده '+f(back)+' دریک گرفتید.':'.'));pop('⚠ ماموریت شکست خورد · جریمه '+f(m.fine)+' دریک',5000)}});
  const offers=S.ms.filter(m=>m.st=='offer').length;
- if(S.day%20==0&&!S.ms.some(m=>m.k=='king'))msNew('king');
+ if(S.day%30==0&&!S.ms.some(m=>m.k=='king'))msNew('king');
  else if(S.day==3||(offers<3&&Math.random()<.04))msNew(pick(['satrap','mobed','kahen','council','mobed','council']))}
 function msCard(m,popup){const I=ISS[m.k],act=m.st=='active',left=(act?m.due:m.exp)-S.day,W=whOf(m.c),inWh=W&&W[m.g]?W[m.g].q:0,cs=carAt(m.c).filter(k=>k.cargo[m.g]);
  let bt;if(!act)bt=`<button onclick="msAccept(${m.id})">پذیرفتن</button>`+(popup?`<button class="no" onclick="msLater()">بعداً</button>`:`<button class="no" onclick="msReject(${m.id})">رد کردن${I.royal?' (−۱ ستاره)':''}</button>`);
@@ -1305,7 +1320,7 @@ function helpHTML(){const T=[
  ['عوارض و قدرت‌های شهر','satrap','هر فروش در بازار عوارض دارد که به قدرت‌های شهر (شاه، موبدان، ساتراپ، کاهنان یا شورا) می‌رسد. با «خراج بزرگ» برای مدتی از سهم هر قدرت معاف می‌شوید؛ با پروانه‌ی دیوان ۳۰ روز در یک شهر معافید. در ۱۳ روز نوروز همه‌ی عوارض بخشوده است و هر ۹۰ روز ۱٫۵٪ ثروت بالای ۵٬۰۰۰ دریک خراج ساتراپی می‌رود.'],
  ['وام، سپرده و هرّانو','priest','در آتشکده یا معبد هر شهر وام ۶۰ روزه با ۵٪ سود بگیرید یا پول سپرده بگذارید. قرارداد هرّانو با خاندان بازرگان سرمایه می‌دهد و ۴۰٪ سودش را می‌گیرد. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر جریمه و ستاره‌ی کمتر دارد.'],
  ['طلا، نقره و تجارت خارجی','gold','در اداره‌ی دولتی هر شهر (دیوان، خزانه‌ی معبد یا شورا) صرافی هست: دریک بدهید و طلا یا نقره بگیرید. قیمت هر روز نوسان دارد؛ نمودار ۹۰ روزه را ببینید، ارزان بخرید و گران بفروشید. معامله با شهرهای بیگانه فقط با نقره است و مجوز صادرات و واردات می‌خواهد: ۵ مثقال طلا نزد دیوان سپرده بگذارید. شاه هر نوروز یک سکه‌ی طلا هدیه می‌دهد.'],
- ['زمان و رویدادها','festival-scene','بالای صفحه زمان را متوقف کنید یا تندتر کنید. هر چند روز رویدادی پیش می‌آید: خبر بازار، بار رهاشده، بازرس راه، جشن‌ها و مناقصه‌ها. رویدادهای هر شهر در «دکان من» ← «ماموریت» و روی همان شهر دیده می‌شوند.']];
+ ['زمان و رویدادها','festival-scene','بالای صفحه زمان را متوقف کنید یا تندتر کنید. وقتی بازار یا هر منوی دیگری باز است زمان می‌ایستد (⏸ کنار تاریخ) و با بستن منو دوباره راه می‌افتد؛ این را در «تنظیمات» می‌شود خاموش کرد. هر چند روز رویدادی پیش می‌آید: خبر بازار، بار رهاشده، بازرس راه، جشن‌ها و مناقصه‌ها. رویدادهای هر شهر در «دکان من» ← «ماموریت» و روی همان شهر دیده می‌شوند.']];
  return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+(S.home?'<button class="o" onclick="tutRestart()">🎓 دیدن دوباره‌ی آموزش</button> ':'')+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
 function updateToast(){const t=document.getElementById('toast');const msg=S.home&&S.tu?'':!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
  if(!msg||S.sheet||S.choice){setH(t,'');return}setH(t,`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`)}
@@ -1316,7 +1331,7 @@ function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'nu
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!='IMG'||t.dataset.rt>=3)return;const n=(+t.dataset.rt||0)+1;t.dataset.rt=n;const u=(t.dataset.src0||(t.dataset.src0=t.getAttribute('src'))).split('?')[0];setTimeout(()=>{t.src=u+'?r='+n},400*n)},true);
 setTimeout(()=>{['wool','silk','brocade','saffron','nuts','glass','wine','grain','date','purple','cedar','lapis','metal','farm','scribe','priest','satrap','darius','caravan','ship','emblem'].forEach(n=>{const i=new Image();i.src=artUrl(n)})},1500);
 let last=performance.now();
-setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice&&!S.msPop){step(dt*.5*S.speed)}drawCars();if(S.speed>0)updateBar()},100);
+setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice&&!S.msPop&&!menuPause()){step(dt*.5*S.speed)}drawCars();if(S.speed>0)updateBar()},100);
 boot();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
