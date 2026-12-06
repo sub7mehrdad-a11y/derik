@@ -204,6 +204,7 @@ body.shopen #coach{bottom:auto;top:calc(60px + env(safe-area-inset-top))}body:no
 .ovc{border-top:1px solid var(--rule);padding:8px 0}.ovh{display:flex;gap:8px;align-items:center}.ovh .ga{width:42px;height:42px;border-radius:8px;object-fit:cover}.ovh button{flex:none;min-height:34px}
 .chps{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px}.chp{display:inline-flex;align-items:center;gap:3px;background:#e9dfc6;border-radius:12px;padding:1px 8px 1px 4px;font-size:12px}.chp img{width:20px;height:20px}
 .ovs{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin-top:4px}.tiles{grid-template-columns:1fr 1fr}
+.lci{width:20px;height:20px;vertical-align:-5px}.popi{display:block;width:min(78vw,300px);border-radius:8px;margin:0 auto 6px}.tski{width:40px;height:40px;flex:none}
 body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 </style></head><body>
 <div id="hud"></div>
@@ -424,7 +425,7 @@ function taskClaim(id){const k=K(),t=TASKS.find(x=>x.id==id);if(!t||!k.tr[id]||k
  AU.play('coin');log('🏆 جایزه‌ی وظیفه‌ی «'+t.t+'»: '+rwText(r)+'.');pop('🏆 '+rwText(r),3500);render()}
 function tasksHTML(){const k=K();k.tr=k.tr||{};k.tc=k.tc||{};const ready=taskReady(),next=TASKS.filter(t=>!k.tc[t.id]&&!k.tr[t.id]).slice(0,3),done=Object.keys(k.tc).length;
  let h=`<h2 style="margin-top:8px">وظایف پیشرفت <span class="m">(${f(done)} از ${f(TASKS.length)} انجام شده${k.streak>1?'، '+f(k.streak)+' روز متوالی 🔥':''})</span></h2>`;
- h+=ready.map(t=>`<div class="tsk rdy"><div><b>✅ ${t.t}</b><div class="m">جایزه: ${rwText(t.rw)}</div></div><button onclick="taskClaim('${t.id}')">دریافت جایزه</button></div>`).join('');
+ h+=ready.map(t=>`<div class="tsk rdy">${optImg('assets/ui/icons/reward.webp','tski')}<div style="flex:1"><b>✅ ${t.t}</b><div class="m">جایزه: ${rwText(t.rw)}</div></div><button onclick="taskClaim('${t.id}')">دریافت جایزه</button></div>`).join('');
  h+=next.map(t=>`<div class="tsk"><div><b>${t.t}</b><div class="m">${t.p?t.p()+'، ':''}جایزه: ${rwText(t.rw)}</div></div></div>`).join('');
  if(!ready.length&&!next.length)h+='<div class="m">همه‌ی وظایف را انجام داده‌اید؛ آفرین بر شما!</div>';
  return h}
@@ -507,7 +508,7 @@ function arrive(car){const to=car.to;car.at=to;delete car.to;
  const risk=Math.min(.3,car.tot*.01*(Z[C[car.from].z].rob+Z[C[to].z].rob)/2*(S.guard?.3:1));
  let rob='';if(load(car.cargo)>0&&Math.random()<risk){const pct=.15+Math.random()*.2;let lost=0;
   Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log('راهزنان به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!');rob='، 🏴 راهزنان '+f(lost)+' بار بردند!'}
- log(car.name+' به '+C[to].n+' رسید.');see(to);if(!car.agent||rob)pop('🐪 '+car.name+' به '+C[to].n+' رسید'+rob,rob?6000:3500);
+ log(car.name+' به '+C[to].n+' رسید.');see(to);if(!car.agent||rob)pop((rob?optImg('assets/ui/events/bandits.webp','popi'):'')+'🐪 '+car.name+' به '+C[to].n+' رسید'+rob,rob?6000:3500);
  if(car.rest&&car.rest.length){car.hold=true;car.holdDay=S.day;log(car.name+' در '+C[to].n+' استراحت می‌کند'+(car.agent?'.':'؛ هر وقت خواستید ادامه‌ی مسیر را بزنید.'));if(!car.agent){S.selCity=to;S.selCar=car.id}render();return}
  delete car.rest;delete car.fin;
  if(car.agent){const a=agOf(car.agent);if(a&&a.on){if(a.stops[a.i]&&car.at==a.stops[a.i].c)agentAct(a,car);else agentGo(a,car)}}else{S.selCity=to;S.selCar=car.id}render()}
@@ -539,10 +540,10 @@ function event(){const r=Math.random(),pick=a=>a[Math.floor(Math.random()*a.leng
    ask('بازرس راه','در راه '+C[car.to].n+' بازرسی راه کاروان را نگه داشته و «هدیه» می‌خواهد: ۸۰ دریک. در غیر این صورت کاروان دو روز معطل می‌شود.',[
     {t:'۸۰ دریک می‌دهم',fn:()=>{if(S.gold<80){car.prog=Math.max(0,car.prog-2);log('پول کافی نبود؛ کاروان دو روز معطل شد.');return}S.gold-=80;S.led.fine+=80;log('هدیه داده شد؛ کاروان ادامه داد.')}},
     {t:'نمی‌دهم (۲ روز تأخیر)',fn:()=>{car.prog=Math.max(0,car.prog-2);log('کاروان دو روز معطل شد.')}}])},
-  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.');pop('🌪 طوفان شن: '+car.name+' یک‌ونیم روز عقب افتاد',5000)},
+  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.');pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن: '+car.name+' یک‌ونیم روز عقب افتاد',5000)},
   /* طوفان سخت: کاروان نیمه‌ی راه به شهری که از آن آمده برمی‌گردد */
   ()=>{const car=S.cars.find(c=>!c.at&&c.prog>.5&&c.prog<c.tot-.5);if(!car)return;const back=car.from;car.from=car.to;car.to=back;car.prog=Math.max(0,car.tot-car.prog);car.rest=[];car.fin=back;car.dest=null;
-   log('🌪 طوفان شن راه '+car.name+' را بست؛ کاروان به '+C[back].n+' برمی‌گردد و باید دوباره راهی شود.');pop('🌪 طوفان شن! '+car.name+' به '+C[back].n+' برمی‌گردد',7000)},
+   log('🌪 طوفان شن راه '+car.name+' را بست؛ کاروان به '+C[back].n+' برمی‌گردد و باید دوباره راهی شود.');pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن! '+car.name+' به '+C[back].n+' برمی‌گردد',7000)},
   ()=>{const g=pick(GN),c=pick(ids),truth=Math.random()<.6;ask('شایعه بازار','در کاروانسرا می‌گویند '+G[g][0]+' در '+C[c].n+' به‌زودی گران می‌شود. به این خبر اعتماد می‌کنید؟',[
     {t:'یادم می‌ماند',fn:()=>{if(truth){S.mod[g]={c,f:1.6,t:30};log('شایعه درست بود: '+G[g][0]+' در '+C[c].n+' گران شد.')}else log('شایعه دروغ بود؛ قیمت '+G[g][0]+' در '+C[c].n+' تغییری نکرد.')}}])},
   ()=>{if(!Object.values(S.props).some(P=>P.plots.some(x=>x&&x.t=='loom')))return;ask('بافنده ماهر','بافنده‌ای از سارد کار می‌خواهد: ۲۰۰ دریک پیش، و تا ۳۰ روز بافندگی‌های شما دو برابر تولید می‌کنند.',[
@@ -629,8 +630,8 @@ function upHTML(c,i,pl){const T=PT[pl.t];if(!T.kind)return'';const w=pl.w||0,t=p
  const est=crop?'حدود '+f((T.yield||60)*1.1*k)+' بار '+G[crop][0]+' در هر برداشت ۳۰ روزه':'حدود '+f1((T.rate||1)*k*Object.values(T.out).reduce((a,b)=>a+b,0))+' '+G[Object.keys(T.out)[0]][0]+' در روز',
   cw=upCost(c,pl,'w'),ct=upCost(c,pl,'t');
  return`<h2>ارتقا و بهره‌وری</h2><div class="tiles"><div><span class="m">توان تولید</span><b>${f(Math.round(k*100))}٪</b></div><div><span class="m">برآورد تولید</span><b style="font-size:12px">${est}</b></div></div>
- <div class="bzr"><div class="bzt"><b>${WKN[T.kind]}ها: ${f(w)} از ${f(UP_MAX)}</b><div class="m">هر ${WKN[T.kind]} تازه ۳۵٪ تولید بیشتر، دستمزد روزی ${f(WKW[T.kind])} دریک${pl.mode=='rent'?'، در اجاره به کار نمی‌آید':''}</div></div>${w<UP_MAX?`<button onclick="upPlot('${c}',${i},'w')" ${S.gold<cw?'disabled':''}>استخدام (${f(cw)})</button>`:'<span class="dn">کامل</span>'}</div>
- <div class="bzr"><div class="bzt"><b>ابزار: مرحله‌ی ${f(t)} از ${f(UP_MAX)}</b><div class="m">${t<UP_MAX?'بعدی: '+TOOLN[T.kind][t]+'، ۲۵٪ تولید بیشتر':'بهترین ابزار را دارد'}</div></div>${t<UP_MAX?`<button onclick="upPlot('${c}',${i},'t')" ${S.gold<ct?'disabled':''}>خرید (${f(ct)})</button>`:'<span class="dn">کامل</span>'}</div>`}
+ <div class="bzr">${optImg('assets/ui/up/worker-'+T.kind+'.webp','ga')}<div class="bzt"><b>${WKN[T.kind]}‌ها: ${f(w)} از ${f(UP_MAX)}</b><div class="m">هر ${WKN[T.kind]} تازه ۳۵٪ تولید بیشتر، دستمزد روزی ${f(WKW[T.kind])} دریک${pl.mode=='rent'?'، در اجاره به کار نمی‌آید':''}</div></div>${w<UP_MAX?`<button onclick="upPlot('${c}',${i},'w')" ${S.gold<cw?'disabled':''}>استخدام (${f(cw)})</button>`:'<span class="dn">کامل</span>'}</div>
+ <div class="bzr">${optImg('assets/ui/up/tools-'+T.kind+'.webp','ga')}<div class="bzt"><b>ابزار: مرحله‌ی ${f(t)} از ${f(UP_MAX)}</b><div class="m">${t<UP_MAX?'بعدی: '+TOOLN[T.kind][t]+'، ۲۵٪ تولید بیشتر':'بهترین ابزار را دارد'}</div></div>${t<UP_MAX?`<button onclick="upPlot('${c}',${i},'t')" ${S.gold<ct?'disabled':''}>خرید (${f(ct)})</button>`:'<span class="dn">کامل</span>'}</div>`}
 function toggleMode(c,i){const pl=S.props[c].plots[i];pl.mode=pl.mode=='share'?'rent':'share';render()}
 function buyShare(c){const P=S.props[c];if(!P||P.shares>=5||S.gold<1000)return;S.gold-=1000;S.led.invest+=1000;P.shares++;log('یک سهم '+BIZ[c][0]+' خریدید.');render()}
 function sellShare(c){const P=S.props[c];if(!P||!P.shares)return;P.shares--;S.gold+=800;log('یک سهم '+BIZ[c][0]+' فروختید: ۸۰۰ دریک.');render()}
@@ -690,10 +691,13 @@ const CFACE=[1,1,-1,1];
 function carFlip(c){if(!c.at&&c.from&&c.to)c.dir=C[c.to].x>=C[c.from].x?1:-1;return(c.dir||1)*CFACE[Math.min(3,c.lv||0)]}
 function drawCars(){if(S.view!='city'||!S.home){let mv=0;LBL.forEach(l=>{if(l.cid){const c=S.cars.find(x=>x.id==l.cid);if(c&&!c.at){const[x,y]=carPos(c);l.x=x;l.y=y-15;mv=1}}});if(mv)placeLabels()}S.cars.forEach(c=>{const el=document.getElementById('car'+c.id);if(!el)return;const[p,q]=carPos(c);el.setAttribute('transform',`translate(${p},${q})`);const im=document.getElementById('cvi'+c.id);if(im)im.setAttribute('transform','scale('+carFlip(c)+',1)')})}
 let MAPOK=true;
+/* تصاویر اختیاری: اگر فایل نباشد همان شکلک یا متن قبلی می‌ماند */
+const CARI='<img class="lci" src="assets/ui/world/marker-caravan.webp" alt="" data-rt="3" onerror="this.outerHTML=&quot;🐪&quot;">';
+const optImg=(src,cl)=>`<img class="${cl}" src="${src}" alt="" data-rt="3" onerror="this.remove()">`;
 const carShort=c=>c.name.replace('کاروان شتر','کاروان');
 function carLabels(){const byC={};S.cars.forEach(c=>{if(c.at)(byC[c.at]=byC[c.at]||[]).push(c)});
- Object.entries(byC).forEach(([c,cs])=>lbl(C[c].x,C[c].y-24,'🐪 '+(cs.length>1?f(cs.length)+' کاروان':carShort(cs[0])),`selCar(${(cs.find(x=>x.id==S.selCar)||cs[0]).id})`,'car'));
- S.cars.filter(c=>!c.at).forEach(c=>{const[x,y]=carPos(c);LBL.push({x,y:y-15,t:'🐪 '+f(c.id),act:`selCar(${c.id})`,cl:'car mv'+(c.id==S.selCar?' sel':''),cid:c.id})})}
+ Object.entries(byC).forEach(([c,cs])=>lbl(C[c].x,C[c].y-24,CARI+' '+(cs.length>1?f(cs.length)+' کاروان':carShort(cs[0])),`selCar(${(cs.find(x=>x.id==S.selCar)||cs[0]).id})`,'car'));
+ S.cars.filter(c=>!c.at).forEach(c=>{const[x,y]=carPos(c);LBL.push({x,y:y-15,t:CARI+' '+f(c.id),act:`selCar(${c.id})`,cl:'car mv'+(c.id==S.selCar?' sel':''),cid:c.id})})}
 function worldSVG(){LBL=[];carLabels();ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S.home?'★ ':'')+(C[c].l||C[c].n),`cityTap('${c}')`,'city'+(c==S.home?' home':'')+(locked(c)?' lk':'')));let m=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c4"/><stop offset="1" stop-color="#dcc79a"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#skyg)"/>`+(MAPOK?`<image href="assets/world-v6.webp" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none" onerror="MAPOK=false;render()"/><g id="tl"></g>`:`
 <path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380 Z" fill="var(--sea)"/><path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
 <path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290 L600,380 Z" fill="var(--sea)"/><path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
@@ -810,7 +814,7 @@ function artSVG(c){const A=ART[c],P=propsOf(c),z=C[c].z;CH=A.h||380;const AI=art
  m+=hit("bld('biz')",A.lay.biz,'',BIZ[c][0],'سرمایه‌گذاری');
  m+=hit("bld('house')",A.lay.house,P?'home':'sale',P?'خانه تو':'خانه برای فروش',null,P?'#f7d77a22':'#ffffff22',!P);
  m+=hit("yardTap('"+c+"')",A.lay.yard,'',c=='sur'?'بندر و اسکله':'کاروانسرا','کاروان‌ها، نگهبان');
- {const cs=carAt(c);if(cs.length){const[x,y,w]=pc(A.lay.yard);lbl(x+w/2,y-4,'🐪 '+(cs.length>1?f(cs.length)+' کاروان این‌جاست':carShort(cs[0])+' این‌جاست'),"yardTap('"+c+"')",'car')}}
+ {const cs=carAt(c);if(cs.length){const[x,y,w]=pc(A.lay.yard);lbl(x+w/2,y-4,CARI+' '+(cs.length>1?f(cs.length)+' کاروان این‌جاست':carShort(cs[0])+' این‌جاست'),"yardTap('"+c+"')",'car')}}
  A.plots.forEach((r,i)=>{const pl=P&&P.plots[i];
   m+=hit(`plotClick(${i})`,r,'plot',pl?PT[pl.t].n:(P?'زمین خالی':'زمین'),null,pl?'#9fd06a22':'#ffffff1a',!pl,null,pl?(()=>{const sn=PT[pl.t].spr||pl.t;return BA[sn+'-'+c]?'assets/b/'+sn+'-'+c+'.webp':BA[sn]?'assets/b/'+sn+'.webp':null})():null)});
  return m}
