@@ -287,9 +287,9 @@ const PT={
 /* ارتقا: سه مرحله کارگر تازه (دستمزد روزانه بیشتر) و سه مرحله ابزار بهتر (یک‌بار پرداخت) */
 const WKN={farm:'دهقان',orchard:'باغبان',herd:'چوپان',workshop:'استادکار',mine:'معدنچی'},WKW={farm:3,orchard:3,herd:2,workshop:6,mine:5};
 const TOOLN={farm:['داس و خیش آهنی','گاو کاری و خیش سنگین','کاریز و جوی‌های تازه'],orchard:['ابزار هرس و پیوند','آبیاری با کاریز','نهال‌های پیوندی بهتر'],herd:['آغل تازه','سگ گله و چراگاه بیشتر','قوچ نژاد بهتر'],workshop:['ابزار آهنی تازه','دستگاه و کوره‌ی بزرگ‌تر','شاگردخانه و کارگاه دوم'],mine:['کلنگ و پتک آهنی','تونل و چوب‌بست تازه','آسیاب سنگ‌شکن']};
-/* زمان: هر روز بازی در سرعت عادی DAY_SEC ثانیه‌ی واقعی است؛ ساخت و ارتقا چند روز طول می‌کشد */
-const DAY_SEC=120,TSPD={1:1,2:4,4:15},BUILD_D=8,UPG_D=[15,40,80],CSUP_D=[20,45,90];
-const durS=d=>{const m=Math.round(d*DAY_SEC/60);return f(Math.max(1,Math.ceil(d)))+' روز (حدود '+(m<60?f(Math.max(1,m))+' دقیقه':f1(m/60)+' ساعت')+')'};
+/* زمان: هر روز بازی در سرعت عادی DAY_SEC ثانیه‌ی واقعی است؛ در نبود بازیکن آهسته‌تر (OFF_DAY_SEC) تا ۱۲ ساعت برابر یک سال بازی باشد */
+const DAY_SEC=12,OFF_DAY_SEC=120,TSPD={1:1,2:2,4:4},BUILD_D=8,UPG_D=[15,40,80],CSUP_D=[20,45,90];
+const durS=d=>{const sec=d*DAY_SEC,m=Math.round(sec/60);return f(Math.max(1,Math.ceil(d)))+' روز (حدود '+(sec<90?f(Math.max(1,Math.round(sec)))+' ثانیه':m<60?f(m)+' دقیقه':f1(m/60)+' ساعت')+')'};
 const progH=(t,s0,d)=>{const left=Math.max(0,d-S.day-(S.acc||0)),tot=Math.max(1,d-s0);return`<div class="car"><b>${t}</b><div class="m">${durS(left)} مانده؛ وقتی تمام شود خبرتان می‌کنیم.</div><div class="pbar"><i style="width:${Math.round((1-left/tot)*100)}%"></i></div></div>`};
 const UP_MAX=3,plotMult=pl=>(1+.35*(pl.w||0))*(1+.25*(pl.tl||0));
 const upCost=(c,pl,k)=>{const lv=(k=='w'?pl.w:pl.tl)||0;return Math.round(PT[pl.t].cost*(HK[c]||1)*(k=='w'?.2:.35)*(lv+1))};
@@ -1454,7 +1454,7 @@ function helpHTML(){const T=[
  ['وام، سپرده و هرّانو','priest','در آتشکده یا معبد هر شهر وام ۶۰ روزه با ۵٪ سود بگیرید یا پول سپرده بگذارید. قرارداد هرّانو با خاندان بازرگان سرمایه می‌دهد و ۴۰٪ سودش را می‌گیرد. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر جریمه و ستاره‌ی کمتر دارد.'],
  ['طلا، نقره و تجارت خارجی','gold','در اداره‌ی دولتی هر شهر (دیوان، خزانه‌ی معبد یا شورا) صرافی هست: دریک بدهید و طلا یا نقره بگیرید. قیمت هر روز نوسان دارد؛ نمودار ۹۰ روزه را ببینید، ارزان بخرید و گران بفروشید. معامله با شهرهای بیگانه فقط با نقره است و مجوز صادرات و واردات می‌خواهد: ۵ مثقال طلا نزد دیوان سپرده بگذارید. شاه هر نوروز یک سکه‌ی طلا هدیه می‌دهد.'],
  ['سرزمین‌های بیگانه','pearl','هر سرزمین بیگانه کالاهای خاص خودش را دارد که در شاهنشاهی پیدا نمی‌شود: آتن روغن زیتون و سفال منقوش، گرها کندر و مروارید (با رتبه‌ی «تاجر بین‌شهری»)؛ کارتاژ قلع و عاج، پانتیکاپایون خز و کهربا، پاتالی‌پوترا ادویه و پارچه‌ی پنبه‌ای (با رتبه‌ی «تاجر بین‌المللی»). این کالاها در شاهنشاهی کمیاب‌اند و گران فروخته می‌شوند؛ ببینید کدام شهر «پرتقاضا»ی آن‌هاست. خطرها: جنگ با یونانیان گاهی بازار آتن را می‌بندد؛ کارتاژ فقط از راه دریا و بندر صور می‌رسد و دزد دریایی دارد؛ دریای سیاه در دی و بهمن یخ می‌زند؛ گرمای تابستان راه گرها و باران‌های موسمی تیر تا شهریور راه هند را کند می‌کند.'],
- ['ساخت، ارتقا و بازی در نبود شما','farm','هر روز بازی در سرعت عادی دو دقیقه طول می‌کشد. ساختن مزرعه یا کارگاه ۸ روز و هر ارتقا بسته به مرحله ۱۵، ۴۰ یا ۸۰ روز طول می‌کشد؛ در این مدت ساختمان کار قبلی‌اش را می‌کند. وقتی از بازی بیرون می‌روید، بازی تا ۱۲ ساعت ادامه دارد: کاروان‌ها به مقصد می‌رسند، نماینده‌ها تجارت می‌کنند و ساخت‌ها تمام می‌شوند، و برای هر رویداد مهم اعلان می‌آید. بعد از ۱۲ ساعت بازی می‌ایستد تا برگردید. اگر پیش از رفتن زمان را متوقف کنید، در نبودتان هم چیزی نمی‌گذرد.'],
+ ['ساخت، ارتقا و بازی در نبود شما','farm','هر روز بازی در سرعت عادی ۱۲ ثانیه طول می‌کشد. ساختن مزرعه یا کارگاه ۸ روز و هر ارتقا بسته به مرحله ۱۵، ۴۰ یا ۸۰ روز طول می‌کشد؛ در این مدت ساختمان کار قبلی‌اش را می‌کند. وقتی از بازی بیرون می‌روید، بازی آهسته‌تر و تا ۱۲ ساعت ادامه دارد (هر روز بازی دو دقیقه، یعنی ۱۲ ساعت برابر یک سال): کاروان‌ها به مقصد می‌رسند، نماینده‌ها تجارت می‌کنند و ساخت‌ها تمام می‌شوند، و برای هر رویداد مهم اعلان می‌آید. بعد از ۱۲ ساعت بازی می‌ایستد تا برگردید. اگر پیش از رفتن زمان را متوقف کنید، در نبودتان هم چیزی نمی‌گذرد.'],
  ['زمان و رویدادها','festival-scene','بالای صفحه زمان را متوقف کنید یا تندتر کنید. وقتی بازار یا هر منوی دیگری باز است زمان می‌ایستد (⏸ کنار تاریخ) و با بستن منو دوباره راه می‌افتد؛ این را در «تنظیمات» می‌شود خاموش کرد. هر چند روز رویدادی پیش می‌آید: خبر بازار، بار رهاشده، بازرس راه، جشن‌ها و مناقصه‌ها. رویدادهای هر شهر در «دکان من» ← «ماموریت» و روی همان شهر دیده می‌شوند.']];
  return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+(S.home?'<button class="o" onclick="tutRestart()">🎓 دیدن دوباره‌ی آموزش</button> ':'')+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
 function updateToast(){const t=document.getElementById('toast');const msg=S.home&&S.tu?'':!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
@@ -1481,9 +1481,9 @@ function planNotifs(){if(!notifOK())return;const N=notifPlan();
  if(LNP){try{LNP.schedule({notifications:N.map(x=>({id:x.id,title:x.title,body:x.body,schedule:{at:new Date(x.at),allowWhileIdle:true},smallIcon:'ic_stat_derik',iconColor:'#b8862b'}))}).catch(()=>{})}catch(e){}}
  else WEBT=N.map(x=>setTimeout(()=>{if(document.hidden)try{new Notification(x.title,{body:x.body,icon:'icon.svg'})}catch(e){}},Math.max(0,x.at-Date.now())))}
 function notifPlan(){const keep=S;let ev=[];
- try{S=JSON.parse(JSON.stringify(keep));OFFEV=[];simRun(OFF_MAX/1000/DAY_SEC,S.seed);ev=OFFEV}catch(e){}finally{OFFEV=null;S=keep}
+ try{S=JSON.parse(JSON.stringify(keep));OFFEV=[];simRun(OFF_MAX/1000/OFF_DAY_SEC,S.seed);ev=OFFEV}catch(e){}finally{OFFEV=null;S=keep}
  /* فقط رویدادهای مهم: رسیدن کاروان، پایان ساخت و ارتقا، هشدارها، شکست ماموریت، ارتقای رتبه */
- const t0=S.rt,L=[];ev.filter(e=>IMPEV.test(e.t)).forEach(e=>{const at=t0+e.d*DAY_SEC*1000,p=L[L.length-1];if(p&&at-p.at<3*60e3){p.n++;return}L.push({at,t:e.t,n:0})});
+ const t0=S.rt,L=[];ev.filter(e=>IMPEV.test(e.t)).forEach(e=>{const at=t0+e.d*OFF_DAY_SEC*1000,p=L[L.length-1];if(p&&at-p.at<3*60e3){p.n++;return}L.push({at,t:e.t,n:0})});
  const ttl=T('دریک: راه‌های شاهی'),N=L.slice(0,16).map((x,i)=>({id:NID0+1+i,title:ttl,body:T(x.t+(x.n?' (و '+f(x.n)+' خبر دیگر)':'')),at:x.at}));
  N.push({id:NID0,title:ttl,body:T('دوازده ساعت گذشت و بازی متوقف شد. برگردید تا کاروان‌ها و نماینده‌هایتان دوباره راه بیفتند.'),at:t0+OFF_MAX});
  return N}
@@ -1491,7 +1491,7 @@ function goAway(){if(AWAY||!S||!S.home||OFF)return;AWAY=true;S.rt=Date.now();S.o
  S=JSON.parse(JSON.stringify(S));S.seed=(Math.random()*4294967296)>>>0;save();if(S.offOk)planNotifs()}
 function comeBack(boot){if(!boot&&!AWAY)return;AWAY=false;cancelNotifs();if(!S||!S.home||!S.rt)return;
  const now=Date.now(),el0=now-S.rt,el=Math.min(OFF_MAX,el0),ok=S.offOk&&S.seed;S.rt=now;S.offOk=0;if(!ok||el<OFF_MIN)return;
- const g0=S.gold,d0=S.day;OFFEV=[];simRun(el/1000/DAY_SEC,S.seed);const ev=OFFEV;OFFEV=null;S.seed=0;
+ const g0=S.gold,d0=S.day;OFFEV=[];simRun(el/1000/OFF_DAY_SEC,S.seed);const ev=OFFEV;OFFEV=null;S.seed=0;
  S.away={ms:el,days:S.day-d0,g:Math.round(S.gold-g0),ev:(L=>[...L.filter(t=>IMPEV.test(t)),...L.filter(t=>!IMPEV.test(t))])(ev.map(e=>e.t).reverse()).slice(0,15),cap:el0>OFF_MAX};save();if(!boot)render()}
 const hmS=ms=>{const m=Math.round(ms/60e3),h=Math.floor(m/60);return(h?f(h)+' ساعت'+(m%60?' و ':''):'')+(m%60||!h?f(m%60)+' دقیقه':'')};
 function awayHTML(){const a=S.away;return`<div class="ov"><div class="box"><h3>🌙 در نبود شما</h3><p>${hmS(a.ms)} گذشت، یعنی ${f(a.days)} روز بازی. صندوق: <b class="${a.g>=0?'dn':'up'}">${a.g>=0?'+':'−'}${f(Math.abs(a.g))} دریک</b>.${a.cap?' بعد از ۱۲ ساعت بازی متوقف شد و منتظر شما ماند.':''}</p>${a.ev.length?`<div class="m" style="text-align:start;max-height:42vh;overflow:auto;margin-bottom:8px">${a.ev.map(t=>'<div>• '+t+'</div>').join('')}</div>`:''}<button onclick="S.away=null;render()">ادامه</button></div></div>`}
