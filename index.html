@@ -60,7 +60,8 @@ h2{font-size:15px;margin:0 0 6px}p{margin:4px 0 8px}
 @media(max-width:480px){#hud{gap:4px;padding:0 6px;font-size:12px}#hud button{padding:3px 7px;min-height:32px}}
 #sbody>h2:first-child{display:none}
 #adov{position:fixed;inset:0;z-index:90;background:#000c;display:none;align-items:center;justify-content:center;padding:16px}#adov.show{display:flex}.adbox{background:#fffdf7;color:#2b2118;border-radius:14px;padding:14px;max-width:360px;width:100%;text-align:center}.adscr{height:180px;margin:8px 0;border-radius:10px;background:linear-gradient(135deg,#d9c79a,#a8501f);display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700}
-#pop{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:60;max-width:90vw;background:linear-gradient(#ffe29a,#e0a93c);color:#3a2408;border:2px solid #7a4a12;border-radius:14px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 14px #0007;opacity:0;pointer-events:none;transition:all .3s}#pop.show{opacity:1;transform:translate(-50%,0)}
+#pop{position:fixed;left:50%;top:calc(66px + env(safe-area-inset-top));transform:translate(-50%,-20px);z-index:60;max-width:90vw;background:linear-gradient(#ffe29a,#e0a93c);color:#3a2408;border:2px solid #7a4a12;border-radius:14px;padding:6px 14px;font-weight:700;font-size:14px;box-shadow:0 4px 14px #0007;opacity:0;pointer-events:none;transition:all .3s}#pop.show{opacity:1;transform:translate(-50%,0);pointer-events:auto;cursor:pointer}
+@media (max-width:600px){#pop{font-size:12.5px;max-width:84vw;padding:5px 11px;line-height:1.5;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}#pop .popi{max-height:44px}}
 
 /* ===== v7: UI art ===== */
 #sheet,.ov .box{--card:#fffdf7;--ink:#2b2118;--mute:#7a6a58;--line:#e2d6c0;--acc:#a8501f;--good:#2f7d4f;--bad:#b3362c;color:var(--ink)}
@@ -220,7 +221,7 @@ body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 <div class="chips" id="chips"></div><div id="places"></div>
 <div id="toast"></div><div id="coach"></div>
 <div id="sheet"><div id="shead"></div><div id="schips"></div><div id="sbody"></div><div id="sact"></div></div><div id="tip" class="off" onclick="tipOff()"></div>
-<div id="ov"></div><div id="pop" role="status" aria-live="polite"></div><div id="adov"></div>
+<div id="ov"></div><div id="pop" role="status" aria-live="polite" onclick="this.classList.remove('show')"></div><div id="adov"></div>
 <script>var LANG=(function(){try{var l=localStorage.getItem('derik-lang');if(l)return l}catch(e){}var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return /Tehran/.test(tz)||/^fa/i.test(navigator.language||'')?'fa':'en'})();if(LANG=='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.write('<script src="lang-en.js"><\/script>')}</script>
 <script>
 const G={grain:['غلات',10],date:['خرما',13],wool:['پشم',17],wine:['شراب',22],cedar:['چوب سدر',26],silk:['حریر',52],brocade:['زربافت',60],saffron:['زعفران',48],nuts:['خشکبار',15],glass:['آبگینه',36],metal:['فلز',34],argh:['ارغوان',40],lapis:['لاجورد',44],cloth:['کرباس',20],
@@ -258,6 +259,20 @@ const WAYS={cappadocia:(a,b)=>(WEST.includes(a)&&[...HEART,...EAST].includes(b))
  khorasan:(a,b)=>(EAST.includes(a)&&!EAST.includes(b))||(EAST.includes(b)&&!EAST.includes(a))};
 function stopsOn(a,b){return Object.keys(WAYS).filter(k=>C[k]&&WAYS[k](a,b)).sort((x,y)=>dist0(a,x)-dist0(a,y))}
 function pathOf0(a,b){return[a,...stopsOn(a,b),b]}
+/* ===== کشتی‌ها و راه‌های دریایی: کشتی فقط میان بندرها و از راه دریا می‌رود (نقطه‌های میانی روی آب نقشه‌ی جهان) ===== */
+const PORTS=['sur','issus','athens','carthage','panticapaeum'];
+const SEA={'sur|issus':[[236,244]],'sur|athens':[[205,262],[130,240],[95,205]],'sur|carthage':[[205,268],[120,272],[75,288]],'issus|athens':[[150,228],[100,205]],'athens|carthage':[[38,222],[42,278]],'athens|panticapaeum':[[104,168],[160,140],[182,116],[188,94],[216,60]]};
+const seaPts=(a,b)=>{const k=SEA[a+'|'+b],r=SEA[b+'|'+a];if(!k&&!r)return null;const w=k||r.slice().reverse();return[[C[a].x,C[a].y],...w,[C[b].x,C[b].y]]};
+const seaLen=(a,b)=>{const P=seaPts(a,b);let L=0;for(let i=1;i<P.length;i++)L+=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);return L};
+const seaD=(a,b)=>Math.max(1,Math.round(seaLen(a,b)/DV));
+function seaPath(a,b){if(!PORTS.includes(a)||!PORTS.includes(b))return null;const D={[a]:0},prev={},Q=new Set(PORTS);
+ while(Q.size){let u=null;Q.forEach(x=>{if(D[x]!=null&&(u==null||D[x]<D[u]))u=x});if(u==null)break;Q.delete(u);if(u==b)break;
+  PORTS.forEach(v=>{if(!Q.has(v)||!seaPts(u,v))return;const d=D[u]+seaLen(u,v);if(D[v]==null||d<D[v]){D[v]=d;prev[v]=u}})}
+ if(D[b]==null)return null;const P=[b];while(P[0]!=a)P.unshift(prev[P[0]]);return P}
+const isShip=c=>!!c&&c.t=='ship';
+const routeOf=(car,a,b)=>isShip(car)?seaPath(a,b):pathOf(a,b);
+const legD=(car,a,b)=>isShip(car)?seaD(a,b):dist0(a,b);
+const tripD=(car,a,b)=>{const P=routeOf(car,a,b);if(!P)return null;let t=0;for(let i=1;i<P.length;i++)t+=legD(car,P[i-1],P[i]);return t};
 function pathOf(a,b){if(a!=b&&(a=='carthage'||b=='carthage')){const o=a=='carthage'?b:a;if(o!='sur'){const P=pathOf0(o,'sur').concat('carthage');return a=='carthage'?P.reverse():P}}return pathOf0(a,b)}
 /* بسته بودن راه یا بازار یک شهر بیگانه؛ متن دلیل یا '' */
 function closed(c){const m=dateParts().m;if(c=='panticapaeum'&&(m==9||m==10))return'دریای سیاه یخ زده است؛ تا اسفند راه پانتیکاپایون بسته است.';if(S.war&&S.war[c]>S.day)return'جنگ با یونانیان؛ بازار آتن تا '+f(S.war[c]-S.day)+' روز دیگر به روی بازرگانان پارسی بسته است.';return''}
@@ -290,7 +305,14 @@ const TOOLN={farm:['داس و خیش آهنی','گاو کاری و خیش سنگ
 /* زمان: هر روز بازی در سرعت عادی DAY_SEC ثانیه‌ی واقعی است؛ در نبود بازیکن آهسته‌تر (OFF_DAY_SEC) تا ۱۲ ساعت برابر یک سال بازی باشد */
 const DAY_SEC=12,OFF_DAY_SEC=120,TSPD={1:1,2:2,4:4},BUILD_D=8,UPG_D=[15,40,80],CSUP_D=[20,45,90];
 const durS=d=>{const sec=d*DAY_SEC,m=Math.round(sec/60);return f(Math.max(1,Math.ceil(d)))+' روز (حدود '+(sec<90?f(Math.max(1,Math.round(sec)))+' ثانیه':m<60?f(m)+' دقیقه':f1(m/60)+' ساعت')+')'};
-const progH=(t,s0,d)=>{const left=Math.max(0,d-S.day-(S.acc||0)),tot=Math.max(1,d-s0);return`<div class="car"><b>${t}</b><div class="m">${durS(left)} مانده؛ وقتی تمام شود خبرتان می‌کنیم.</div><div class="pbar"><i style="width:${Math.round((1-left/tot)*100)}%"></i></div></div>`};
+const progH=(t,s0,d,act)=>{const left=Math.max(0,d-S.day-(S.acc||0)),tot=Math.max(1,d-s0),n=spLeft();return`<div class="car"><b>${t}</b><div class="m">${durS(left)} مانده؛ وقتی تمام شود خبرتان می‌کنیم.</div><div class="pbar"><i style="width:${Math.round((1-left/tot)*100)}%"></i></div>${act&&left>1?`<button class="o" style="width:100%;margin-top:6px" onclick="${act}" ${n?'':'disabled'}>🎬 تماشای تبلیغ: نصف شدن زمان باقی‌مانده${n?' ('+f(n)+' بار دیگر امروز)':' (سهم امروز تمام شد)'}</button>`:''}</div>`};
+/* تبلیغ پاداش‌دار برای نصف کردن زمان ساخت و ارتقا؛ سقف روزانه جدا از تبلیغ‌های دیگر */
+const SPD_AD_MAX=10;
+function spLeft(){const k=K(),d=new Date().toDateString();if(k.spDay!=d){k.spDay=d;k.spN=0}return Math.max(0,SPD_AD_MAX-(k.spN||0))}
+function adHaste(kind,c,i){if(!spLeft())return;ADS.show('reward',ok=>{if(!ok)return;K().spN=(K().spN||0)+1;
+ const half=d=>Math.max(S.day,Math.floor(S.day+(d-S.day)/2));
+ if(kind=='cs'){const s=S.cs[c];if(s&&s.ug)s.ug.d=half(s.ug.d)}else{const pl=S.props[c]&&S.props[c].plots[i];if(!pl)return;if(kind=='bt'&&pl.bt)pl.bt=half(pl.bt);if(kind=='ug'&&pl.ug)pl.ug.d=half(pl.ug.d)}
+ buildTick();log('🎬 با تماشای تبلیغ، زمان باقی‌مانده‌ی ساخت نصف شد.');pop('🎬 زمان باقی‌مانده نصف شد');render()})}
 const UP_MAX=3,plotMult=pl=>(1+.35*(pl.w||0))*(1+.25*(pl.tl||0));
 const upCost=(c,pl,k)=>{const lv=(k=='w'?pl.w:pl.tl)||0;return Math.round(PT[pl.t].cost*(HK[c]||1)*(k=='w'?.2:.35)*(lv+1))};
 const BIZ={susa:['آسیاب شاهی','🌾'],babel:['کارگاه خرماپزی','🌴'],sur:['کارگاه ارغوان','🐚'],parsa:['تاکستان دربار','🍇'],sardis:['زرگرخانه پکتولوس','⚒️'],bakhtar:['معدن کوهستان','💎']};
@@ -311,6 +333,13 @@ function T(s){if(LANG!='en'||typeof s!='string'||!/[\u0600-\u06FF]/.test(s))retu
  if(!_re){const ks=Object.keys(window.EN||{}).sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return k.length<=4?'(?<![\\u0621-\\u06D3])'+e+'(?![\\u0621-\\u06D3])':e});_re=new RegExp(ks.join('|'),'g')}
  return s.replace(/\u064B/g,'').replace(_re,m=>window.EN[m]).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776).replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/\u066C/g,',').replace(/\u066B/g,'.').replace(/\u066A/g,'%').replace(/[«»]/g,'"').replace(/\u060C/g,',').replace(/\u061F/g,'?').replace(/\u061B/g,';')}
 if(LANG=='en'){const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:d.get,set(v){d.set.call(this,T(v))}});const d2=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,get:d2.get,set(v){d2.set.call(this,T(v))}});document.title=T(document.title)}
+/* کد ذخیره: بازی فشرده (gzip) و به base64 تبدیل می‌شود؛ اگر مرورگر فشرده‌سازی نداشت، بدون فشرده‌سازی */
+let SCODE='';
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
+async function saveCode(){save();const raw=new TextEncoder().encode(JSON.stringify(S));try{if(!window.CompressionStream)throw 0;const z=new Uint8Array(await new Response(new Blob([raw]).stream().pipeThrough(new CompressionStream('gzip'))).arrayBuffer());SCODE='DRK1:'+b64(z)}catch(e){SCODE='DRK0:'+b64(raw)}S.sc='out';render()}
+function copyCode(){const t=document.getElementById('scode');if(!t)return;t.select();try{(navigator.clipboard?navigator.clipboard.writeText(SCODE):Promise.reject()).then(()=>pop('📋 کد ذخیره کپی شد'),()=>{document.execCommand('copy');pop('📋 کد ذخیره کپی شد')})}catch(e){document.execCommand('copy')}}
+async function loadCode(t){t=(t||'').trim().replace(/\s+/g,'');try{let raw;if(t.startsWith('DRK1:')){raw=new Uint8Array(await new Response(new Blob([unb64(t.slice(5))]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())}else if(t.startsWith('DRK0:'))raw=unb64(t.slice(5));else throw 0;
+ const o=JSON.parse(new TextDecoder().decode(raw));if(!o||o.v!=5||!o.home)throw 0;if(!confirm('بازی فعلی با بازی این کد جایگزین شود؟'))return;AWAY=true;o.rt=0;o.offOk=0;localStorage.setItem(KEY,JSON.stringify(o));location.reload()}catch(e){pop('⚠ این کد ذخیره درست نیست',4500)}}
 function setLang(l){try{localStorage.setItem('derik-lang',l)}catch(e){}location.reload()}
 const langRow=()=>`<div class="car" style="display:flex;gap:8px;align-items:center;justify-content:center"><button class="${LANG=='fa'?'':'o'}" onclick="setLang('fa')">فارسی</button><button class="${LANG=='en'?'':'o'}" onclick="setLang('en')">English</button></div>`;
 /* ===== تنظیمات و صدا ===== */
@@ -331,7 +360,7 @@ document.addEventListener('visibilitychange',()=>AU.sync());
 function setHTML(){const row=(t,sub,ctl)=>`<div class="bzr"><div class="bzt"><b>${t}</b><div class="m">${sub}</div></div>${ctl}</div>`,
  sw=k=>`<button class="${SET[k]?'':'o'}" onclick="setOpt('${k}',${SET[k]?0:1})">${SET[k]?'روشن':'خاموش'}</button>`,
  rg=(k,t)=>`<div style="padding:2px 6px 8px"><div class="m">${t}</div><input type="range" min="0" max="1" step=".05" value="${SET[k]}" oninput="setOpt('${k}',+this.value,1)" ${k=='sv'?`onchange="AU.play('coin')"`:''} style="width:100%"></div>`;
- return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>زمان</h2>${row('اعلان‌ها','وقتی بیرون از بازی هستید، رسیدن کاروان، پایان ساخت و ارتقا و رویدادهای مهم را خبر می‌دهد',sw('notif'))}${row('توقف زمان در منوها','وقتی بازار یا هر منوی دیگری باز است روزها نمی‌گذرد تا با خیال راحت معامله کنید',sw('mpause'))}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button><button class="o" onclick="tab('news')">اخبار</button></div></div>`}
+ return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>زمان</h2>${row('اعلان‌ها','وقتی بیرون از بازی هستید، رسیدن کاروان، پایان ساخت و ارتقا و رویدادهای مهم را خبر می‌دهد',sw('notif'))}${row('توقف زمان در منوها','وقتی بازار یا هر منوی دیگری باز است روزها نمی‌گذرد تا با خیال راحت معامله کنید',sw('mpause'))}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}<h2>پشتیبان بازی</h2><div class="m">بازی فقط روی همین دستگاه ذخیره می‌شود. با «کد ذخیره» می‌توانید از آن پشتیبان بگیرید یا آن را به گوشی دیگری ببرید.</div><div style="display:flex;gap:8px;margin:6px 0"><button class="o" onclick="saveCode()">گرفتن کد ذخیره</button><button class="o" onclick="S.sc='in';render()">واردکردن کد</button></div>${S.sc=='out'?`<textarea id="scode" readonly style="width:100%;height:90px;direction:ltr;font-size:11px">${SCODE}</textarea><button style="width:100%" onclick="copyCode()">کپی کد</button>`:S.sc=='in'?`<textarea id="scin" placeholder="کد ذخیره را این‌جا بچسبانید" style="width:100%;height:90px;direction:ltr;font-size:11px"></textarea><button style="width:100%" onclick="loadCode(document.getElementById('scin').value)">بازگرداندن بازی از این کد</button>`:''}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button><button class="o" onclick="tab('news')">اخبار</button></div></div>`}
 const NL=LANG=='en'?'en-US':'fa';
 const f=n=>(Math.round(n)||0).toLocaleString(NL);
 const f1=n=>(Math.round(n*10)/10).toLocaleString(NL);
@@ -380,7 +409,7 @@ function init(home){
 function warmArt(c){try{const A=ART[c];if(A&&A.img){const b=new Image();b.src=A.img.replace('.webp','-bg.webp');const i=new Image();i.decoding='async';i.src=A.img}}catch(e){}}
 function setHome(c){warmArt(c);S.home=c;S.selCity=c;S.props[c]=newProps(c,true);S.wh=S.props[c].wh;S.cars=[newCar(1)];S.day=1;
  const z=C[c].z;S.gold=z=='gov'?1200:z=='free'?900:1000;if(z=='free')add(S.wh,C[c].p[0],12,G[C[c].p[0]][1]*.7);else if(z!='gov')S.rep=2;
- log('نوروز مبارک! داریوش شاه شاهان به مناسبت نوروز '+f(S.gold)+' دریک سرمایه‌ی کار به شما بخشید. شما شهروند '+C[c].n+' شدید.');calTick();pop('🌷 نوروز مبارک! داریوش به مناسبت نوروز '+f(S.gold)+' دریک سرمایه‌ی کار به شما بخشید. در ۱۳ روز نوروز همه‌ی عوارض و خراج بخشوده است.',8000);save()}
+ log('نوروز مبارک! داریوش شاه شاهان به مناسبت نوروز '+f(S.gold)+' دریک سرمایه‌ی کار به شما بخشید. شما شهروند '+C[c].n+' شدید.');calTick();pop('🌷 نوروز مبارک! داریوش '+f(S.gold)+' دریک سرمایه به شما بخشید؛ ۱۳ روز نوروز بی‌عوارض است.',6000);save()}
 
 function see(c){S.seen[c]={day:S.day,p:Object.fromEntries(GN.map(g=>[g,price(c,g)]))}}
 function log(t){S.news.unshift(dateStr()+': '+t);if(S.news.length>80)S.news.pop()}
@@ -461,9 +490,11 @@ const TUT=[null,
  {t:'بازار',x:()=>'هر ردیف یک کالاست. قیمت سبز ▼ ارزان است و قرمز ▲ گران. برچسب «تولیدی» یعنی این شهر خودش آن را می‌سازد و معمولاً ارزان است. یک کالای ارزان را انتخاب کن و «خرید» را بزن.',sel:'#sact .ag button:first-child',done:()=>(K().nb||0)>=1},
  {t:'کالا در انبار توست',x:()=>'سود از بردن کالا به شهری است که آن را گران‌تر می‌خرد. «دکان من» (بالای صفحه) را بزن و برو به تب «کاروان».',sel:'#hud .shopb,#schips button[onclick="tab(\'cars\')"]',done:()=>S.tab=='cars'&&S.sheet},
  {t:'بارگیری کاروان',x:()=>'در کارت کاروان، کنار کالای انبار «بارگیری» یا «همه» را بزن تا بار روی کاروان برود.',sel:'#sbody button[onclick^="loadCar"]',done:()=>S.cars.some(c=>load(c.cargo)>0)},
- {t:'انتخاب مقصد',x:()=>'در فهرست «مقصد» شهری را انتخاب کن که این کالا را گران‌تر می‌خرد. (روی هر شهر نقشه‌ی جهان بزنی، «تقاضا»ی آن را می‌بینی.) بعد پایین «تأیید حرکت» را بزن.',sel:'#sact button[onclick="dispatch()"],#sbody .bzr:not(.sel) button[onclick^="setDest"]',done:()=>(K().sent||0)>=1},
+ {t:'انتخاب مقصد',x:()=>{const b=tutBest();return'در فهرست «مقصد» شهری را انتخاب کن که این کالا را گران‌تر می‌خرد. (روی هر شهر نقشه‌ی جهان بزنی، «تقاضا»ی آن را می‌بینی.) بعد پایین «تأیید حرکت» را بزن.'+(b?'<div style="margin-top:4px"><b>پیشنهاد: '+C[b.c].n+'</b>؛ '+G[b.g][0]+' را آن‌جا حدود '+f(b.p)+' دریک می‌خرند و شما '+f(b.cost)+' خریده‌اید.</div>':'')},sel:()=>{const b=tutBest();return'#sact button[onclick="dispatch()"]'+(b?',#sbody button[onclick="setDest(\''+b.c+'\')"]':',#sbody .bzr:not(.sel) button[onclick^="setDest"]')},done:()=>(K().sent||0)>=1},
  {t:'سفر کاروان',x:()=>'کاروان در راه است. با دکمه‌های سرعت بالای صفحه زمان را تندتر کن. اگر در کاروانسرا توقف کرد، «ادامه‌ی مسیر» را بزن. وقتی رسید، روی شهر بزن، «بازار» را باز کن و بارت را بفروش.',sel:'#hud .z1 .sb:nth-child(3),#hud .z1 .sb:nth-child(4)',done:()=>(K().far||0)>=1},
  {t:'آفرین، بازرگان!',x:()=>'اولین سفر تجاری‌ات تمام شد. حالا در «دکان من» ← «امروز» وظایف پیشرفت جایزه می‌دهند؛ ماموریت‌های شاه و موبدان را بپذیر؛ در شهرهای دیگر خانه بخر، مزرعه و کارگاه بساز و ارتقا بده؛ و برای مسیرهای تکراری نماینده استخدام کن. راهنمای کامل در «دکان من» ← «راهنما» است.',btn:'پایان آموزش'}];
+/* آموزش: سودآورترین شهر نزدیک برای بار اولین کاروان (با قیمت‌های دانسته و پس از عوارض) */
+function tutBest(){const car=S.cars.find(c=>load(c.cargo)>0);if(!car)return null;const g=Object.keys(car.cargo)[0],cost=car.cargo[g].c;let b=null;homeIds.forEach(x=>{if(x==(car.at||S.home)||!S.seen[x])return;const p=S.seen[x].p[g]*(1-Z[C[x].z].tax),sc=(p-cost)/Math.max(1,dist(car.at||S.home,x));if(p>cost&&(!b||sc>b.sc))b={c:x,g,p,cost,sc}});return b}
 function tutNext(){if(!S.tu)return;S.tu++;if(S.tu>=TUT.length)S.tu=0;AU.play('coin');render()}
 function tutSkip(){S.tu=0;log('آموزش بسته شد؛ هر وقت خواستید از «راهنما» دوباره ببینید.');render()}
 function tutRestart(){if(!S.home)return;S.tu=1;S.sheet=false;S.view='city';S.selCity=S.home;render()}
@@ -472,7 +503,7 @@ function tutHTML(){const st=S.home&&S.tu&&TUT[S.tu];if(!st)return'';
 /* هر بار صفحه کشیده می‌شود: اگر قدم فعلی انجام شده، قدم بعد؛ و دکمه‌ی هدف را چشمک‌زن کن */
 function tutApply(){const st=S.home&&S.tu&&TUT[S.tu];if(st&&st.done&&st.done()){S.tu++;if(S.tu>=TUT.length)S.tu=0;AU.play('coin')}
  setH(document.getElementById('coach'),tutHTML());document.querySelectorAll('.tut-hl').forEach(e=>e.classList.remove('tut-hl'));
- const s2=S.home&&S.tu&&TUT[S.tu];if(s2&&s2.sel)document.querySelectorAll(s2.sel).forEach(e=>e.classList.add('tut-hl'))}
+ const s2=S.home&&S.tu&&TUT[S.tu];if(s2&&s2.sel)document.querySelectorAll(typeof s2.sel=='function'?s2.sel():s2.sel).forEach(e=>e.classList.add('tut-hl'))}
 function dailyGift(){const k=K(),d=new Date(),t=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(k.last==t)return;const y=new Date(d-864e5),yt=y.getFullYear()+'-'+y.getMonth()+'-'+y.getDate();k.streak=k.last==yt?k.streak+1:1;k.last=t;
  if(!S.home)return;const dd=Math.min(k.streak,5)*2;k.free=Math.max(k.free||0,S.day)+dd;log('فرمان شاه به مناسبت بازگشت شما: '+f(dd)+' روز بخشودگی عوارض فروش.');setTimeout(()=>pop('👑 '+f(k.streak)+' روز متوالی، '+f(dd)+' روز بخشودگی عوارض'),600)}
 function trade(t,c,g,q,total,tax,profit){AU.play('coin');{const k=K();k.nt=(k.nt||0)+1;if(t=='buy')k.nb=(k.nb||0)+1;else if(c!=S.home)k.far=(k.far||0)+1;if(C[c].f)k.fx=(k.fx||0)+1;else if(t=='sell'&&FG.includes(g))k.fxs=(k.fxs||0)+1}S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?'، معامله‌ی درخشان!':''))}}goalCheck()}
@@ -525,13 +556,13 @@ function unloadCar(g,n){const car=selC();if(!car||!car.at||!car.cargo[g])return;
 function dispatch(){const car=selC();if(!car||!car.at||!car.dest||car.dest==car.at||car.agent)return;K().sent=(K().sent||0)+1;
  log(car.name+' از '+C[car.at].n+' به '+C[car.dest].n+' حرکت کرد'+(load(car.cargo)?' با '+f(load(car.cargo))+' بار.':'.'));
  depart(car,car.dest);S.view='world';S.sheet=false;render()}
-function depart(car,to){if(car.rent>S.day){pop('🐪 این کاروان تا روز '+f(car.rent)+' در خدمت دربار است');return}const P=pathOf(car.at,to).slice(1);car.fin=to;car.rest=P.slice(1);car.hold=false;car.from=car.at;car.to=P[0];car.at=null;car.prog=0;car.tot=dist0(car.from,car.to)}
-function resume(car){if(!car.at||!car.rest||!car.rest.length)return;const nx=car.rest.shift();car.hold=false;car.from=car.at;car.to=nx;car.at=null;car.prog=0;car.tot=dist0(car.from,nx);log(car.name+' از '+C[car.from].n+' به راه افتاد.');S.view='world';S.sheet=false;render()}
+function depart(car,to){if(car.rent>S.day){pop('🐪 این کاروان تا روز '+f(car.rent)+' در خدمت دربار است');return}const R0=routeOf(car,car.at,to);if(!R0){pop('⛔ کشتی فقط میان بندرها از راه دریا می‌رود');return}const P=R0.slice(1);car.fin=to;car.rest=P.slice(1);car.hold=false;car.from=car.at;car.to=P[0];car.at=null;car.prog=0;car.tot=legD(car,car.from,car.to)}
+function resume(car){if(!car.at||!car.rest||!car.rest.length)return;const nx=car.rest.shift();car.hold=false;car.from=car.at;car.to=nx;car.at=null;car.prog=0;car.tot=legD(car,car.from,nx);log(car.name+' از '+C[car.from].n+' به راه افتاد.');S.view='world';S.sheet=false;render()}
 function arrive(car){const to=car.to;car.at=to;delete car.to;
  const rb=x=>C[x].rob||Z[C[x].z].rob,risk=Math.min(.35,car.tot*.01*(rb(car.from)+rb(to))/2*(S.guard?.3:1));
  let rob='';if(load(car.cargo)>0&&Math.random()<risk){const pct=.15+Math.random()*.2;let lost=0;
-  Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log('راهزنان به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!');rob='، 🏴 راهزنان '+f(lost)+' بار بردند!'}
- log(car.name+' به '+C[to].n+' رسید.');see(to);if((!car.agent||rob)&&!(OFF&&!rob&&car.rest&&car.rest.length))pop((rob?optImg('assets/ui/events/bandits.webp','popi'):'')+'🐪 '+car.name+' به '+C[to].n+' رسید'+rob,rob?6000:3500);
+  Object.keys(car.cargo).forEach(g=>{const l=Math.floor(car.cargo[g].q*pct);lost+=l;S.led.robbed+=l*car.cargo[g].c;rem(car.cargo,g,l)});log((isShip(car)?'دزدان دریایی':'راهزنان')+' به '+car.name+' زدند؛ '+f(lost)+' بار از دست رفت!');rob='، 🏴 '+(isShip(car)?'دزدان دریایی':'راهزنان')+' '+f(lost)+' بار بردند!'}
+ log(car.name+' به '+C[to].n+' رسید.');see(to);if((!car.agent||rob)&&!(OFF&&!rob&&car.rest&&car.rest.length))pop((rob?optImg('assets/ui/events/bandits.webp','popi'):'')+(isShip(car)?'⛵ ':'🐪 ')+car.name+' به '+C[to].n+' رسید'+rob,rob?6000:3500);
  if(car.rest&&car.rest.length){car.hold=true;car.holdDay=S.day;if(C[to].k&&!csOwn(to)){S.gold-=CS_FEE;S.led.fee+=CS_FEE;log(car.name+' در '+C[to].n+' '+f(CS_FEE)+' دریک کرایه‌ی اقامت داد.')}log(car.name+' در '+C[to].n+' استراحت می‌کند'+(car.agent?'.':'؛ هر وقت خواستید ادامه‌ی مسیر را بزنید.'));if(!car.agent){S.selCity=to;S.selCar=car.id}render();return}
  delete car.rest;delete car.fin;
  if(car.agent){const a=agOf(car.agent);if(a&&a.on){if(a.stops[a.i]&&car.at==a.stops[a.i].c)agentAct(a,car);else agentGo(a,car)}}else{S.selCity=to;S.selCar=car.id}render()}
@@ -559,14 +590,14 @@ function event(){const r=Math.random(),pick=a=>a[Math.floor(Math.random()*a.leng
    ask('تاجر رهگذر','تاجری در '+C[car.at].n+' می‌خواهد '+f(e.q)+' بار '+G[g][0]+' شما را نقد و بدون عوارض بخرد: هر بار '+f(p)+' دریک (قیمت تمام‌شده شما '+f1(e.c)+').',[
     {t:'می‌فروشم ('+f(p*e.q)+' دریک)',fn:()=>{S.gold+=p*e.q;S.led.sell+=p*e.q;trade('sell',car.at,g,e.q,p*e.q,0,(p-e.c)*e.q);rem(car.cargo,g,e.q);log('بار به تاجر رهگذر فروخته شد.')}},
     {t:'نمی‌فروشم',fn:()=>{}}])},
-  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;
+  ()=>{const car=S.cars.find(c=>!c.at&&!isShip(c));if(!car)return;
    ask('بازرس راه','در راه '+C[car.to].n+' بازرسی راه کاروان را نگه داشته و «هدیه» می‌خواهد: ۸۰ دریک. در غیر این صورت کاروان دو روز معطل می‌شود.',[
     {t:'۸۰ دریک می‌دهم',fn:()=>{if(S.gold<80){car.prog=Math.max(0,car.prog-2);log('پول کافی نبود؛ کاروان دو روز معطل شد.');return}S.gold-=80;S.led.fine+=80;log('هدیه داده شد؛ کاروان ادامه داد.')}},
     {t:'نمی‌دهم (۲ روز تأخیر)',fn:()=>{car.prog=Math.max(0,car.prog-2);log('کاروان دو روز معطل شد.')}}])},
-  ()=>{const car=S.cars.find(c=>!c.at);if(!car)return;car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.');pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن: '+car.name+' یک‌ونیم روز عقب افتاد',5000)},
+  ()=>{const mv=S.cars.filter(c=>!c.at&&!isShip(c));if(!mv.length)return;const car=pick(mv);car.prog=Math.max(0,car.prog-1.5);log('طوفان شن '+car.name+' را یک‌ونیم روز عقب انداخت.');if(!car.agent)pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن: '+car.name+' یک‌ونیم روز عقب افتاد',5000)},
   /* طوفان سخت: کاروان نیمه‌ی راه به شهری که از آن آمده برمی‌گردد */
-  ()=>{const car=S.cars.find(c=>!c.at&&c.prog>.5&&c.prog<c.tot-.5);if(!car)return;const back=car.from;car.from=car.to;car.to=back;car.prog=Math.max(0,car.tot-car.prog);car.rest=[];car.fin=back;car.dest=null;
-   log('🌪 طوفان شن راه '+car.name+' را بست؛ کاروان به '+C[back].n+' برمی‌گردد و باید دوباره راهی شود.');pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن! '+car.name+' به '+C[back].n+' برمی‌گردد',7000)},
+  ()=>{const mv=S.cars.filter(c=>!c.at&&!isShip(c)&&c.prog>.5&&c.prog<c.tot-.5);if(!mv.length)return;const car=pick(mv);const back=car.from;car.from=car.to;car.to=back;car.prog=Math.max(0,car.tot-car.prog);car.rest=[];car.fin=back;car.dest=null;
+   log('🌪 طوفان شن راه '+car.name+' را بست؛ کاروان به '+C[back].n+' برمی‌گردد و باید دوباره راهی شود.');if(!car.agent)pop(optImg('assets/ui/events/sandstorm.webp','popi')+'🌪 طوفان شن! '+car.name+' به '+C[back].n+' برمی‌گردد',7000)},
   ()=>{const g=pick(GN),c=pick(ids),truth=Math.random()<.6;ask('شایعه بازار','در کاروانسرا می‌گویند '+G[g][0]+' در '+C[c].n+' به‌زودی گران می‌شود. به این خبر اعتماد می‌کنید؟',[
     {t:'یادم می‌ماند',fn:()=>{if(truth){S.mod[g]={c,f:1.6,t:30};log('شایعه درست بود: '+G[g][0]+' در '+C[c].n+' گران شد.')}else log('شایعه دروغ بود؛ قیمت '+G[g][0]+' در '+C[c].n+' تغییری نکرد.')}}])},
   ()=>{if(!Object.values(S.props).some(P=>P.plots.some(x=>x&&x.t=='loom')))return;ask('بافنده ماهر','بافنده‌ای از سارد کار می‌خواهد: ۲۰۰ دریک پیش، و تا ۳۰ روز بافندگی‌های شما دو برابر تولید می‌کنند.',[
@@ -576,7 +607,7 @@ function event(){const r=Math.random(),pick=a=>a[Math.floor(Math.random()*a.leng
   ()=>{const g=pick(GN);if(!S.wh[g]||S.wh[g].q<10)return;const q=Math.min(S.wh[g].q,10+Math.floor(Math.random()*10)),p=Math.round(G[g][1]*1.6);
    ask('خریدار دربار','کاتب دربار شوش برای جشن فوری '+f(q)+' بار '+G[g][0]+' از انبار شما می‌خواهد، هر بار '+f(p)+' دریک، بدون عوارض.',[
     {t:'می‌فروشم ('+f(p*q)+')',fn:()=>{if(!S.wh[g]||S.wh[g].q<q){log('کالای کافی در انبار نماند؛ دربار از کس دیگری خرید.');return}const bc=S.wh[g].c;rem(S.wh,g,q);S.gold+=p*q;S.led.sell+=p*q;trade('sell','susa',g,q,p*q,0,(p-bc)*q);S.rep=Math.min(6,S.rep+1);log('دربار خرید؛ اعتبار شما بالا رفت.')}},{t:'نه',fn:()=>{}}])},
-  ()=>{const car=S.cars.find(c=>c.at==S.home&&!c.agent);if(!car)return;ask('زائر پارسه','گروهی زائر می‌خواهند با کاروان شما به پارسه بروند و ۱۵۰ دریک کرایه می‌دهند. باید همین حالا به پارسه بروید.',[
+  ()=>{const car=S.cars.find(c=>c.at==S.home&&!c.agent&&!isShip(c));if(!car)return;ask('زائر پارسه','گروهی زائر می‌خواهند با کاروان شما به پارسه بروند و ۱۵۰ دریک کرایه می‌دهند. باید همین حالا به پارسه بروید.',[
     {t:'می‌برم (۱۵۰ دریک)',fn:()=>{S.gold+=150;S.selCar=car.id;car.dest='parsa';dispatch()}},{t:'نه',fn:()=>{}}])}
  ];
  pick(E)()}
@@ -584,7 +615,8 @@ function dayTick(){S.day++;calTick();S.cars.forEach(c=>{const a=c.agent&&agOf(c.
  ids.forEach(c=>GN.forEach(g=>{S.st[c][g]=Math.max(0,S.st[c][g]+(eq(c,g)-S.st[c][g])*.07+(Math.random()-.5)*2.4*SC[g]*(VOL[c]||1.4))}));
  Object.keys(S.mod).forEach(g=>{if(--S.mod[g].t<=0)delete S.mod[g]});
  ids.forEach(c=>{if(canTrade(c))see(c)});
- const nf=K().nofee>S.day;S.cars.forEach(c=>{if(!c.at&&!nf){S.gold-=2;const L=load(c.cargo);if(L>0){S.led.freight+=2;Object.keys(c.cargo).forEach(g=>c.cargo[g].c+=2/L)}else S.led.idle+=2}});
+ const nf=K().nofee>S.day;S.cars.forEach(c=>{if(!c.at&&!nf){const dc=isShip(c)?SHIP_DAY:2;S.gold-=dc;const L=load(c.cargo);if(L>0){S.led.freight+=dc;Object.keys(c.cargo).forEach(g=>c.cargo[g].c+=dc/L)}else S.led.idle+=dc}});
+ seaTick();
  produce();
  buildTick();
  evTick();
@@ -610,11 +642,11 @@ function produce(){ids.forEach(c=>{const P=S.props[c];if(!P)return;
   const wage=(T.wage||0)+(rent?0:(pl.w||0)*(WKW[T.kind]||0));if(wage){S.gold-=wage;S.led.wage+=wage}
   if(T.out){if(C[c].z=='temple'&&S.day%4==0)return;pl.acc=Math.min(4,(pl.acc||0)+(T.rate||1)*k*((pl.t=='loom'&&S.loomBoost&&S.day<S.loomBoost)?2:1));
    while(pl.acc>=1){if(Object.keys(T.in||{}).some(g=>!P.wh[g]||P.wh[g].q<T.in[g]))break;
-    if(load(P.wh)>=whCap(c)){if(S.day%10==0)log('انبار '+C[c].n+' پر است؛ کارگاه تولید نمی‌کند.');break}
+    if(load(P.wh)>=whCap(c)){if(S.day%10==0){log('انبار '+C[c].n+' پر است؛ کارگاه تولید نمی‌کند.');pop('⚠ انبار '+C[c].n+' پر است؛ کارگاه تولید نمی‌کند',5000)}break}
     pl.acc-=1;let cost=wage/Math.max(1,(T.rate||1)*k);Object.keys(T.in||{}).forEach(g=>{cost+=P.wh[g].c*T.in[g];rem(P.wh,g,T.in[g])});
     const units=Object.values(T.out).reduce((a,b)=>a+b,0);Object.keys(T.out).forEach(g=>add(P.wh,g,T.out[g],cost/units))}}
   if(crop&&S.day%30==0){if(rent){const r=Math.round(200*k);S.gold+=r;log('اجاره '+T.n+' '+C[c].n+': '+f(r)+' دریک.')}
-   else{let y=Math.round((T.yield||60)*(0.6+Math.random())*k*harvF(crop));if(C[c].z=='temple')y=Math.round(y*.75);y=Math.min(y,Math.max(0,whCap(c)-load(P.wh)));if(y>0)add(P.wh,crop,y,G[crop][1]*.3);log('برداشت '+T.n+' '+C[c].n+': '+f(y)+' بار '+G[crop][0]+'.')}}});
+   else{let y=Math.round((T.yield||60)*(0.6+Math.random())*k*harvF(crop));if(C[c].z=='temple')y=Math.round(y*.75);const y0=y;y=Math.min(y,Math.max(0,whCap(c)-load(P.wh)));if(y>0)add(P.wh,crop,y,G[crop][1]*.3);if(y<y0)pop('⚠ انبار '+C[c].n+' پر است؛ '+f(y0-y)+' بار '+G[crop][0]+' از برداشت هدر رفت',6000);log('برداشت '+T.n+' '+C[c].n+': '+f(y)+' بار '+G[crop][0]+'.')}}});
  if(P.shares&&S.day%30==0){const r=Math.random();let d=Math.round(P.shares*1000*(0.02+r*0.04));if(r<.05){d=-Math.round(P.shares*1000*.1);log(BIZ[c][0]+' ماه بدی داشت: '+f(-d)+' دریک زیان سهم شما.')}else log('سود سهم '+BIZ[c][0]+': '+f(d)+' دریک.');S.gold+=d}})}
 function step(d){d=Math.min(d,.5);S.cars.forEach(c=>{if(!c.at){c.prog+=d*carSpd(c)*routeSlow(c);if(c.prog>=c.tot)arrive(c)}});S.acc+=d;while(S.acc>=1){S.acc-=1;dayTick()}}
 function netWorth(){return grossWorth()-debts()}
@@ -643,6 +675,7 @@ function dep(n){n=Math.min(n,Math.floor(S.gold));if(n<=0)return;S.gold-=n;S.depo
 function wdr(){S.gold+=S.deposit;S.deposit=0;render()}
 function build(k){
  if(k=='guard'&&S.gold>=300&&!S.guard){S.gold-=300;S.led.invest+=300;S.guard=true;log('نگهبان استخدام شد؛ خطر راهزنی ۷۰٪ کمتر.')}
+ if(k=='ship'&&S.gold>=SHIP_COST&&S.selCity=='sur'){S.gold-=SHIP_COST;S.led.invest+=SHIP_COST;const id=S.nextCar++,c={id,t:'ship',name:'کشتی '+id.toLocaleString(NL),at:'sur',cargo:{},lv:0,up:S.day};S.cars.push(c);S.selCar=id;log('⛵ کشتی تازه از کشتی‌سازان صور خریدید؛ میان صور، ایسوس، آتن، کارتاژ و پانتیکاپایون از راه دریا می‌رود.');pop('⛵ کشتی تازه در بندر صور آماده است',5000)}
  if(k=='car'&&S.gold>=800){S.gold-=800;S.led.invest+=800;const c=newCar(S.nextCar);c.at=S.selCity;S.cars.push(c);S.selCar=S.nextCar++;log('کاروان تازه در '+C[S.selCity].n+' خریدید.')}
  render()}
 function buyHouse(c){if(S.props[c]||S.gold<houseCost(c)||!carAt(c).length)return;const hc=houseCost(c);S.gold-=hc;S.led.invest+=hc;S.props[c]=newProps(c,false);log('خانه و انبار در '+C[c].n+' خریدید. حالا بدون کاروان هم این‌جا خرید و فروش می‌کنید.');render()}
@@ -653,6 +686,8 @@ function sellPlot(c,i){const P=S.props[c],pl=P&&P.plots[i];if(!pl)return;const v
 function upPlot(c,i,k){const P=S.props[c],pl=P&&P.plots[i],T=pl&&PT[pl.t];if(!T||!T.kind||pl.ug||pl.bt>S.day)return;const lv=(k=='w'?pl.w:pl.tl)||0;if(lv>=UP_MAX)return;const x=upCost(c,pl,k);if(S.gold<x)return;
  S.gold-=x;S.led.invest+=x;pl.ug={k,d:S.day+UPG_D[lv],s:S.day};log('⬆ ارتقای '+T.n+' '+C[c].n+' آغاز شد ('+(k=='w'?WKN[T.kind]+' تازه':TOOLN[T.kind][lv])+')؛ '+durS(UPG_D[lv])+' طول می‌کشد.');pop('⬆ ارتقا آغاز شد؛ '+durS(UPG_D[lv])+' دیگر تمام می‌شود',4500);render()}
 /* پایان ساخت و ارتقاها */
+/* توفان‌های دریا: در دی تا اسفند کشتی‌ها گاهی یک روز عقب می‌افتند */
+function seaTick(){if(dateParts().m<9)return;S.cars.forEach(c=>{if(isShip(c)&&!c.at&&Math.random()<.05){c.prog=Math.max(0,c.prog-1);log('🌊 توفان دریا '+c.name+' را یک روز عقب انداخت.');if(!c.agent)pop('🌊 توفان دریا: '+c.name+' یک روز عقب افتاد',5000)}})}
 function buildTick(){ids.forEach(c=>{const P=S.props[c];if(!P)return;P.plots.forEach(pl=>{if(!pl)return;const T=PT[pl.t];
  if(pl.bt&&pl.bt<=S.day){delete pl.bt;log('🏗 '+T.n+' در '+C[c].n+' آماده شد و کار را شروع کرد.');pop('🏗 '+T.n+' در '+C[c].n+' آماده شد',5000)}
  if(pl.ug&&pl.ug.d<=S.day){if(pl.ug.k=='w')pl.w=(pl.w||0)+1;else pl.tl=(pl.tl||0)+1;delete pl.ug;log('⬆ ارتقای '+T.n+' '+C[c].n+' تمام شد؛ توان تولید '+f(Math.round(plotMult(pl)*100))+'٪.');pop('⬆ ارتقای '+T.n+' در '+C[c].n+' تمام شد',5000)}})});
@@ -660,7 +695,7 @@ function buildTick(){ids.forEach(c=>{const P=S.props[c];if(!P)return;P.plots.for
 function upHTML(c,i,pl){const T=PT[pl.t];if(!T.kind)return'';const w=pl.w||0,t=pl.tl||0,k=plotMult(pl),crop=T.crop||(pl.t=='farm'?farmGood(c):null);
  const est=crop?'حدود '+f((T.yield||60)*1.1*k)+' بار '+G[crop][0]+' در هر برداشت ۳۰ روزه':'حدود '+f1((T.rate||1)*k*Object.values(T.out).reduce((a,b)=>a+b,0))+' '+G[Object.keys(T.out)[0]][0]+' در روز',
   cw=upCost(c,pl,'w'),ct=upCost(c,pl,'t'),busy=!!pl.ug||pl.bt>S.day;
- return`<h2>ارتقا و بهره‌وری</h2>${pl.ug?progH('⬆ در حال ارتقا: '+(pl.ug.k=='w'?WKN[T.kind]+' تازه':TOOLN[T.kind][t]),pl.ug.s||S.day,pl.ug.d):''}<div class="tiles"><div><span class="m">توان تولید</span><b>${f(Math.round(k*100))}٪</b></div><div><span class="m">برآورد تولید</span><b style="font-size:12px">${est}</b></div></div>
+ return`<h2>ارتقا و بهره‌وری</h2>${pl.ug?progH('⬆ در حال ارتقا: '+(pl.ug.k=='w'?WKN[T.kind]+' تازه':TOOLN[T.kind][t]),pl.ug.s||S.day,pl.ug.d,`adHaste('ug','${c}',${i})`):''}<div class="tiles"><div><span class="m">توان تولید</span><b>${f(Math.round(k*100))}٪</b></div><div><span class="m">برآورد تولید</span><b style="font-size:12px">${est}</b></div></div>
  <div class="bzr">${optImg('assets/ui/up/worker-'+T.kind+'.webp','ga')}<div class="bzt"><b>${WKN[T.kind]}‌ها: ${f(w)} از ${f(UP_MAX)}</b><div class="m">هر ${WKN[T.kind]} تازه ۳۵٪ تولید بیشتر، دستمزد روزی ${f(WKW[T.kind])} دریک${pl.mode=='rent'?'، در اجاره به کار نمی‌آید':''}</div></div>${w<UP_MAX?`<button onclick="upPlot('${c}',${i},'w')" ${S.gold<cw||busy?'disabled':''}>استخدام (${f(cw)})<small>${durS(UPG_D[w])}</small></button>`:'<span class="dn">کامل</span>'}</div>
  <div class="bzr">${optImg('assets/ui/up/tools-'+T.kind+'.webp','ga')}<div class="bzt"><b>ابزار: مرحله‌ی ${f(t)} از ${f(UP_MAX)}</b><div class="m">${t<UP_MAX?'بعدی: '+TOOLN[T.kind][t]+'، ۲۵٪ تولید بیشتر':'بهترین ابزار را دارد'}</div></div>${t<UP_MAX?`<button onclick="upPlot('${c}',${i},'t')" ${S.gold<ct||busy?'disabled':''}>خرید (${f(ct)})<small>${durS(UPG_D[t])}</small></button>`:'<span class="dn">کامل</span>'}</div>`}
 function toggleMode(c,i){const pl=S.props[c].plots[i];pl.mode=pl.mode=='share'?'rent':'share';render()}
@@ -690,7 +725,7 @@ function findCar(id){const c=S.cars.find(x=>x.id==id);if(!c)return;S.selCar=id;S
  const[x,y]=carPos(c),v=getV(),o=VW[vk()];o.w=Math.min(v.w,320);const n=getV();o.x=x-n.w/2;o.y=y-n.h/2;applyView();
  document.querySelectorAll('#lbls .lbl.car').forEach(e=>{const l=LBL[+e.dataset.i];if(l&&(l.cid==id||l.act==`selCar(${id})`)){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}})}
 function selCar(i){S.selCar=i;const k=selC();if(k&&k.at)S.selCity=k.at;tab('cars')}
-function setDest(c){if(locked(c)||C[c].k)return;const cl=closed(c);if(cl){pop('⛔ '+cl,4500);return}const car=selC();if(car)car.dest=c;render()}
+function setDest(c){if(locked(c)||C[c].k)return;{const k=selC();if(isShip(k)&&!seaPath(k.at,c)){pop('⛔ کشتی فقط میان بندرها از راه دریا می‌رود');return}}const cl=closed(c);if(cl){pop('⛔ '+cl,4500);return}const car=selC();if(car)car.dest=c;render()}
 function tab(t){S.yc=null;S.tab=t;S.sheet=true;S.col=0;render()}
 function setQty(v){S.qty=Math.min(999,Math.max(1,Math.floor(+v||1)));render()}
 function yardTap(c){S.selCity=c;S.tab='cars';S.yc=c;S.sheet=true;S.col=0;const k=carAt(c)[0];if(k)S.selCar=k.id;render()}
@@ -717,7 +752,7 @@ function updateBar(){const h=document.getElementById('hud'),put=x=>{if(h._v!==x)
 
 /* ---------- نقشه جهان ---------- */
 function carPos(c){if(c.at){const k=carAt(c.at).indexOf(c);return[C[c.at].x-32,C[c.at].y+14+k*12]}
- const t=c.prog/c.tot,a=C[c.from],b=C[c.to];return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t]}
+ const t=Math.min(1,c.prog/c.tot),a=C[c.from],b=C[c.to];if(isShip(c)){const P=seaPts(c.from,c.to);if(P){let L=seaLen(c.from,c.to)*t;for(let i=1;i<P.length;i++){const s=Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]);if(L<=s||i==P.length-1){const k=s?Math.min(1,L/s):1;return[P[i-1][0]+(P[i][0]-P[i-1][0])*k,P[i-1][1]+(P[i][1]-P[i-1][1])*k]}L-=s}}}return[a.x+(b.x-a.x)*t,a.y+(b.y-a.y)*t]}
 const CFACE=[1,1,-1,1];
 function carFlip(c){if(!c.at&&c.from&&c.to)c.dir=C[c.to].x>=C[c.from].x?1:-1;return(c.dir||1)*CFACE[Math.min(3,c.lv||0)]}
 function drawCars(){if(S.view!='city'||!S.home){let mv=0;LBL.forEach(l=>{if(l.cid){const c=S.cars.find(x=>x.id==l.cid);if(c&&!c.at){const[x,y]=carPos(c);l.x=x;l.y=y-15;mv=1}}});if(mv)placeLabels()}S.cars.forEach(c=>{const el=document.getElementById('car'+c.id);if(!el)return;const[p,q]=carPos(c);el.setAttribute('transform',`translate(${p},${q})`);const im=document.getElementById('cvi'+c.id);if(im)im.setAttribute('transform','scale('+carFlip(c)+',1)')})}
@@ -728,7 +763,7 @@ const optImg=(src,cl)=>`<img class="${cl}" src="${src}" alt="" data-rt="3" onerr
 const carShort=c=>c.name.replace('کاروان شتر','کاروان');
 function carLabels(){const byC={};S.cars.forEach(c=>{if(c.at)(byC[c.at]=byC[c.at]||[]).push(c)});
  Object.entries(byC).forEach(([c,cs])=>lbl(C[c].x,C[c].y-24,CARI+' '+(cs.length>1?f(cs.length)+' کاروان':carShort(cs[0])),`selCar(${(cs.find(x=>x.id==S.selCar)||cs[0]).id})`,'car'));
- S.cars.filter(c=>!c.at).forEach(c=>{const[x,y]=carPos(c);LBL.push({x,y:y-15,t:CARI+' '+f(c.id),act:`selCar(${c.id})`,cl:'car mv'+(c.id==S.selCar?' sel':''),cid:c.id})})}
+ S.cars.filter(c=>!c.at).forEach(c=>{const[x,y]=carPos(c);LBL.push({x,y:y-15,t:(isShip(c)?'⛵':CARI)+' '+f(c.id),act:`selCar(${c.id})`,cl:'car mv'+(c.id==S.selCar?' sel':''),cid:c.id})})}
 function worldSVG(){LBL=[];carLabels();ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S.home?'★ ':'')+(csOwn(c)?'🏨 ':'')+(C[c].l||C[c].n),`cityTap('${c}')`,'city'+(c==S.home?' home':'')+(locked(c)?' lk':'')));let m=`<defs><linearGradient id="skyg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#efe3c4"/><stop offset="1" stop-color="#dcc79a"/></linearGradient></defs><rect width="${MW}" height="${MH}" fill="url(#skyg)"/>`+(MAPOK?`<image href="assets/world-v6.webp" x="0" y="0" width="${MW}" height="${MH}" preserveAspectRatio="none" onerror="MAPOK=false;render()"/><g id="tl"></g>`:`
 <path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380 Z" fill="var(--sea)"/><path d="M0,120 C30,150 50,180 45,230 C40,280 20,320 0,380" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
 <path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290 L600,380 Z" fill="var(--sea)"/><path d="M330,380 C350,350 400,335 450,340 C500,345 560,320 600,290" fill="none" stroke="#7fa6b3" stroke-width="1.5"/>
@@ -740,12 +775,14 @@ function worldSVG(){LBL=[];carLabels();ids.forEach(c=>lbl(C[c].x,C[c].y+19,(c==S
 
 `;
  const sc=selC();
- if(sc&&sc.dest&&sc.at&&sc.dest!=sc.at&&!sc.agent)m+=`<polyline points="${pathOf(sc.at,sc.dest).map(r=>C[r].x+','+C[r].y).join(' ')}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
+ Object.keys(SEA).forEach(k=>{const[a,b]=k.split('|');m+=`<polyline points="${seaPts(a,b).map(p=>p.join(',')).join(' ')}" fill="none" stroke="#e8f4ff" stroke-width="1.2" stroke-dasharray="1 4" stroke-linecap="round" opacity=".7" pointer-events="none"/>`});
+ const ptsOf=(car,P)=>isShip(car)?P.slice(1).reduce((o,r,i)=>o.concat((seaPts(P[i],r)||[]).slice(i?1:0)),[]).map(p=>p.join(',')).join(' '):P.map(r=>C[r].x+','+C[r].y).join(' ');
+ if(sc&&sc.dest&&sc.at&&sc.dest!=sc.at&&!sc.agent&&routeOf(sc,sc.at,sc.dest))m+=`<polyline points="${ptsOf(sc,routeOf(sc,sc.at,sc.dest))}" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>`;
  const sa=sc&&sc.agent&&agOf(sc.agent);if(sa&&sa.stops.length>1)m+=`<polygon points="${sa.stops.map(r=>C[r.c].x+','+C[r.c].y).join(' ')}" fill="none" stroke="var(--good)" stroke-width="2.5" stroke-dasharray="2 6" stroke-linecap="round"/>`;
- S.cars.forEach(c=>{if(!c.at)m+=`<polyline points="${[c.from,c.to,...(c.rest||[])].map(r=>C[r].x+','+C[r].y).join(' ')}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 5"/>`});
+ S.cars.forEach(c=>{if(!c.at)m+=`<polyline points="${ptsOf(c,[c.from,c.to,...(c.rest||[])])}" fill="none" stroke="var(--mute)" stroke-width="1.5" stroke-dasharray="2 5"/>`});
  ids.forEach(c=>{const o=C[c],h=c==S.home,P=S.props[c],ev=S.ev.filter(e=>e.c==c);
   m+=`<g class="city" onclick="cityTap('${c}')"><circle cx="${o.x}" cy="${o.y}" r="16" fill="transparent"/>${h?`<circle cx="${o.x}" cy="${o.y}" r="15" fill="none" stroke="#ffd47a" stroke-width="1.6" stroke-dasharray="3 2" opacity=".9"/>`:''}${ev.map((e,i)=>`<image class="pulse" href="${EVIMG[e.type]?'assets/ui/events/'+EVIMG[e.type]+'.webp':''}" x="${o.x+16}" y="${o.y-14+i*12}" width="11" height="11"/>`).join('')}</g>`});
- S.cars.forEach(c=>{m+=`<g id="car${c.id}" class="city" onclick="selCar(${c.id})"><circle r="10" fill="${c.id==S.selCar?'#ffd47a88':'transparent'}"/><image id="cvi${c.id}" transform="scale(${carFlip(c)},1)" href="assets/ui/world/caravan-${(c.lv||0)+1}.webp" x="-9" y="-9" width="18" height="18"/></g>`})
+ S.cars.forEach(c=>{m+=`<g id="car${c.id}" class="city" onclick="selCar(${c.id})"><circle r="10" fill="${c.id==S.selCar?'#ffd47a88':'transparent'}"/><image id="cvi${c.id}" transform="scale(${carFlip(c)},1)" href="assets/ui/world/${isShip(c)?'ship-'+(Math.min(2,c.lv||0)+1):'caravan-'+((c.lv||0)+1)}.webp" x="-9" y="-9" width="18" height="18"/></g>`})
  return m}
 /* ---------- صحنه شهرها ---------- */
 const PAL={
@@ -897,9 +934,9 @@ function marketHTML(){const c=S.selCity,live=canTrade(c),t=tradeTarget(),z=Z[C[c
  h+=`<div class="qty"><button class="qb" onclick="setQty(S.qty-1)">−</button><input class="qin" type="number" min="1" value="${S.qty}" onchange="setQty(this.value)"><button class="qb" onclick="setQty(S.qty+1)">+</button><span class="sp1"></span><button class="o" onclick="setQty(1)">۱</button><button class="o" onclick="setQty(10)">۱۰</button><button class="o" onclick="setQty(100)">۱۰۰</button></div>`;
  return h+marketTable(c,t)}
 function selG(g){S.sg=g;render()}
-function marketTable(c,t){const live=!!t,tax=taxOf(c);if(!GN.includes(S.sg))S.sg=GN[0];
+function marketTable(c,t){const live=!!t,tax=taxOf(c),GL=GN.filter(g=>C[c].f?(C[c].p.includes(g)||C[c].d.includes(g)||(t&&t.store[g])):(!FG.includes(g)||C[c].d.includes(g)||(t&&t.store[g])));if(!GL.includes(S.sg))S.sg=GL[0]||GN[0];
  let h='<div class="mkh"><span>کالا</span><span style="text-align:center">'+(FOR(c)?'قیمت (مثقال نقره)':'قیمت خرید')+'</span><span>موجودی بازار / شما</span></div>';
- GN.filter(g=>!FG.includes(g)||C[c].f||C[c].d.includes(g)||(t&&t.store[g])).forEach(g=>{const p=live?bp(c,g):S.seen[c].p[g],q0=live?sp(c,g):0,b=G[g][1],cl=p>b*1.15?'phi':p<b*.85?'plo':'pmi',e=live&&t.store[g];
+ GL.forEach(g=>{const p=live?bp(c,g):S.seen[c].p[g],q0=live?sp(c,g):0,b=G[g][1],cl=p>b*1.15?'phi':p<b*.85?'plo':'pmi',e=live&&t.store[g];
   h+=`<div class="mk ${live&&S.sg==g?'sel':''}" ${live?`onclick="selG('${g}')"`:''}><div class="nm"><img src="${artUrl(g)}" onerror="this.style.visibility='hidden'"><span>${G[g][0]}${FG.includes(g)&&!C[c].f?'<i class="tg td">وارداتی</i>':''}${C[c].p.includes(g)?'<i class="tg tp">تولیدی</i>':C[c].d.includes(g)?'<i class="tg td">پرتقاضا</i>':''}${seasonTag(g,c)}</span></div><div style="text-align:center"><span class="pr ${cl}">${FOR(c)?f1(p/srate()):f(p)}${p>b*1.15?' ▲':p<b*.85?' ▼':''}</span>${live?`<div class="m" style="font-size:10px">فروش ${FOR(c)?f1(q0/srate()):f(q0)}</div>`:''}</div><div class="st">${live?`بازار <b>${f(S.st[c][g])}</b>، شما <b>${f(e?e.q:0)}</b>`:'قیمت قدیمی'}${e?`<br><span class="${q0*(1-tax)-e.c>=0?'dn':'up'}">سود هر واحد ${q0*(1-tax)-e.c>=0?'+':''}${f1(q0*(1-tax)-e.c)}</span>`:''}</div></div>`});
  return h+'<div class="m" style="margin-top:6px">'+(live?(t.wh?'خرید به انبار می‌رود و فروش از انبار است. ':'خرید روی کاروان می‌رود و فروش از بار کاروان است. '):'')+'سبز ▼ ارزان، قرمز ▲ گران. قیمت با هر معامله تغییر می‌کند و خرید و فروش هم‌زمان در یک شهر سود ندارد.</div>'}
 function buyPlan(c,g,n,t){const o=S.st[c][g],free=t.cap-load(t.store);let k=0,tot=0;while(k<n&&k<free&&S.st[c][g]>=1){const p=bp(c,g);if(tot+p>(FOR(c)?S.mt.silver*srate():S.gold))break;tot+=p;S.st[c][g]-=1;k++}S.st[c][g]=o;return{k,tot,why:k>=n?'':free<=0?'ظرفیت پر است':S.st[c][g]<1?'موجودی بازار صفر است':'پول کافی نیست'}}
@@ -921,6 +958,7 @@ function whHTML(){let h='';
  return h}
 function whActions(){return`<button style="width:100%" onclick="enter(S.home)">ساخت ساختمان در شهر</button>`}
 function yardPanel(c){const own=!!propsOf(c);let h=`<div class="car"><b>${C[c].f?FNM[c][1]:(c=='sur'?'لنگرگاه':'کاروانسرا')+' '+C[c].n}</b><div class="m">کاروان‌های حاضر: ${carAt(c).map(x=>x.name).join('، ')||'هیچ'}</div>`;
+ if(own&&c=='sur')h+=`<div class="m" style="margin:6px 0">⛵ کشتی‌سازان صور: کشتی ${f(SCAP[0])} بار جا دارد و از کاروان تندتر است، ولی فقط میان بندرها (صور، ایسوس، آتن، کارتاژ، پانتیکاپایون) از راه دریا می‌رود. هزینه‌ی خدمه روزی ${f(SHIP_DAY)} دریک در سفر؛ دزدان دریایی و توفان‌های زمستان خطرش‌اند.</div><button onclick="build('ship')" ${S.gold<SHIP_COST?'disabled':''}>خرید کشتی (${f(SHIP_COST)})</button> `;
  if(own)h+=`<button onclick="build('car')" ${S.gold<800?'disabled':''}>خرید کاروان این‌جا (۸۰۰)</button> <button onclick="build('guard')" ${S.guard||S.gold<300?'disabled':''}>نگهبان ${S.guard?'✓':'(۳۰۰)'}</button>`;
  else h+='';
  return h+'</div>'}
@@ -928,7 +966,7 @@ function carsHTML(){let h=S.yc?yardPanel(S.yc):'<h2>کاروان‌ها</h2>';
  S.cars.forEach(c=>{const sel=c.id==S.selCar;
   const st=c.at?`در <b>${C[c.at].n}</b>`:`در راه ${C[c.from].n} ← ${C[c.to].n} (${f(c.tot-c.prog)} روز تا رسیدن)${c.fin&&c.fin!=c.to?'، مقصد نهایی '+C[c.fin].n:''}`;
   const ld=load(c.cargo),cp=carCap(c);
-  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b> <button class="o" style="min-height:30px;padding:0 6px;font-size:12px" onclick="event.stopPropagation();findCar(${c.id})">📍 روی نقشه</button><div class="m">${LVN[carLv(c)]} ${'★'.repeat(carLv(c)+1)}، ظرفیت ${f(cp)}، سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.agent?'، در اختیار نماینده '+((agOf(c.agent)||{}).name||''):''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?'، پر':!ld?'، خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
+  h+=`<div class="car ${sel?'sel':''}"><div class="bzh" onclick="selCar(${c.id})" style="cursor:pointer"><img class="ga" style="width:56px;height:56px" src="assets/ui/v6/${isShip(c)?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b> <button class="o" style="min-height:30px;padding:0 6px;font-size:12px" onclick="event.stopPropagation();findCar(${c.id})">📍 روی نقشه</button><div class="m">${lvName(c)} ${'★'.repeat(carLv(c)+1)}، ظرفیت ${f(cp)}، سرعت ${f1(carSpd(c))}</div><div class="m">${st}${c.agent?'، در اختیار نماینده '+((agOf(c.agent)||{}).name||''):''}</div></div></div><div class="m" style="margin-top:6px">بار: ${f(ld)} از ${f(cp)}${ld>=cp?'، پر':!ld?'، خالی':''}</div><div class="pbar"><i style="width:${Math.min(100,ld/cp*100)}%"></i></div>`;
   if(c.at&&c.hold&&c.rest&&c.rest.length)h+=`<div class="m up" style="margin:4px 0">در ${C[c.at].n} توقف کرده‌اید (مقصد: ${C[c.fin].n}).</div><button onclick="resume(S.cars.find(x=>x.id==${c.id}))">ادامه‌ی مسیر به ${C[c.fin].n}</button>`;
   if(sel&&c.agent)h+=`<div class="m" style="margin:6px 0">🧑‍💼 این کاروان را ${(agOf(c.agent)||{}).name||'نماینده'} اداره می‌کند.</div><button class="o" onclick="tab('ag')">مدیریت نماینده</button>`;
   if(sel){const ks=Object.keys(c.cargo);h+=(S.yc&&propsOf(S.yc)&&c.at==S.yc)?upgradeHTML(c):'';
@@ -937,8 +975,8 @@ function carsHTML(){let h=S.yc?yardPanel(S.yc):'<h2>کاروان‌ها</h2>';
      (ks.length?'<div class="m" style="margin-top:4px">برگرداندن به انبار:</div>'+ks.map(g=>`<div>${G[g][0]} <button class="o" onclick="unloadCar('${g}',S.qty)">پیاده</button><button class="o" onclick="unloadCar('${g}',9999)">همه</button></div>`).join(''):'')}
    else if(c.at&&!c.agent)h+=` <button class="o" onclick="enter('${c.at}')">ورود به ${C[c.at].n}</button>`;
    else if(c.at&&!c.agent)h+='';
-   if(c.at&&!c.agent){h+='<h2>مقصد</h2>'+ids.filter(x=>x!=c.at&&!C[x].k).map(x=>{const z=Z[C[x].z],d=dist(c.at,x);return`<div class="bzr${c.dest==x?' sel':''}"><img class="ga" style="width:56px;height:56px" src="${cicon(x)}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${C[x].n}</b><div class="m">${f(d)} روز، عوارض ${f(z.tax*100)}٪، خطر ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'}</div></div><button class="${c.dest==x?'':'o'}" onclick="setDest('${x}')" ${locked(x)?'disabled':''}>${c.dest==x?'انتخاب شد':'انتخاب'}</button></div>`}).join('');
-    if(c.dest&&c.dest!=c.at){const d=dist(c.at,c.dest);h+=`<div class="tiles"><div><span class="m">زمان سفر</span><b>${f(d)} روز</b></div><div><span class="m">هزینه‌ی راه</span><b>${f(d*2)} دریک</b></div></div>`}}
+   if(c.at&&!c.agent){if(isShip(c)&&!PORTS.includes(c.at))h+='<div class="m up">این کشتی در بندر نیست.</div>';h+='<h2>مقصد</h2>'+ids.filter(x=>x!=c.at&&!C[x].k&&(!isShip(c)||PORTS.includes(x)&&PORTS.includes(c.at))).map(x=>{const z=Z[C[x].z],d=Math.max(1,Math.round(tripD(c,c.at,x)/carSpd(c)));return`<div class="bzr${c.dest==x?' sel':''}"><img class="ga" style="width:56px;height:56px" src="${cicon(x)}" alt="" onerror="this.style.visibility='hidden'"><div class="bzt"><b>${C[x].n}</b><div class="m">${f(d)} روز، عوارض ${f(z.tax*100)}٪، خطر ${z.rob>1.5?'زیاد':z.rob>.8?'متوسط':'کم'}</div></div><button class="${c.dest==x?'':'o'}" onclick="setDest('${x}')" ${locked(x)?'disabled':''}>${c.dest==x?'انتخاب شد':'انتخاب'}</button></div>`}).join('');
+    if(c.dest&&c.dest!=c.at&&tripD(c,c.at,c.dest)){const d=Math.max(1,Math.round(tripD(c,c.at,c.dest)/carSpd(c)));h+=`<div class="tiles"><div><span class="m">زمان سفر</span><b>${f(d)} روز</b></div><div><span class="m">هزینه‌ی راه</span><b>${f(d*(isShip(c)?SHIP_DAY:2))} دریک</b></div></div>`}}
    }
   h+='</div>'});
  return h}
@@ -1050,7 +1088,7 @@ function fBldHTML(c,k){const cl=closed(c),here=carAt(c);
  return`<h2>${FNM[c][0]}</h2><p>${FDS[c]}</p><div class="m">${C[c].note}</div>${cl?'<div class="m up" style="margin-top:6px">⛔ '+cl+'</div>':''}`}
 function plotHTML(){const c=S.selCity,i=S.pi,P=propsOf(c),pl=P&&P.plots[i];
  if(!P)return`<h2>زمین</h2><p>برای ساخت در ${C[c].n} اول باید این‌جا خانه بخرید.</p>${carAt(c).length?`<button onclick="buyHouse('${c}')" ${S.gold<houseCost(c)?'disabled':''}>خرید خانه (${f(houseCost(c))})</button>`:'<div class="m">کاروانتان باید این‌جا باشد.</div>'}`;
- if(pl){const T=PT[pl.t];return`<h2>${T.ic} ${T.n}</h2>${pl.bt>S.day?progH('🏗 در حال ساخت',pl.bs||S.day,pl.bt):''}<p>${T.desc}</p>${(pl.t=='farm'||T.crop)?`<div>محصول: ${G[T.crop||farmGood(c)][0]}، قرارداد: <button class="o" onclick="toggleMode('${c}',${i})">${pl.mode=='share'?'سهم‌بری (پرنوسان)':'اجاره ثابت (۲۰۰ دریک)'}</button></div>`:''}${T.in?`<div class="m">ورودی از انبار همین شهر: ${Object.keys(T.in).map(g=>T.in[g]+' '+G[g][0]).join('، ')} (موجود: ${Object.keys(T.in).map(g=>f(P.wh[g]?P.wh[g].q:0)).join('، ')})</div>`:''}${upHTML(c,i,pl)}<button class="sell" style="width:100%;margin-top:8px" onclick="if(confirm('فروش ${T.n} به ${f(T.cost*.5)} دریک؟'))sellPlot('${c}',${i})">فروش ملک (${f(T.cost*.5)})</button>`}
+ if(pl){const T=PT[pl.t];return`<h2>${T.ic} ${T.n}</h2>${pl.bt>S.day?progH('🏗 در حال ساخت',pl.bs||S.day,pl.bt,`adHaste('bt','${c}',${i})`):''}<p>${T.desc}</p>${(pl.t=='farm'||T.crop)?`<div>محصول: ${G[T.crop||farmGood(c)][0]}، قرارداد: <button class="o" onclick="toggleMode('${c}',${i})">${pl.mode=='share'?'سهم‌بری (پرنوسان)':'اجاره ثابت (۲۰۰ دریک)'}</button></div>`:''}${T.in?`<div class="m">ورودی از انبار همین شهر: ${Object.keys(T.in).map(g=>T.in[g]+' '+G[g][0]).join('، ')} (موجود: ${Object.keys(T.in).map(g=>f(P.wh[g]?P.wh[g].q:0)).join('، ')})</div>`:''}${upHTML(c,i,pl)}<button class="sell" style="width:100%;margin-top:8px" onclick="if(confirm('فروش ${T.n} به ${f(T.cost*.5)} دریک؟'))sellPlot('${c}',${i})">فروش ملک (${f(T.cost*.5)})</button>`}
  const opts=Object.keys(PT).filter(t=>canBuild(c,t));
  return`<h2>زمین خالی ${f(i+1)} در ${C[c].n}</h2><p class="m">چه بسازیم؟ صندوق شما: <b>${f(S.gold)}</b></p>`+opts.map(t=>{const pc=plotCost(c,t),T=PT[t],ar={grainfarm:'grain',datefarm:'date',herd:'herd',loom:'brocade',winery:'wine',smith:'metal',dye:'purple',mine:'lapis',cedar:'cedar',saffron:'saffron',nuts:'nuts',glass:'glass',silk:'silk',store:'farm',weave:'cloth'}[t]||'farm';return`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="${artUrl(ar)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${T.n}</b><div class="m">هزینه‌ی ساخت ${f(pc)} دریک${T.wage?'، دستمزد روزی '+f(T.wage):'، بدون دستمزد'}، زمان ساخت ${durS(BUILD_D)}</div></div></div><div class="m" style="margin:4px 0">${T.desc}</div><button style="width:100%" onclick="buildPlot('${c}',${i},'${t}')" ${S.gold<pc?'disabled':''}>${S.gold<pc?'پول کافی نیست، ':''}ساخت (${f(pc)})</button></div>`}).join('')}
 function render(){if(OFF)return;
@@ -1074,7 +1112,8 @@ const EVIMG={feast:'feast',alms:'alms',portloan:'portloan',portwood:'portwood',w
 const EVI={tender:'📜',rent:'🐪',council:'🤝',feast:'🎉',alms:'🕌',portloan:'⚓',portwood:'🪵',warbuy:'⚔️',warloan:'👑'};
 const BT={temple:'معبد',boss:'دیوان / کاخ',yard:'کاروانسرا',biz:'بنگاه بزرگ شهر',house:'خانه و انبار'};
 const CAPS=[50,75,105,140],SPD=[1.3,1.65,2,2.4],UPC=[600,1200,2400],LVN=['کاروان شتر','شتر بارکش بزرگ','کاروان ارابه‌ای','کاروان شاهی'];
-const carLv=c=>c.lv||0,carCap=c=>CAPS[carLv(c)],carSpd=c=>SPD[carLv(c)];
+const SCAP=[120,200,320],SSPD=[2,2.3,2.6],SUPC=[3000,6000],SLVN=['کشتی بادبانی','کشتی بارکش','کشتی بزرگ فنیقی'],SHIP_COST=2500,SHIP_DAY=4;
+const carLv=c=>c.lv||0,carCap=c=>isShip(c)?SCAP[Math.min(2,carLv(c))]:CAPS[carLv(c)],carSpd=c=>isShip(c)?SSPD[Math.min(2,carLv(c))]:SPD[carLv(c)],lvName=c=>isShip(c)?SLVN[Math.min(2,carLv(c))]:LVN[carLv(c)];
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 /* ===== قدرت‌های سیاسی شهرها: هرکدام سهمی از فروش می‌گیرد؛ با خراج بزرگ می‌شود موقتاً (یا برای معبد بابل همیشه) معاف شد ===== */
 const POW={
@@ -1096,9 +1135,10 @@ function powHTML(c){const B=POW[c];if(!B)return'';let h='<h2 style="margin-top:8
 const discOf=c=>(S.perk&&S.perk[c]&&S.perk[c].disc>S.day)?.75:1;
 const houseCost=c=>Math.round(2000*(HK[c]||1)*discOf(c));
 function upWait(c){return Math.max(0,20-(S.day-(c.up||0)))}
-function upgradeCar(id){const c=S.cars.find(x=>x.id==id);if(!c||!c.at||carLv(c)>=3||upWait(c)>0)return;const p=UPC[carLv(c)];if(S.gold<p)return;
+function upgradeCar(id){const c=S.cars.find(x=>x.id==id);if(!c||!c.at||upWait(c)>0)return;if(isShip(c)?(carLv(c)>=2||c.at!='sur'):carLv(c)>=3)return;const p=(isShip(c)?SUPC:UPC)[carLv(c)];if(S.gold<p)return;
  S.gold-=p;S.led.invest+=p;c.lv=carLv(c)+1;c.up=S.day;log(c.name+' ارتقا یافت: ظرفیت '+f(carCap(c))+' بار و سرعت '+f1(carSpd(c))+' برابر.');render()}
 function upgradeHTML(c){const L=carLv(c);
+ if(isShip(c)){let h=`<div class="m" style="margin:4px 0">${SLVN[Math.min(2,L)]} ${'★'.repeat(L+1)+'☆'.repeat(2-L)}، ظرفیت ${f(carCap(c))} بار، سرعت ${f1(carSpd(c))}×</div>`;if(L>=2)return h+'<div class="m dn">کشتی به بالاترین سطح رسیده است.</div>';if(c.at!='sur')return h+'<div class="m">ارتقای کشتی فقط در کشتی‌سازی صور ممکن است.</div>';const w=upWait(c),p=SUPC[L];if(w>0)return h+`<div class="m">ارتقا بعدی (${f(p)} دریک): ${f(w)} روز دیگر ممکن می‌شود.</div>`;return h+`<button onclick="upgradeCar(${c.id})" ${S.gold<p?'disabled':''}>⬆ ارتقا به «${SLVN[L+1]}»: ظرفیت ${f(SCAP[L+1])} (${f(p)} دریک)</button>`}
  let h=`<div class="m" style="margin:4px 0">${LVN[L]} ${'★'.repeat(L+1)+'☆'.repeat(3-L)}، ظرفیت ${f(carCap(c))} بار، سرعت ${f1(carSpd(c))}×</div>`;
  if(L>=3)return h+'<div class="m dn">کاروان به بالاترین سطح رسیده است.</div>';
  const w=upWait(c),p=UPC[L];
@@ -1125,6 +1165,7 @@ function agAdd(id){const a=agOf(id);if(!a||a.stops.length>AG_STOPS)return;const 
 function agDel(id,i){const a=agOf(id);if(!a||i<1)return;a.stops.splice(i,1);if(a.i>=a.stops.length)a.i=0;render()}
 function agBudget(id,v){const a=agOf(id);if(!a)return;a.budget=Math.max(0,parseInt(String(v).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/\D/g,''))||0);render()}
 function agStart(id){const a=agOf(id),car=agCar(a);if(!a)return;
+ if(isShip(car)&&a.stops.some(x=>!PORTS.includes(x.c)))return pop('⛵ همه‌ی شهرهای مسیر کشتی باید بندر باشند: صور، ایسوس، آتن، کارتاژ یا پانتیکاپایون.');
  if(!car)return pop('اول یک کاروان به '+a.name+' بسپارید.');if(a.stops.length<2)return pop('دست‌کم یک شهر مقصد برای '+a.name+' بگذارید.');
  if(!car.at)return pop('صبر کنید کاروان به شهر برسد.');const i=a.stops.findIndex(x=>x.c==car.at);
  if(i<0)return pop('کاروان باید در یکی از شهرهای مسیر باشد؛ آن را به '+C[S.home].n+' برگردانید.');
@@ -1144,13 +1185,14 @@ function agentAct(a,car){const st=a.stops[a.i];if(!st||car.at!=st.c)return;const
  if(b&&room<=0)msg.push('کاروان پر است');
  else if(b&&st.bsrc=='wh'){const W=whOf(c),n=W&&W[b]?Math.min(W[b].q,room):0;if(n>0){const cc=W[b].c;rem(W,b,n);add(car.cargo,b,n,cc);msg.push('بارگیری '+f(n)+' '+G[b][0]+' از انبار')}else msg.push('در انبار '+G[b][0]+' نبود')}
  else if(b){const cap=a.budget>0?a.budget:Infinity;let n=0,cost=0,why='';while(n<room){if(S.st[c][b]<1){why='بازار '+C[c].n+' '+G[b][0]+' ندارد';break}const p=bp(c,b);if(cost+p>cap){why='سقف خرید این شهر ('+f(a.budget)+') پر شد';break}if(!canPay(c,p)){why=FOR(c)?'نقره‌ی کافی ندارید':'صندوق شما پول کافی ندارد';break}payM(c,p);S.st[c][b]-=1;cost+=p;n++}
+  if(!n&&(why=='صندوق شما پول کافی ندارد'||why=='نقره‌ی کافی ندارید')&&load(car.cargo)==0){a.on=false;msg.push('دست نگه داشت تا پول برسد');pop('⚠ '+a.name+' دست نگه داشت: '+(FOR(c)?'نقره‌ی کافی برای خرید نیست':'پول کافی برای خرید نیست'),6000)}
   if(n){add(car.cargo,b,n,cost/n);S.led.buy+=cost;a.spent+=cost;a.rs=(a.rs||0)+cost;a.st.buy+=cost;a.st.nt=(a.st.nt||0)+1;trade('buy',c,b,n,cost,0,0);msg.push('خرید '+f(n)+' '+G[b][0]+' ('+f(cost)+' دریک)'+(n<room&&why?' (بیشتر نشد: '+why+')':''))}else msg.push(G[b][0]+' نخرید: '+(why||'جا نبود'))}
  see(c);agLog(a,C[c].n+': '+(msg.join('، ')||'کاری نبود'));
  a.i=(a.i+1)%a.stops.length;agentGo(a,car)}
 function agentGo(a,car){if(!a.on||!car.at)return;const to=a.stops[a.i].c;
  if(to==car.at){a.on=false;agLog(a,'دو شهر پشت‌سرهم مسیر یکی است؛ مسیر را درست کنید.');return}
  if(car.rent>S.day){car.agWait=1;return}car.agWait=0;depart(car,to)}
-function agentsTick(){(S.agents||[]).forEach(a=>{S.gold-=AG_WAGE;S.led.wage+=AG_WAGE;const car=agCar(a);if(a.on&&car&&car.at&&car.agWait)agentGo(a,car)})}
+function agentsTick(){(S.agents||[]).forEach(a=>{if(a.on){S.gold-=AG_WAGE;S.led.wage+=AG_WAGE}const car=agCar(a);if(a.on&&car&&car.at&&car.agWait)agentGo(a,car)})}
 const agPct=a=>{const H=(a.hist||[]).filter(x=>x.s>0);return H.length?H.reduce((t,x)=>t+x.p/x.s,0)/H.length*100:null};
 function agStats(a){const pc=agPct(a),last=(a.hist||[])[0];
  return`<div class="tiles"><div><span class="m">دورهای کامل</span><b>${f(a.st.rounds)}</b></div><div><span class="m">تعداد معامله</span><b>${f(a.st.nt||0)}</b></div><div><span class="m">سود کل فروش‌ها</span><b class="${a.st.profit>=0?'dn':'up'}">${a.st.profit>=0?'+':'−'}${f(Math.abs(a.st.profit))}</b></div><div><span class="m">میانگین سود هر سفر</span><b class="${(pc||0)>=0?'dn':'up'}">${pc==null?'—':f1(pc)+'٪'}</b></div></div>${last?`<div class="m">سفر آخر: خرید ${f(last.s)} دریک، سود ${last.p>=0?'+':'−'}${f(Math.abs(last.p))}${last.s>0?' ('+f1(last.p/last.s*100)+'٪)':''}</div>`:''}`}
@@ -1248,11 +1290,14 @@ function csTake(k,g,need){const s=S.cs[k],W=S.props[k].wh;s.use[g]+=need;let ok=
 function csTick(){Object.keys(S.cs||{}).forEach(k=>{const s=S.cs[k],W=S.props[k].wh;if(!CS_PR[s.pr])s.pr=1;['cloth','grain','wine'].forEach(g=>{s.use[g]=+s.use[g]||0});const have=g=>Math.max(0,(W[g]?W[g].q:0)-s.use[g]);
  let t=Math.round(csTravelers(k)*(.8+Math.random()*.4));s.dc=0;
  const bed=Math.floor(have('cloth')/CS_USE.cloth+1e-6);if(t>bed)t=Math.max(0,bed);
+ /* بی‌کرباس: سه روز دستمزد می‌رود، بعد کاروانسرا تعطیل می‌شود و کارکنان تا رسیدن کرباس بی‌مزد مرخص‌اند */
+ if(bed<1){s.dry=(s.dry||0)+1;if(s.dry==4){log('🏨 '+C[k].n+' بی‌کرباس تعطیل شد؛ تا کرباس نرسد دستمزدی پرداخت نمی‌شود.');pop('⚠ '+C[k].n+' بی‌کرباس تعطیل شد',6000)}}else if(s.dry){if(s.dry>3)log('🏨 '+C[k].n+' دوباره باز شد.');s.dry=0}
+ const wage=s.dry>3?0:CS_WAGE;
  let inc=0,meals=0,wines=0;if(t>0){csTake(k,'cloth',t*CS_USE.cloth);meals=Math.min(t,Math.floor(have('grain')/CS_USE.grain+1e-6));if(meals)csTake(k,'grain',meals*CS_USE.grain);
   wines=Math.min(t,Math.floor(have('wine')/CS_USE.wine+1e-6));if(wines)csTake(k,'wine',wines*CS_USE.wine);
   const km=1+.2*s.up.k;inc=Math.round(t*CS_PR[s.pr].l+meals*4.5*km+wines*6*km)}
- S.gold+=inc-CS_WAGE;S.led.inc=(S.led.inc||0)+inc;S.led.wage+=CS_WAGE;s.tot.inc+=inc;s.tot.exp+=CS_WAGE;
- s.last={d:S.day,t,meals,wines,lodge:t*CS_PR[s.pr].l,food:inc-t*CS_PR[s.pr].l,inc};s.last.cost=Math.round(s.dc);s.hist.unshift(Math.round(inc-CS_WAGE-s.dc));if(s.hist.length>30)s.hist.pop();
+ S.gold+=inc-wage;S.led.inc=(S.led.inc||0)+inc;S.led.wage+=wage;s.tot.inc+=inc;s.tot.exp+=wage;
+ s.last={d:S.day,t,meals,wines,lodge:t*CS_PR[s.pr].l,food:inc-t*CS_PR[s.pr].l,inc};s.last.cost=Math.round(s.dc);s.last.wage=wage;s.hist.unshift(Math.round(inc-wage-s.dc));if(s.hist.length>30)s.hist.pop();
  /* هشدار: کم شدن ذخیره (کمتر از ۵ روز) یا تمام شدن رخت‌خواب */
  const per=csTravelers(k);[['cloth','کرباس (رخت‌خواب)'],['grain','غلات'],['wine','شراب']].forEach(([g,n])=>{const days=(W[g]?W[g].q:0)/Math.max(.01,per*CS_USE[g]);
   const empty=g=='cloth'&&t==0;if(empty&&!s.warn.empty||days<5&&!s.warn[g]){s.warn[g]=1;if(empty)s.warn.empty=1;log('🏨 '+C[k].n+': '+(empty?'کرباس تمام شد؛ مسافری نمی‌ماند و فقط دستمزدها می‌رود!':n+' کمتر از ۵ روز دیگر تمام می‌شود.'));pop('🏨 '+C[k].n+': '+(empty?'رخت‌خواب تمام شد؛ مسافری نمی‌آید!':n+' رو به پایان است؛ انبار را پر کنید'),6000)}
@@ -1262,18 +1307,18 @@ const CS_HS=[['r','🛏 اتاق‌ها',3,20,39,28],['k','🍞 مطبخ و شر
 function csJump(id){const e=document.getElementById('cs-'+id);if(!e)return;e.scrollIntoView({behavior:'smooth',block:'center'});e.classList.remove('flash');void e.offsetWidth;e.classList.add('flash')}
 function csHTML(k){const I=CSI[k],own=csOwn(k),here=carAt(k),head=own&&k=='khorasan'?`<div class="scn"><img src="assets/ui/scenes/courtyard${S.cs[k].up.r+S.cs[k].up.k>=3?'-2':''}.webp" alt="" onerror="this.onerror=null;this.src='assets/ui/scenes/courtyard.webp'">${CS_HS.map(([id,n,x,y,w,hh])=>`<div class="hs" style="left:${x}%;top:${y}%;width:${w}%;height:${hh}%" onclick="csJump('${id}')"><span>${n}</span></div>`).join('')}</div>`:optImg('assets/ui/cs/'+k+'.webp','csh')+(own?`<div class="bzb" style="grid-template-columns:repeat(3,1fr);margin-bottom:6px">${CS_HS.map(([id,n])=>`<button class="o" onclick="csJump('${id}')">${n}</button>`).join('')}</div>`:'');
  let h=head+`<div class="m">${C[k].note}</div>`;
- if(!own)return h+`<h2>خرید کاروانسرا</h2><div class="m">با خرید این کاروانسرا هر روز مسافران و کاروان‌های دیگر این‌جا می‌مانند و به شما کرایه‌ی اقامت می‌دهند. اگر غلات و شراب در انبارش باشد، غذا و شراب هم می‌فروشید. رخت‌خواب مسافران از <b>کرباس</b> است و هر شب کمی از آن مصرف می‌شود؛ اگر کرباس تمام شود مسافری نمی‌آید ولی دستمزد کارکنان (روزی ${f(CS_WAGE)} دریک) باید پرداخت شود. کاروان‌های خود شما هم در کاروانسرای خودتان بی‌کرایه می‌مانند (در بقیه هر توقف ${f(CS_FEE)} دریک).</div>
+ if(!own)return h+`<h2>خرید کاروانسرا</h2><div class="m">با خرید این کاروانسرا هر روز مسافران و کاروان‌های دیگر این‌جا می‌مانند و به شما کرایه‌ی اقامت می‌دهند. اگر غلات و شراب در انبارش باشد، غذا و شراب هم می‌فروشید. رخت‌خواب مسافران از <b>کرباس</b> است و هر شب کمی از آن مصرف می‌شود؛ اگر کرباس تمام شود مسافری نمی‌آید ولی دستمزد کارکنان (روزی ${f(CS_WAGE)} دریک) باید پرداخت شود؛ بعد از سه روز بی‌کرباس، کاروانسرا تعطیل می‌شود و تا رسیدن کرباس دستمزدی نمی‌رود. کاروان‌های خود شما هم در کاروانسرای خودتان بی‌کرایه می‌مانند (در بقیه هر توقف ${f(CS_FEE)} دریک).</div>
  <div class="tiles"><div><span class="m">قیمت</span><b>${f(I.price)} دریک</b></div><div><span class="m">مسافر روزانه (حدود)</span><b>${f(I.base)}</b></div></div>
  <button style="width:100%" onclick="csBuy('${k}')" ${S.gold<I.price||!here.length?'disabled':''}>خرید کاروانسرا (${f(I.price)})</button>${here.length?'':'<div class="m">برای خرید باید کاروانتان این‌جا باشد.</div>'}`;
  const s=S.cs[k],W=S.props[k].wh,L=s.last,per=csTravelers(k),open=(W.cloth?W.cloth.q:0)-s.use.cloth>=CS_USE.cloth-1e-6,p30=s.hist.reduce((a,b)=>a+b,0);
- h+=`<div class="tiles"><div><span class="m">وضعیت</span><b class="${open?'dn':'up'}">${open?'باز و پذیرای مسافر':'بی‌رخت‌خواب، مسافری نمی‌ماند'}</b></div><div><span class="m">مسافران دیروز</span><b>${f(L?L.t:0)}</b></div><div><span class="m">درآمد دیروز</span><b>${f(L?L.inc:0)} دریک</b></div><div><span class="m">سود ${f(s.hist.length)} روز اخیر</span><b class="${p30>=0?'dn':'up'}">${p30>=0?'+':'−'}${f(Math.abs(p30))}</b></div></div>`;
- if(L)h+=`<div class="m">دیروز: کرایه‌ی اقامت ${f(L.lodge)}، غذا و شراب ${f(L.food)} (${f(L.meals)} وعده غذا، ${f(L.wines)} پیمانه شراب)، دستمزد −${f(CS_WAGE)}، کالای مصرف‌شده −${f(L.cost||0)}</div>`;
+ h+=`<div class="tiles"><div><span class="m">وضعیت</span><b class="${open?'dn':'up'}">${open?'باز و پذیرای مسافر':s.dry>3?'تعطیل تا رسیدن کرباس (بدون دستمزد)':'بی‌رخت‌خواب، مسافری نمی‌ماند'}</b></div><div><span class="m">مسافران دیروز</span><b>${f(L?L.t:0)}</b></div><div><span class="m">درآمد دیروز</span><b>${f(L?L.inc:0)} دریک</b></div><div><span class="m">سود ${f(s.hist.length)} روز اخیر</span><b class="${p30>=0?'dn':'up'}">${p30>=0?'+':'−'}${f(Math.abs(p30))}</b></div></div>`;
+ if(L)h+=`<div class="m">دیروز: کرایه‌ی اقامت ${f(L.lodge)}، غذا و شراب ${f(L.food)} (${f(L.meals)} وعده غذا، ${f(L.wines)} پیمانه شراب)، دستمزد −${f(L.wage!=null?L.wage:CS_WAGE)}، کالای مصرف‌شده −${f(L.cost||0)}</div>`;
  h+='<h2 id="cs-wh">انبار کاروانسرا</h2><div class="m">'+f(load(W))+' از '+f(whCap(k))+' بار. کالا را با کاروان بیاورید و این‌جا تحویل دهید (نماینده هم می‌تواند با «فروش ← به انبار من» تحویل دهد).</div>';
  h+=[['cloth','کرباس (رخت‌خواب)','هر شب برای هر مسافر؛ بدون آن مسافر نمی‌آید'],['grain','غلات','غذای مسافران: هر وعده ۴٫۵ دریک درآمد'],['wine','شراب','شراب‌خانه: هر پیمانه ۶ دریک درآمد']].map(([g,n,d])=>{const q=W[g]?W[g].q:0,use=per*CS_USE[g],days=q/Math.max(.01,use);
   return`<div class="bzr">${gart(g)}<div class="bzt"><b>${n}: ${f(q)}</b><div class="m">${d}؛ مصرف روزانه حدود ${f1(use)}، ${q?'کافی برای '+f(days)+' روز':'تمام شده'}</div><div class="pbar"><i style="width:${Math.min(100,days/30*100)}%;${days<5?'background:var(--bad)':''}"></i></div></div></div>`}).join('');
  here.forEach(car=>{const gs=['cloth','grain','wine'].filter(g=>car.cargo[g]);if(gs.length)h+=`<div class="bzb">${gs.map(g=>`<button onclick="csUnload('${k}',${car.id},'${g}')">تحویل ${G[g][0]} از ${car.name} (${f(car.cargo[g].q)})</button>`).join('')}</div>`});
  h+='<h2>قیمت اقامت</h2><div class="bzb" style="grid-template-columns:repeat(3,1fr)">'+CS_PR.map((p,i)=>`<button class="${s.pr==i?'':'o'}" onclick="csSetPr('${k}',${i})">${p.n}<small>${f(p.l)} دریک، ${p.t>1?'مسافر بیشتر':p.t<1?'مسافر کمتر':'عادی'}</small></button>`).join('')+'</div>';
- h+='<h2>ارتقا</h2>'+(s.ug?progH('🏨 در حال ساخت: '+CS_UP[s.ug.u].n,s.ug.s||S.day,s.ug.d):'')+Object.keys(CS_UP).map(u=>{const U=CS_UP[u],lv=s.up[u];return`<div class="bzr" id="cs-${u}">${optImg('assets/ui/cs/up-'+u+'.webp','ga')}<div class="bzt"><b>${U.n}: مرحله‌ی ${f(lv)} از ۳</b><div class="m">${U.d}</div></div>${lv<3?`<button onclick="csUp('${k}','${u}')" ${S.gold<U.c[lv]||s.ug?'disabled':''}>${f(U.c[lv])}<small>${durS(CSUP_D[lv])}</small></button>`:'<span class="dn">کامل</span>'}</div>`}).join('');
+ h+='<h2>ارتقا</h2>'+(s.ug?progH('🏨 در حال ساخت: '+CS_UP[s.ug.u].n,s.ug.s||S.day,s.ug.d,`adHaste('cs','${k}')`):'')+Object.keys(CS_UP).map(u=>{const U=CS_UP[u],lv=s.up[u];return`<div class="bzr" id="cs-${u}">${optImg('assets/ui/cs/up-'+u+'.webp','ga')}<div class="bzt"><b>${U.n}: مرحله‌ی ${f(lv)} از ۳</b><div class="m">${U.d}</div></div>${lv<3?`<button onclick="csUp('${k}','${u}')" ${S.gold<U.c[lv]||s.ug?'disabled':''}>${f(U.c[lv])}<small>${durS(CSUP_D[lv])}</small></button>`:'<span class="dn">کامل</span>'}</div>`}).join('');
  h+=`<div class="m" style="margin-top:8px">از ابتدا: درآمد ${f(s.tot.inc)}، دستمزد ${f(s.tot.exp)} دریک.</div><button class="sell" onclick="if(confirm('${C[k].n} به ${f(Math.round(I.price*.6))} دریک فروخته شود؟ کالاهای انبارش هم از دست می‌رود.'))csSell('${k}')">فروش کاروانسرا (${f(Math.round(I.price*.6))})</button>`;
  return h}
 /* --- مراسم و درخواست‌های شهرها --- */
@@ -1424,7 +1469,7 @@ function dashOv(){const nw=netWorth(),whV=Math.round(Object.values(S.props).redu
  if(Object.keys(S.cs||{}).length)h+=`<h2>کاروانسراهای من</h2>`+Object.keys(S.cs).map(k=>{const s=S.cs[k],W=S.props[k].wh,p=s.hist.reduce((a,b)=>a+b,0),cl=(W.cloth?W.cloth.q:0);return`<div class="ovc"><div class="ovh"><img class="ga" src="${cicon(k)}" alt=""><div style="flex:1"><b>${C[k].n}</b> <span class="${cl?'dn':'up'}">${cl?'باز':'بی‌رخت‌خواب'}</span><div class="m">مسافر دیروز ${f(s.last?s.last.t:0)}، سود ${f(s.hist.length)} روز ${p>=0?'+':'−'}${f(Math.abs(p))}</div></div><button class="o" onclick="S.ck='${k}';tab('cs')">مدیریت</button></div>${chips(W)}</div>`}).join('');
  // caravans
  h+=`<h2>کاروان‌ها</h2>`+S.cars.map(c=>{const a=c.agent&&agOf(c.agent);
-  return`<div class="ovc"><div class="ovh"><img class="ga" src="assets/ui/v6/${c.at=='sur'?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b>${a?' <span class="tg">'+a.name+'</span>':''}<div class="m">${carWhere(c)}، بار ${f(load(c.cargo))} از ${f(carCap(c))}</div></div><button class="o" onclick="findCar(${c.id})">📍</button></div>${chips(c.cargo)}</div>`}).join('');
+  return`<div class="ovc"><div class="ovh"><img class="ga" src="assets/ui/v6/${isShip(c)?'ship':'caravan'}.webp" alt=""><div style="flex:1"><b>${c.name}</b>${a?' <span class="tg">'+a.name+'</span>':''}<div class="m">${carWhere(c)}، بار ${f(load(c.cargo))} از ${f(carCap(c))}</div></div><button class="o" onclick="findCar(${c.id})">📍</button></div>${chips(c.cargo)}</div>`}).join('');
  // agents
  if((S.agents||[]).length)h+=`<h2>نمایندگان</h2>`+S.agents.map(a=>{const car=agCar(a),pc=agPct(a);
   return`<div class="ovc"><div class="ovh"><img class="ga" src="assets/ui/people/agent.webp" alt=""><div style="flex:1"><b>${a.name}</b> <span class="m">${a.on?'در کار':'متوقف'}</span><div class="m">${car?carWhere(car):'کاروانی ندارد'}</div><div class="m">مسیر: ${a.stops.map(x=>C[x.c].n).join(' ← ')}</div></div><button class="o" onclick="tab('ag')">مدیریت</button></div>
@@ -1454,6 +1499,7 @@ function helpHTML(){const T=[
  ['وام، سپرده و هرّانو','priest','در آتشکده یا معبد هر شهر وام ۶۰ روزه با ۵٪ سود بگیرید یا پول سپرده بگذارید. قرارداد هرّانو با خاندان بازرگان سرمایه می‌دهد و ۴۰٪ سودش را می‌گیرد. پرداخت به‌موقع اعتبار را بالا می‌برد و تأخیر جریمه و ستاره‌ی کمتر دارد.'],
  ['طلا، نقره و تجارت خارجی','gold','در اداره‌ی دولتی هر شهر (دیوان، خزانه‌ی معبد یا شورا) صرافی هست: دریک بدهید و طلا یا نقره بگیرید. قیمت هر روز نوسان دارد؛ نمودار ۹۰ روزه را ببینید، ارزان بخرید و گران بفروشید. معامله با شهرهای بیگانه فقط با نقره است و مجوز صادرات و واردات می‌خواهد: ۵ مثقال طلا نزد دیوان سپرده بگذارید. شاه هر نوروز یک سکه‌ی طلا هدیه می‌دهد.'],
  ['سرزمین‌های بیگانه','pearl','هر سرزمین بیگانه کالاهای خاص خودش را دارد که در شاهنشاهی پیدا نمی‌شود: آتن روغن زیتون و سفال منقوش، گرها کندر و مروارید (با رتبه‌ی «تاجر بین‌شهری»)؛ کارتاژ قلع و عاج، پانتیکاپایون خز و کهربا، پاتالی‌پوترا ادویه و پارچه‌ی پنبه‌ای (با رتبه‌ی «تاجر بین‌المللی»). این کالاها در شاهنشاهی کمیاب‌اند و گران فروخته می‌شوند؛ ببینید کدام شهر «پرتقاضا»ی آن‌هاست. خطرها: جنگ با یونانیان گاهی بازار آتن را می‌بندد؛ کارتاژ فقط از راه دریا و بندر صور می‌رسد و دزد دریایی دارد؛ دریای سیاه در دی و بهمن یخ می‌زند؛ گرمای تابستان راه گرها و باران‌های موسمی تیر تا شهریور راه هند را کند می‌کند.'],
+ ['کشتی‌ها و راه دریایی','ship','در بندر صور (اگر آن‌جا خانه دارید) می‌توانید کشتی بخرید. کشتی بار بیشتری از کاروان می‌برد و تندتر است، ولی فقط میان بندرها از راه دریا می‌رود: صور، ایسوس، آتن، کارتاژ و پانتیکاپایون. هزینه‌ی خدمه در سفر روزی ۴ دریک است؛ دزدان دریایی گاهی بار می‌برند و در دی تا اسفند توفان‌های دریا کشتی را عقب می‌اندازند. کشتی را فقط کشتی‌سازان صور ارتقا می‌دهند و می‌توانید آن را به نماینده‌ای بسپارید که مسیرش همه بندر باشد.'],
  ['ساخت، ارتقا و بازی در نبود شما','farm','هر روز بازی در سرعت عادی ۱۲ ثانیه طول می‌کشد. ساختن مزرعه یا کارگاه ۸ روز و هر ارتقا بسته به مرحله ۱۵، ۴۰ یا ۸۰ روز طول می‌کشد؛ در این مدت ساختمان کار قبلی‌اش را می‌کند. وقتی از بازی بیرون می‌روید، بازی آهسته‌تر و تا ۱۲ ساعت ادامه دارد (هر روز بازی دو دقیقه، یعنی ۱۲ ساعت برابر یک سال): کاروان‌ها به مقصد می‌رسند، نماینده‌ها تجارت می‌کنند و ساخت‌ها تمام می‌شوند، و برای هر رویداد مهم اعلان می‌آید. بعد از ۱۲ ساعت بازی می‌ایستد تا برگردید. اگر پیش از رفتن زمان را متوقف کنید، در نبودتان هم چیزی نمی‌گذرد.'],
  ['زمان و رویدادها','festival-scene','بالای صفحه زمان را متوقف کنید یا تندتر کنید. وقتی بازار یا هر منوی دیگری باز است زمان می‌ایستد (⏸ کنار تاریخ) و با بستن منو دوباره راه می‌افتد؛ این را در «تنظیمات» می‌شود خاموش کرد. هر چند روز رویدادی پیش می‌آید: خبر بازار، بار رهاشده، بازرس راه، جشن‌ها و مناقصه‌ها. رویدادهای هر شهر در «دکان من» ← «ماموریت» و روی همان شهر دیده می‌شوند.']];
  return langRow()+T.map(t=>`<details class="hlp"><summary><img class="ga" style="width:48px;height:48px" src="${artUrl(t[1])}" alt="" onerror="this.style.visibility='hidden'"><b>${t[0]}</b></summary><p>${t[2]}</p></details>`).join('')+(S.home?'<button class="o" onclick="tutRestart()">🎓 دیدن دوباره‌ی آموزش</button> ':'')+(S.nohint?'<button class="o" onclick="S.nohint=0;render()">نمایش دوباره راهنمای کوتاه</button> ':'')+(S.askReset?'<button onclick="reset()">بله، از اول شروع شود</button><button class="o" onclick="S.askReset=0;render()">نه</button>':'<button class="o" onclick="S.askReset=1;render()">⟲ شروع دوباره بازی</button>')}
@@ -1461,12 +1507,12 @@ function updateToast(){const t=document.getElementById('toast');const msg=S.home
  if(!msg||S.sheet||S.choice){setH(t,'');return}setH(t,`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`)}
 
 function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)});if(!S.seen[c]||GN.some(g=>S.seen[c].p[g]==null))see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;S.msPop=null;if(S.tu===undefined)S.tu=0;mxInit();if(S.silver){S.mt.silver+=S.silver*(S.rate||1)/S.mx.s;S.silver=0}S.agents=S.agents||[];S.ms=S.ms||[];(S.cars||[]).forEach(c=>{delete c.auto;delete c.route;delete c.ri});
-  if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();comeBack(1);S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
+  if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.sc=null;comeBack(1);S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
 
 /* ===== بازی در نبود بازیکن: تا ۱۲ ساعت ادامه دارد، بعد می‌ایستد تا برگردد =====
    هنگام رفتن، همان شبیه‌سازی (با بذر تصادفی ثابت) از پیش اجرا می‌شود تا زمان رویدادها برای اعلان معلوم شود؛
    هنگام برگشت، همان شبیه‌سازی به اندازه‌ی زمان واقعی گذشته روی بازی اجرا می‌شود. */
-const IMPEV=/^(🐪|🏗|⬆|🏨|⚠|🎖|🏅|⚔|🌪)/,OFF_MAX=12*3600e3,OFF_MIN=20e3,NID0=900;let OFF=false,OFFD=0,OFFEV=null,AWAY=false,WEBT=[];
+const IMPEV=/^(🐪|⛵|🏗|⬆|🏨|⚠|🎖|🏅|⚔|🌪|🌊)/,OFF_MAX=12*3600e3,OFF_MIN=20e3,NID0=900;let OFF=false,OFFD=0,OFFEV=null,AWAY=false,WEBT=[];
 const rng=a=>()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
 function simRun(days,seed){const R0=Math.random;Math.random=rng(seed);OFF=true;OFFD=0;const n=Math.floor(days/.25);
  try{for(let k=0;k<n;k++){OFFD=(k+1)*.25;S.choice=null;S._fns=null;S.msPop=null;step(.25);
@@ -1477,7 +1523,9 @@ const notifOK=()=>!!SET.notif&&(LNP?true:('Notification' in window&&Notification
 function askNotif(force){try{if(LNP){LNP.checkPermissions().then(p=>{if(p.display!='granted'&&(force||!SET.nAsk)){SET.nAsk=1;saveSet();return LNP.requestPermissions()}}).catch(()=>{})}
  else if(force&&'Notification' in window&&Notification.permission=='default')Notification.requestPermission()}catch(e){}}
 function cancelNotifs(){WEBT.forEach(clearTimeout);WEBT=[];if(LNP)try{LNP.cancel({notifications:Array.from({length:26},(_,i)=>({id:NID0+i}))}).catch(()=>{})}catch(e){}}
-function planNotifs(){if(!notifOK())return;const N=notifPlan();
+function planNotifs(){if(!notifOK())return;const N=S.offOk?notifPlan():[],ttl=T('دریک: راه‌های شاهی');
+ /* یادآور ملایم اگر بازیکن یک یا سه روز برنگشت */
+ N.push({id:NID0+18,title:ttl,body:T('کاروان‌هایتان در '+C[S.home].n+' منتظرند؛ بازارها امروز قیمت‌های تازه دارند.'),at:S.rt+24*3600e3},{id:NID0+19,title:ttl,body:T('سه روز است به بازار سر نزده‌اید؛ ماموریت‌های تازه‌ی شاه و موبدان منتظر شماست.'),at:S.rt+72*3600e3});
  if(LNP){try{LNP.schedule({notifications:N.map(x=>({id:x.id,title:x.title,body:x.body,schedule:{at:new Date(x.at),allowWhileIdle:true},smallIcon:'ic_stat_derik',iconColor:'#b8862b'}))}).catch(()=>{})}catch(e){}}
  else WEBT=N.map(x=>setTimeout(()=>{if(document.hidden)try{new Notification(x.title,{body:x.body,icon:'icon.svg'})}catch(e){}},Math.max(0,x.at-Date.now())))}
 function notifPlan(){const keep=S;let ev=[];
@@ -1488,7 +1536,7 @@ function notifPlan(){const keep=S;let ev=[];
  N.push({id:NID0,title:ttl,body:T('دوازده ساعت گذشت و بازی متوقف شد. برگردید تا کاروان‌ها و نماینده‌هایتان دوباره راه بیفتند.'),at:t0+OFF_MAX});
  return N}
 function goAway(){if(AWAY||!S||!S.home||OFF)return;AWAY=true;S.rt=Date.now();S.offOk=S.speed>0?1:0;S.choice=null;S._fns=null;S.msPop=null;S.away=null;
- S=JSON.parse(JSON.stringify(S));S.seed=(Math.random()*4294967296)>>>0;save();if(S.offOk)planNotifs()}
+ S=JSON.parse(JSON.stringify(S));S.seed=(Math.random()*4294967296)>>>0;save();planNotifs()}
 function comeBack(boot){if(!boot&&!AWAY)return;AWAY=false;cancelNotifs();if(!S||!S.home||!S.rt)return;
  const now=Date.now(),el0=now-S.rt,el=Math.min(OFF_MAX,el0),ok=S.offOk&&S.seed;S.rt=now;S.offOk=0;if(!ok||el<OFF_MIN)return;
  const g0=S.gold,d0=S.day;OFFEV=[];simRun(el/1000/OFF_DAY_SEC,S.seed);const ev=OFFEV;OFFEV=null;S.seed=0;
