@@ -213,6 +213,23 @@ body.shopen #coach{bottom:auto;top:calc(60px + env(safe-area-inset-top))}body:no
 .hs{position:absolute;cursor:pointer;border-radius:8px;outline:2px solid #ffe9b066;outline-offset:-2px;transition:background .15s}.hs:active,.hs:hover{background:#ffe9b030}.hs span{position:absolute;bottom:4px;inset-inline-start:4px;background:#2b2118d9;color:#ffe9b0;font-size:11px;font-weight:700;padding:2px 7px;border-radius:10px;white-space:nowrap}
 .flash{animation:flash 1.2s}@keyframes flash{0%,60%{background:#ffe9b055}100%{background:transparent}}
 body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
+/* ===== صفحه‌ی ورود ===== */
+#home{display:none}#home.on{display:flex;position:fixed;inset:0;z-index:58;align-items:center;justify-content:center;padding:calc(10px + env(safe-area-inset-top)) 10px calc(10px + env(safe-area-inset-bottom));background:linear-gradient(#1a0f0799,#1a0f07d9),url(assets/city-parsa-v2.webp) 50% 12%/cover #2b1c10}
+#home{--card:#fffdf7;--ink:#2b2118;--mute:#7a6a58;--line:#e2d6c0;--acc:#a8501f;--good:#2f7d4f;--bad:#b3362c;color:var(--ink)}
+#home .hp{width:100%;max-width:460px;max-height:100%;display:flex;flex-direction:column;background:var(--paper);border:2px solid var(--bronze);border-radius:16px;box-shadow:0 12px 40px #000a;overflow:hidden}
+#home .hp.main{background:#2b1c10e6;color:#fff6e0;--mute:#dccaa6}
+#home .hh{display:flex;align-items:center;gap:10px;padding:8px 10px;background:var(--walnut);color:#ffe9b0;font-size:17px}#home .hh button{color:#ffe9b0;min-width:44px;min-height:40px;font-size:18px;border:1px solid #ffe9b066;border-image:none;background:none;padding:0}
+#home .hb{overflow-y:auto;padding:14px;-webkit-overflow-scrolling:touch}#home h2{font-size:15px;margin:14px 0 6px}
+.httl{text-align:center;margin:4px 0 14px;color:#ffe2a0}.httl img{width:84px;height:84px;object-fit:contain}.httl h1{font-size:38px;line-height:1.15;margin:4px 0 0}
+.hcard{display:flex;align-items:center;gap:12px;padding:10px;border:1px solid var(--bronze);border-radius:12px;cursor:pointer}.hav{width:60px;height:60px;border-radius:50%;object-fit:cover;flex:none}.hci{flex:1;min-width:0}.hci b{display:block;font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbg{width:48px;height:48px;object-fit:contain}
+.hst{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0;text-align:center}.hst div{background:#ffe9b014;border-radius:10px;padding:8px 4px}.hst span{display:block;font-size:12px;color:var(--mute)}.hst b{font-size:18px;color:#ffe2a0}
+#home .hgo{display:block;width:100%;min-height:54px;margin:12px 0 8px;font-size:18px;font-weight:700}#home .hgr{display:grid;grid-template-columns:1fr 1fr;gap:8px}#home .hgr button{margin:0;min-height:46px;font-size:14px;color:#ffe9b0;border:1px solid #ffe9b066;border-image:none;background:#ffe9b00d}
+#hname{width:100%;font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--bronze);border-radius:8px;background:#fffdf7;color:#2b2118}
+.havs{display:grid;grid-template-columns:repeat(auto-fill,minmax(58px,1fr));gap:6px}#home .havs button{border:2px solid transparent;border-image:none;background:none;border-radius:50%;padding:2px;margin:0;aspect-ratio:1;min-height:0;outline:0}#home .havs button.on{border-color:var(--acc);background:#e8d7b9}.havs img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.hsc{display:flex;gap:12px;align-items:center}.hsc img{width:64px;height:64px;object-fit:contain}.big{font-size:26px}.hix{padding:6px 0;border-top:1px solid var(--rule)}.hix>div:first-child{display:flex;justify-content:space-between;gap:8px}.hix .pbar{margin:4px 0 2px}.hpt{font-size:12px;color:var(--mute)}
+.hchips{display:flex;gap:4px;overflow-x:auto;padding-bottom:6px}#home .hchips button{flex:none;min-height:40px}.hjn{background:#e9dfc6;border-radius:10px;padding:10px;margin:8px 0}.hjn button{width:100%;min-height:42px;margin:8px 0 0}.hmsg{text-align:center;color:var(--mute);padding:18px 6px}.hme{background:#e9dfc6;border-radius:10px;padding:8px 10px;margin:8px 0}
+.hrw{display:flex;align-items:center;gap:9px;padding:7px 4px;border-top:1px solid var(--rule)}.hrw.me{background:#f2d58a88;border-radius:8px}.hrw .n{width:32px;text-align:center;font-weight:700}.hrw .hav{width:38px;height:38px}.hrw b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#sbody,#sact,#home .hb{zoom:var(--ts,1)}#sbody input,#home input{accent-color:#a8501f}
 </style></head><body>
 <div id="hud"></div>
 <div id="vp"><svg id="map" viewBox="0 0 600 380" preserveAspectRatio="xMidYMid meet"></svg><div id="lbls"></div></div>
@@ -220,6 +237,7 @@ body.incity #toast{bottom:calc(56px + env(safe-area-inset-bottom))}
 <div class="fab fr" id="backfab"></div>
 <div class="chips" id="chips"></div><div id="places"></div>
 <div id="toast"></div><div id="coach"></div>
+<div id="home"></div>
 <div id="sheet"><div id="shead"></div><div id="schips"></div><div id="sbody"></div><div id="sact"></div></div><div id="tip" class="off" onclick="tipOff()"></div>
 <div id="ov"></div><div id="pop" role="status" aria-live="polite" onclick="this.classList.remove('show')"></div><div id="adov"></div>
 <script>var LANG=(function(){try{var l=localStorage.getItem('derik-lang');if(l)return l}catch(e){}var tz='';try{tz=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}return /Tehran/.test(tz)||/^fa/i.test(navigator.language||'')?'fa':'en'})();if(LANG=='en'){document.documentElement.lang='en';document.documentElement.dir='ltr';document.write('<script src="lang-en.js"><\/script>')}</script>
@@ -332,7 +350,7 @@ let _re=null;
 function T(s){if(LANG!='en'||typeof s!='string'||!/[\u0600-\u06FF]/.test(s))return s;
  if(!_re){const ks=Object.keys(window.EN||{}).sort((a,b)=>b.length-a.length).map(k=>{const e=k.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');return k.length<=4?'(?<![\\u0621-\\u06D3])'+e+'(?![\\u0621-\\u06D3])':e});_re=new RegExp(ks.join('|'),'g')}
  return s.replace(/\u064B/g,'').replace(_re,m=>window.EN[m]).replace(/[\u06F0-\u06F9]/g,c=>c.charCodeAt(0)-1776).replace(/[\u0660-\u0669]/g,c=>c.charCodeAt(0)-1632).replace(/\u066C/g,',').replace(/\u066B/g,'.').replace(/\u066A/g,'%').replace(/[«»]/g,'"').replace(/\u060C/g,',').replace(/\u061F/g,'?').replace(/\u061B/g,';')}
-if(LANG=='en'){const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:d.get,set(v){d.set.call(this,T(v))}});const d2=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,get:d2.get,set(v){d2.set.call(this,T(v))}});document.title=T(document.title)}
+if(LANG=='en'){const cf=window.confirm;window.confirm=t=>cf.call(window,T(t));const d=Object.getOwnPropertyDescriptor(Element.prototype,'innerHTML');Object.defineProperty(Element.prototype,'innerHTML',{configurable:true,get:d.get,set(v){d.set.call(this,T(v))}});const d2=Object.getOwnPropertyDescriptor(Node.prototype,'textContent');Object.defineProperty(Node.prototype,'textContent',{configurable:true,get:d2.get,set(v){d2.set.call(this,T(v))}});document.title=T(document.title)}
 /* کد ذخیره: بازی فشرده (gzip) و به base64 تبدیل می‌شود؛ اگر مرورگر فشرده‌سازی نداشت، بدون فشرده‌سازی */
 let SCODE='';
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)},unb64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0));
@@ -343,7 +361,7 @@ async function loadCode(t){t=(t||'').trim().replace(/\s+/g,'');try{let raw;if(t.
 function setLang(l){try{localStorage.setItem('derik-lang',l)}catch(e){}location.reload()}
 const langRow=()=>`<div class="car" style="display:flex;gap:8px;align-items:center;justify-content:center"><button class="${LANG=='fa'?'':'o'}" onclick="setLang('fa')">فارسی</button><button class="${LANG=='en'?'':'o'}" onclick="setLang('en')">English</button></div>`;
 /* ===== تنظیمات و صدا ===== */
-const SET=(()=>{let o={music:1,mv:.5,sfx:1,sv:.7,low:0,mpause:1,notif:1};try{Object.assign(o,JSON.parse(localStorage.getItem('derik-set')||'{}'))}catch(e){}return o})();
+const SET=(()=>{let o={music:1,mv:.5,sfx:1,sv:.7,low:0,mpause:1,notif:1,ts:1};try{Object.assign(o,JSON.parse(localStorage.getItem('derik-set')||'{}'))}catch(e){}return o})();
 function saveSet(){try{localStorage.setItem('derik-set',JSON.stringify(SET))}catch(e){}}
 const AU={ctx:null,mus:null,
  init(){if(this.ctx||this.mus)return;try{this.ctx=new(window.AudioContext||window.webkitAudioContext)()}catch(e){}
@@ -352,7 +370,7 @@ const AU={ctx:null,mus:null,
  play(n){if(OFF||!SET.sfx||!this.ctx)return;const c=this.ctx;if(c.state=='suspended')c.resume();const t=c.currentTime,v=SET.sv*.22;
   const T=(f,s,d,ty)=>{const o=c.createOscillator(),g=c.createGain();o.type=ty||'sine';o.frequency.value=f;g.gain.setValueAtTime(v,t+s);g.gain.exponentialRampToValueAtTime(.0001,t+s+d);o.connect(g);g.connect(c.destination);o.start(t+s);o.stop(t+s+d+.02)};
   if(n=='click')T(520,0,.05,'triangle');else if(n=='coin'){T(880,0,.08,'square');T(1320,.07,.14,'square')}else if(n=='alert'){T(660,0,.12);T(880,.12,.18)}}};
-function applySet(){document.body.classList.toggle('low',!!SET.low);AU.sync()}
+function applySet(){document.body.classList.toggle('low',!!SET.low);document.body.style.setProperty('--ts',SET.ts||1);AU.sync()}
 function setOpt(k,v,quiet){SET[k]=v;saveSet();if(k=='notif'&&v)askNotif(1);AU.init();applySet();if(!quiet)render()}
 addEventListener('pointerdown',()=>AU.init(),{once:true,capture:true});
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('button'))AU.play('click')},true);
@@ -360,7 +378,7 @@ document.addEventListener('visibilitychange',()=>AU.sync());
 function setHTML(){const row=(t,sub,ctl)=>`<div class="bzr"><div class="bzt"><b>${t}</b><div class="m">${sub}</div></div>${ctl}</div>`,
  sw=k=>`<button class="${SET[k]?'':'o'}" onclick="setOpt('${k}',${SET[k]?0:1})">${SET[k]?'روشن':'خاموش'}</button>`,
  rg=(k,t)=>`<div style="padding:2px 6px 8px"><div class="m">${t}</div><input type="range" min="0" max="1" step=".05" value="${SET[k]}" oninput="setOpt('${k}',+this.value,1)" ${k=='sv'?`onchange="AU.play('coin')"`:''} style="width:100%"></div>`;
- return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>زمان</h2>${row('اعلان‌ها','وقتی بیرون از بازی هستید، رسیدن کاروان، پایان ساخت و ارتقا و رویدادهای مهم را خبر می‌دهد',sw('notif'))}${row('توقف زمان در منوها','وقتی بازار یا هر منوی دیگری باز است روزها نمی‌گذرد تا با خیال راحت معامله کنید',sw('mpause'))}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}<h2>پشتیبان بازی</h2><div class="m">بازی فقط روی همین دستگاه ذخیره می‌شود. با «کد ذخیره» می‌توانید از آن پشتیبان بگیرید یا آن را به گوشی دیگری ببرید.</div><div style="display:flex;gap:8px;margin:6px 0"><button class="o" onclick="saveCode()">گرفتن کد ذخیره</button><button class="o" onclick="S.sc='in';render()">واردکردن کد</button></div>${S.sc=='out'?`<textarea id="scode" readonly style="width:100%;height:90px;direction:ltr;font-size:11px">${SCODE}</textarea><button style="width:100%" onclick="copyCode()">کپی کد</button>`:S.sc=='in'?`<textarea id="scin" placeholder="کد ذخیره را این‌جا بچسبانید" style="width:100%;height:90px;direction:ltr;font-size:11px"></textarea><button style="width:100%" onclick="loadCode(document.getElementById('scin').value)">بازگرداندن بازی از این کد</button>`:''}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button><button class="o" onclick="tab('news')">اخبار</button></div></div>`}
+ return`<div class="bzc"><h2>زبان</h2>${langRow()}<h2>صدا</h2>${row('موسیقی','موسیقی پس‌زمینه‌ی بازی',sw('music'))}${rg('mv','حجم موسیقی')}${row('صدای بازی','صدای کلیک، معامله و پیام‌ها',sw('sfx'))}${rg('sv','حجم صدای بازی')}<h2>زمان</h2>${row('اعلان‌ها','وقتی بیرون از بازی هستید، رسیدن کاروان، پایان ساخت و ارتقا و رویدادهای مهم را خبر می‌دهد',sw('notif'))}${row('توقف زمان در منوها','وقتی بازار یا هر منوی دیگری باز است روزها نمی‌گذرد تا با خیال راحت معامله کنید',sw('mpause'))}<h2>نمایش</h2>${row('حالت کم‌مصرف','انیمیشن‌ها و جلوه‌های تصویری خاموش می‌شود؛ برای گوشی‌های قدیمی',sw('low'))}${row('اندازه‌ی نوشته‌ها','نوشته‌های منوها درشت‌تر می‌شود',[[1,'معمولی'],[1.1,'درشت'],[1.2,'خیلی درشت']].map(([v,n])=>`<button class="${(SET.ts||1)==v?'':'o'}" onclick="setOpt('ts',${v})">${n}</button>`).join(''))}${document.fullscreenEnabled&&!window.Capacitor?row('تمام‌صفحه','نوار مرورگر پنهان می‌شود',`<button class="o" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">تغییر</button>`):''}<h2>پشتیبان بازی</h2><div class="m">بازی فقط روی همین دستگاه ذخیره می‌شود. با «کد ذخیره» می‌توانید از آن پشتیبان بگیرید یا آن را به گوشی دیگری ببرید.</div><div style="display:flex;gap:8px;margin:6px 0"><button class="o" onclick="saveCode()">گرفتن کد ذخیره</button><button class="o" onclick="S.sc='in';render()">واردکردن کد</button></div>${S.sc=='out'?`<textarea id="scode" readonly style="width:100%;height:90px;direction:ltr;font-size:11px">${SCODE}</textarea><button style="width:100%" onclick="copyCode()">کپی کد</button>`:S.sc=='in'?`<textarea id="scin" placeholder="کد ذخیره را این‌جا بچسبانید" style="width:100%;height:90px;direction:ltr;font-size:11px"></textarea><button style="width:100%" onclick="loadCode(document.getElementById('scin').value)">بازگرداندن بازی از این کد</button>`:''}<h2>بیشتر</h2><div style="display:flex;gap:8px"><button class="o" onclick="tab('help')">راهنمای بازی</button>${HM?'':`<button class="o" onclick="tab('news')">اخبار</button><button class="o" onclick="openHome()">🏠 صفحه‌ی ورود</button>`}</div></div>`}
 const NL=LANG=='en'?'en-US':'fa';
 const f=n=>(Math.round(n)||0).toLocaleString(NL);
 const f1=n=>(Math.round(n*10)/10).toLocaleString(NL);
@@ -506,7 +524,7 @@ function tutApply(){const st=S.home&&S.tu&&TUT[S.tu];if(st&&st.done&&st.done()){
  const s2=S.home&&S.tu&&TUT[S.tu];if(s2&&s2.sel)document.querySelectorAll(typeof s2.sel=='function'?s2.sel():s2.sel).forEach(e=>e.classList.add('tut-hl'))}
 function dailyGift(){const k=K(),d=new Date(),t=d.getFullYear()+'-'+d.getMonth()+'-'+d.getDate();if(k.last==t)return;const y=new Date(d-864e5),yt=y.getFullYear()+'-'+y.getMonth()+'-'+y.getDate();k.streak=k.last==yt?k.streak+1:1;k.last=t;
  if(!S.home)return;const dd=Math.min(k.streak,5)*2;k.free=Math.max(k.free||0,S.day)+dd;log('فرمان شاه به مناسبت بازگشت شما: '+f(dd)+' روز بخشودگی عوارض فروش.');setTimeout(()=>pop('👑 '+f(k.streak)+' روز متوالی، '+f(dd)+' روز بخشودگی عوارض'),600)}
-function trade(t,c,g,q,total,tax,profit){AU.play('coin');{const k=K();k.nt=(k.nt||0)+1;if(t=='buy')k.nb=(k.nb||0)+1;else if(c!=S.home)k.far=(k.far||0)+1;if(C[c].f)k.fx=(k.fx||0)+1;else if(t=='sell'&&FG.includes(g))k.fxs=(k.fxs||0)+1}S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?'، معامله‌ی درخشان!':''))}}goalCheck()}
+function trade(t,c,g,q,total,tax,profit){AU.play('coin');{const k=K();k.nt=(k.nt||0)+1;if(t=='buy')k.nb=(k.nb||0)+1;else if(c!=S.home)k.far=(k.far||0)+1;if(C[c].f)k.fx=(k.fx||0)+1;else if(t=='sell'&&FG.includes(g))k.fxs=(k.fxs||0)+1}S.trades.unshift({d:S.day,t,c,g,q,total,tax,profit});if(S.trades.length>300)S.trades.pop();if(t=='sell'){{const k=K();if(k.pn==null)k.pn=k.prof;if(k.ls==null)k.ls=S.trades.filter(x=>x.t=='sell'&&!(x.profit>0)).length-(profit>0?0:1);k.pn+=profit;if(!(profit>0))k.ls++}S.pg[g]=(S.pg[g]||0)+profit;if(profit>0){const k=K();k.sales++;k.prof+=profit;pop('💰 +'+f(Math.round(profit))+' دریک سود'+(total>0&&profit/total>.15?'، معامله‌ی درخشان!':''))}}goalCheck()}
 function buy(g,n){const t=tradeTarget();if(!t)return;const c=S.selCity;
  n=Math.min(n,t.cap-load(t.store),Math.floor(S.st[c][g]));let k=0,cost=0;
  if(FOR(c)&&(!S.lic||closed(c)))return;while(k<n){const p=bp(c,g);if(!canPay(c,p))break;payM(c,p);S.st[c][g]-=1;cost+=p;k++}
@@ -726,7 +744,7 @@ function findCar(id){const c=S.cars.find(x=>x.id==id);if(!c)return;S.selCar=id;S
  document.querySelectorAll('#lbls .lbl.car').forEach(e=>{const l=LBL[+e.dataset.i];if(l&&(l.cid==id||l.act==`selCar(${id})`)){e.classList.remove('fl');void e.offsetWidth;e.classList.add('fl')}})}
 function selCar(i){S.selCar=i;const k=selC();if(k&&k.at)S.selCity=k.at;tab('cars')}
 function setDest(c){if(locked(c)||C[c].k)return;{const k=selC();if(isShip(k)&&!seaPath(k.at,c)){pop('⛔ کشتی فقط میان بندرها از راه دریا می‌رود');return}}const cl=closed(c);if(cl){pop('⛔ '+cl,4500);return}const car=selC();if(car)car.dest=c;render()}
-function tab(t){S.yc=null;S.tab=t;S.sheet=true;S.col=0;render()}
+function tab(t){if(HM){if(t=='help')return openHome('help');HM='';drawHome()}S.yc=null;S.tab=t;S.sheet=true;S.col=0;render()}
 function setQty(v){S.qty=Math.min(999,Math.max(1,Math.floor(+v||1)));render()}
 function yardTap(c){S.selCity=c;S.tab='cars';S.yc=c;S.sheet=true;S.col=0;const k=carAt(c)[0];if(k)S.selCar=k.id;render()}
 function bld(k){if(k=='market')K().vm=1;S.bk=k;S.tab=k=='market'?'market':'bld';S.sheet=true;S.col=0;render()}
@@ -1093,7 +1111,7 @@ function plotHTML(){const c=S.selCity,i=S.pi,P=propsOf(c),pl=P&&P.plots[i];
  if(pl){const T=PT[pl.t];return`<h2>${T.ic} ${T.n}</h2>${pl.bt>S.day?progH('🏗 در حال ساخت',pl.bs||S.day,pl.bt,`adHaste('bt','${c}',${i})`):''}<p>${T.desc}</p>${(pl.t=='farm'||T.crop)?`<div>محصول: ${G[T.crop||farmGood(c)][0]}، قرارداد: <button class="o" onclick="toggleMode('${c}',${i})">${pl.mode=='share'?'سهم‌بری (پرنوسان)':'اجاره ثابت (۲۰۰ دریک)'}</button></div>`:''}${T.in?`<div class="m">ورودی از انبار همین شهر: ${Object.keys(T.in).map(g=>T.in[g]+' '+G[g][0]).join('، ')} (موجود: ${Object.keys(T.in).map(g=>f(P.wh[g]?P.wh[g].q:0)).join('، ')})</div>`:''}${upHTML(c,i,pl)}<button class="sell" style="width:100%;margin-top:8px" onclick="if(confirm('فروش ${T.n} به ${f(T.cost*.5)} دریک؟'))sellPlot('${c}',${i})">فروش ملک (${f(T.cost*.5)})</button>`}
  const opts=Object.keys(PT).filter(t=>canBuild(c,t));
  return`<h2>زمین خالی ${f(i+1)} در ${C[c].n}</h2><p class="m">چه بسازیم؟ صندوق شما: <b>${f(S.gold)}</b></p>`+opts.map(t=>{const pc=plotCost(c,t),T=PT[t],ar={grainfarm:'grain',datefarm:'date',herd:'herd',loom:'brocade',winery:'wine',smith:'metal',dye:'purple',mine:'lapis',cedar:'cedar',saffron:'saffron',nuts:'nuts',glass:'glass',silk:'silk',store:'farm',weave:'cloth'}[t]||'farm';return`<div class="bzc"><div class="bzh"><img class="ga" style="width:56px;height:56px" src="${artUrl(ar)}" alt="" onerror="this.style.visibility='hidden'"><div style="flex:1"><b>${T.n}</b><div class="m">هزینه‌ی ساخت ${f(pc)} دریک${T.wage?'، دستمزد روزی '+f(T.wage):'، بدون دستمزد'}، زمان ساخت ${durS(BUILD_D)}</div></div></div><div class="m" style="margin:4px 0">${T.desc}</div><button style="width:100%" onclick="buildPlot('${c}',${i},'${t}')" ${S.gold<pc?'disabled':''}>${S.gold<pc?'پول کافی نیست، ':''}ساخت (${f(pc)})</button></div>`}).join('')}
-function render(){if(OFF)return;
+function render(){if(OFF)return;if(HM=='set')drawHome();
  const mp=S.msPop&&(S.ms||[]).find(m=>m.id==S.msPop);if(S.msPop&&!mp)S.msPop=null;
  setH(document.getElementById('ov'),S.away?awayHTML():!S.choice&&mp?`<div class="ov"><div class="msbox">${msCard(mp,1)}</div></div>`:S.choice?`<div class="ov"><div class="box"><h3>${S.choice.title}</h3><p>${S.choice.text}</p>${S.choice.opts.map((t,i)=>`<button onclick="choose(${i})">${t}</button>`).join('')}</div></div>`:'');
  updateBar();
@@ -1508,8 +1526,68 @@ function helpHTML(){const T=[
 function updateToast(){const t=document.getElementById('toast');const msg=S.home&&S.tu?'':!S.home?'شهر خانگی را انتخاب کنید: روی هر شهر بزنید. نقشه را بکشید و با دو انگشت بزرگ و کوچک کنید.':(S.nohint?'':hint());
  if(!msg||S.sheet||S.choice){setH(t,'');return}setH(t,`<span>${msg}</span>${S.home?'<button onclick="S.nohint=1;render()">✕</button>':''}`)}
 
+/* ===== صفحه‌ی ورود: نیم‌رخ، امتیاز، رده‌بندی همه‌ی بازیکن‌ها و تنظیمات ===== */
+const ME=(()=>{let o={id:'',key:'',name:'',av:'agent',share:0};try{Object.assign(o,JSON.parse(localStorage.getItem('derik-me')||'{}'))}catch(e){}return o})();
+function saveMe(){try{localStorage.setItem('derik-me',JSON.stringify(ME))}catch(e){}}
+const AVS=['agent','scribe','council','satrap','darius','priest-fire','priest-babel','priest-sur','priest-sardis'];
+const avImg=(a,cl)=>`<img class="${cl||'hav'}" src="assets/ui/people/${AVS.includes(a)?a:'agent'}.webp" alt="">`;
+/* هشت شاخص؛ جمع بیشترین امتیازها ۱۰۰۰ است. همین فرمول در server/score.js هم هست و باید یکی بماند */
+const cl01=x=>Math.max(0,Math.min(1,x||0));
+function scoreParts(m){const enough=cl01(m.sells/20);return{w:250*cl01(Math.log10(Math.max(1000,m.w)/1000)/4),mg:150*cl01(m.mg)*enough,win:150*cl01(m.win)*enough,pd:100*cl01(Math.log10(1+Math.max(0,m.pd))/3.5),days:100*cl01(Math.log10(1+m.days/30)/Math.log10(1+3650/30)),ms:100*Math.sqrt(cl01(m.ms/50)),net:100*cl01(m.net/9),rep:50*cl01(m.rep/6)}}
+const scoreOf=m=>Math.round(Object.values(scoreParts(m)).reduce((a,b)=>a+b,0));
+function metrics(){if(!S||!S.home)return null;const k=K(),pn=k.pn==null?k.prof:k.pn,ls=k.ls==null?S.trades.filter(t=>t.t=='sell'&&!(t.profit>0)).length:k.ls,sells=k.sales+ls,days=Math.max(0,S.day-1);
+ return{w:Math.round(netWorth()),mg:pn/Math.max(1,(S.led.sell||0)-pn),win:sells?k.sales/sells:0,pd:pn/Math.max(1,days),days,ms:k.md||0,net:Object.keys(S.props).length,rep:S.rep||0,sells}}
+const pct=x=>f(Math.round(x*100))+'٪';
+const IDX=[['w','ثروت خالص',250,m=>f(m.w)+' دریک'],['mg','سودآوری معاملات',150,m=>pct(m.mg)+' روی سرمایه'],['win','معامله‌های موفق',150,m=>pct(m.win)+' از '+f(m.sells)+' فروش'],['pd','سود هر روز',100,m=>f(m.pd)+' دریک'],['days','روزهای تجارت',100,m=>f(m.days)+' روز'],['ms','ماموریت‌های انجام‌شده',100,m=>f(m.ms)+' ماموریت'],['net','خانه‌ها و کاروانسراها',100,m=>f(m.net)+' از ۹'],['rep','اعتبار',50,m=>f(m.rep)+' از ۶ ستاره']];
+const TIERS=[[0,'تازه‌کار'],[200,'برنزی'],[400,'نقره‌ای'],[600,'زرین'],[800,'شاهانه']];
+const tierOf=s=>{let i=0;TIERS.forEach((t,j)=>{if(s>=t[0])i=j});return i};
+/* ---- ارتباط با سرور رده‌بندی: فقط وقتی بازیکن خودش پیوسته باشد چیزی فرستاده می‌شود ---- */
+const RANK_API=(()=>{try{if(/^(localhost|127\.0\.0\.1)$/.test(location.hostname)&&!window.Capacitor)return localStorage.getItem('derik-api')||'http://localhost:8790'}catch(e){}return'https://daric.bozorgmehr-game.ir'})();
+let HM='',RKB='score',RK={st:'',rows:[],me:null,total:0},rkSent=0;
+async function rkCall(path,body){const c=new AbortController(),t=setTimeout(()=>c.abort(),9000);try{const r=await fetch(RANK_API+path,body?{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:c.signal}:{signal:c.signal});const j=await r.json();if(!r.ok)throw Object.assign(new Error(j.error||'http'),{code:j.error});return j}finally{clearTimeout(t)}}
+const rndHex=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)),b=>b.toString(16).padStart(2,'0')).join('');
+async function rkSend(){const m=metrics();if(!ME.share||!m)return;if(!S.gid){S.gid=rndHex(6);save()}rkSent=Date.now();const r=await rkCall('/api/score',{id:ME.id,key:ME.key,name:ME.name,av:ME.av,gid:S.gid,m});RK.me={rank:r.rank,score:r.score};RK.total=r.total}
+async function rkLoad(by){if(by)RKB=by;const want=RKB;RK.st='load';drawHome();try{if(ME.share&&Date.now()-rkSent>20e3)await rkSend();const r=await rkCall('/api/top?by='+want+(ME.share?'&id='+ME.id:''));if(want!=RKB)return;RK={st:'ok',rows:r.rows,me:r.me,total:r.total}}catch(e){if(want!=RKB)return;RK.st='err'}if(HM=='rank'||HM=='main')drawHome()}
+async function rkJoin(){if(!nameOk(ME.name)){pop('اول در نیم‌رخ یک نام دو تا بیست حرفی بنویسید',4000);return openHome('prof')}
+ if(!ME.id){ME.id=rndHex(8);ME.key=rndHex(16)}ME.share=1;saveMe();rkSent=0;rkLoad()}
+async function rkLeave(){if(!confirm('نام و امتیاز شما از رده‌بندی پاک شود؟'))return;try{await rkCall('/api/leave',{id:ME.id,key:ME.key});ME.share=0;saveMe();RK.me=null;rkLoad()}catch(e){pop('سرور رده‌بندی پاسخ نداد؛ کمی بعد دوباره امتحان کنید.',4000)}}
+setInterval(()=>{if(ME.share&&!document.hidden&&Date.now()-rkSent>10*60e3){rkSent=Date.now();rkSend().catch(()=>{})}},60e3);
+/* ---- نمایش ---- */
+const cleanName=s=>String(s||'').replace(/[\u0000-\u001f<>&"'`]/g,'').replace(/\s+/g,' ').trim().slice(0,20),nameOk=s=>cleanName(s).length>=2;
+function setName(v){ME.name=cleanName(v);saveMe();rkSent=0}
+function setAv(a){ME.av=a;saveMe();rkSent=0;drawHome()}
+function openHome(p){HM=p||'main';S.sheet=false;render();drawHome(1);if(HM=='rank'||(HM=='main'&&ME.share))rkLoad()}
+function enterGame(){HM='';drawHome();render()}
+function newGame(){if(S.home&&!confirm('بازی فعلی برای همیشه پاک شود و از نو شروع کنید؟ اگر می‌خواهید نگهش دارید، اول از تنظیمات «کد ذخیره» بگیرید.'))return;reset();S.speed=1;enterGame()}
+function hmMain(){const m=metrics(),s=m?scoreOf(m):0,t=tierOf(s);
+ return`<div class="httl"><img src="assets/ui/v6/emblem.webp" alt=""><h1>دریک</h1><div>راه‌های شاهی</div></div>
+ <div class="hcard" onclick="openHome('prof')">${avImg(ME.av)}<div class="hci"><b class="un" data-n="me"></b><div class="m">${m?RANKS[S.won||0][0]+'، '+C[S.home].n:'هنوز تجارتی شروع نکرده‌اید'}</div></div><img class="hbg" src="assets/ui/rank/rank-${t+1}.webp" alt=""></div>
+ ${m?`<div class="hst"><div><span>امتیاز</span><b>${f(s)}</b></div><div><span>سطح</span><b>${TIERS[t][1]}</b></div><div><span>رتبه‌ی کل</span><b>${ME.share&&RK.me?f(RK.me.rank):'—'}</b></div></div>`:''}
+ <button class="hgo" onclick="enterGame()">${m?'ادامه‌ی بازی':'شروع بازی'}</button>
+ <div class="hgr"><button class="o" onclick="openHome('prof')">👤 نیم‌رخ</button><button class="o" onclick="openHome('rank')">🏆 رده‌بندی</button><button class="o" onclick="openHome('set')">⚙ تنظیمات</button><button class="o" onclick="openHome('help')">📖 راهنما</button></div>`}
+function hmProf(){const m=metrics(),P=m&&scoreParts(m),s=m?scoreOf(m):0,t=tierOf(s),nx=TIERS[t+1];
+ return`<div class="hcard" style="cursor:default">${avImg(ME.av)}<div class="hci"><label class="m" for="hname">نام بازرگان</label><input id="hname" maxlength="20" placeholder="نامتان را بنویسید" onchange="setName(this.value)"></div></div>
+ <h2>چهره</h2><div class="havs">${AVS.map(a=>`<button class="${ME.av==a?'on':''}" onclick="setAv('${a}')">${avImg(a,'')}</button>`).join('')}</div>
+ ${m?`<h2>امتیاز بازرگانی</h2><div class="hsc"><img src="assets/ui/rank/rank-${t+1}.webp" alt=""><div style="flex:1"><b class="big">${f(s)}</b> <span class="m">از ۱٬۰۰۰، سطح ${TIERS[t][1]}</span><div class="pbar"><i style="width:${s/10}%"></i></div><div class="m">${nx?f(nx[0]-s)+' امتیاز تا سطح '+nx[1]:'بالاترین سطح'}</div></div></div>
+ ${IDX.map(([k,n,mx,v])=>`<div class="hix"><div><b>${n}</b><span class="m">${v(m)}</span></div><div class="pbar"><i style="width:${P[k]/mx*100}%"></i></div><span class="hpt">${f(P[k])} / ${f(mx)}</span></div>`).join('')}
+ <div class="m" style="margin-top:6px">سودآوری و معامله‌های موفق بعد از ۲۰ فروش کامل حساب می‌شوند.</div>
+ <h2>بازی تازه</h2><button class="sell" onclick="newGame()">پاک کردن این بازی و شروع از نو</button>`:'<p class="m">امتیاز شما بعد از شروع بازی این‌جا نشان داده می‌شود.</p>'}`}
+const RKT=[['score','امتیاز کل',v=>f(v)],['w','ثروت',v=>f(v)+' دریک'],['mg','سودآوری',v=>pct(v)],['pd','سود هر روز',v=>f(v)+' دریک'],['days','روزهای تجارت',v=>f(v)+' روز'],['ms','ماموریت',v=>f(v)]];
+function hmRank(){const fm=(RKT.find(x=>x[0]==RKB)||RKT[0])[2],on=RK.st=='ok';
+ return`<div class="hchips">${RKT.map(([k,n])=>`<button class="${RKB==k?'':'o'}" onclick="rkLoad('${k}')">${n}</button>`).join('')}</div>
+ ${ME.share?'':`<div class="hjn"><b>به رده‌بندی بپیوندید</b><div class="m">با پیوستن، نام، چهره و شاخص‌های بازی شما به سرور دریک فرستاده می‌شود و همه‌ی بازیکن‌ها آن را می‌بینند. هر وقت خواستید می‌توانید بیرون بیایید.</div><button ${S.home?'':'disabled'} onclick="rkJoin()">${S.home?'پیوستن به رده‌بندی':'اول بازی را شروع کنید'}</button></div>`}
+ ${RK.st=='err'?`<p class="hmsg">سرور رده‌بندی در دسترس نیست. اینترنت را بررسی کنید یا کمی بعد دوباره امتحان کنید.</p><button class="o" style="width:100%" onclick="rkLoad()">تلاش دوباره</button>`:!on?'<p class="hmsg">در حال گرفتن رده‌بندی…</p>':RK.rows.length?`${RK.me&&RK.me.rank?`<div class="hme">رتبه‌ی شما: <b>${f(RK.me.rank)}</b> از ${f(RK.total)} بازیکن</div>`:''}<div class="hls">${RK.rows.map((r,i)=>`<div class="hrw${r.me?' me':''}"><span class="n">${r.rank<=3?['🥇','🥈','🥉'][r.rank-1]:f(r.rank)}</span>${avImg(r.av)}<b class="un" data-n="${i}"></b><span class="v">${fm(+r.v||0)}</span></div>`).join('')}</div>`:'<p class="hmsg">هنوز کسی در رده‌بندی نیست. اولین نفر باشید!</p>'}
+ ${ME.share?'<button class="o" style="width:100%;margin-top:10px" onclick="rkLeave()">بیرون آمدن از رده‌بندی</button>':''}`}
+const HMT={prof:['نیم‌رخ',hmProf],rank:['رده‌بندی بازرگانان',hmRank],set:['تنظیمات',()=>setHTML()],help:['راهنمای بازی',()=>helpHTML()]};
+function drawHome(top){const h=document.getElementById('home');h.className=HM?'on':'';if(!HM){h.innerHTML='';return}
+ const o=h.querySelector('.hb'),st=!top&&o?o.scrollTop:0,p=HMT[HM];
+ h.innerHTML=p?`<div class="hp"><div class="hh"><button class="o" aria-label="بازگشت" onclick="openHome()">${LANG=='en'?'←':'→'}</button><b>${p[0]}</b></div><div class="hb">${p[1]()}</div></div>`:`<div class="hp main"><div class="hb">${hmMain()}</div></div>`;
+ h.querySelector('.hb').scrollTop=st;
+ /* نام بازیکن‌ها با گره‌ی متنی گذاشته می‌شود: نه ترجمه می‌شود و نه HTML آن اجرا */
+ h.querySelectorAll('.un').forEach(e=>{const n=e.dataset.n=='me'?ME.name:(RK.rows[+e.dataset.n]||{}).name;if(n)e.appendChild(document.createTextNode(cleanName(n)));else e.textContent='بازرگان بی‌نام'});
+ const i=document.getElementById('hname');if(i)i.value=ME.name}
 function boot(){applySet();try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s&&s.v==5){S=s;if(S.gv!=2){S=JSON.parse(JSON.stringify(S).replace(/"cloth"/g,'"silk"'));S.gv=2;S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6)})});ids.forEach(c=>see(c))}if(S.eqv!=2){S.eqv=2;ids.forEach(c=>{S.st[c]=S.st[c]||{};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.8+Math.random()*.4))});ids.forEach(c=>see(c))}S.ev=S.ev||[];S.out=S.out||[];S.perk=S.perk||{};S.nextEv=S.nextEv||1;(S.cars||[]).forEach(c=>{if(c.at&&!C[c.at])c.at=S.home;if(c.to&&!C[c.to]){c.at=S.home;delete c.to;delete c.from}});ids.forEach(c=>{if(!S.st[c]){S.st[c]={};GN.forEach(g=>S.st[c][g]=eq(c,g)*(0.7+Math.random()*.6))}GN.forEach(g=>{if(S.st[c][g]==null)S.st[c][g]=eq(c,g)});if(!S.seen[c]||GN.some(g=>S.seen[c].p[g]==null))see(c)});S.sheet=false;S.view='world';S.choice=null;S._fns=null;S.msPop=null;if(S.tu===undefined)S.tu=0;mxInit();if(S.silver){S.mt.silver+=S.silver*(S.rate||1)/S.mx.s;S.silver=0}S.agents=S.agents||[];S.ms=S.ms||[];(S.cars||[]).forEach(c=>{delete c.auto;delete c.route;delete c.ri});
-  if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.sc=null;comeBack(1);S.speed=1;S.view=S.view||'world';dailyGift();render();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
+  if(S.order&&S.home){const o=S.order,v=G[o.g][1];S.ms.push({id:S.nextMs=(S.nextMs||0)+1,k:'king',c:S.home,g:o.g,q:o.q,got:0,basis:0,rw:o.price*o.q,fine:Math.round(o.price*o.q*.3),dur:40,due:o.due,exp:o.due,st:'active',why:'جشن دربار'});delete S.order}if(S.home)S.wh=S.props[S.home].wh}}catch(e){}if(!S)init();S.sc=null;comeBack(1);S.speed=1;S.view=S.view||'world';dailyGift();render();openHome();if(S.home)(window.requestIdleCallback||setTimeout)(()=>warmArt(S.home))}
 
 /* ===== بازی در نبود بازیکن: تا ۱۲ ساعت ادامه دارد، بعد می‌ایستد تا برگردد =====
    هنگام رفتن، همان شبیه‌سازی (با بذر تصادفی ثابت) از پیش اجرا می‌شود تا زمان رویدادها برای اعلان معلوم شود؛
@@ -1552,7 +1630,7 @@ setTimeout(()=>{if(SET.notif&&S&&S.home&&!S.tu)askNotif()},4000);
 document.addEventListener('error',e=>{const t=e.target;if(!t||t.tagName!='IMG'||t.dataset.rt>=3)return;const n=(+t.dataset.rt||0)+1;t.dataset.rt=n;const u=(t.dataset.src0||(t.dataset.src0=t.getAttribute('src'))).split('?')[0];setTimeout(()=>{t.src=u+'?r='+n},400*n)},true);
 setTimeout(()=>{['wool','silk','brocade','saffron','nuts','glass','wine','grain','date','purple','cedar','lapis','metal','farm','scribe','priest','satrap','darius','caravan','ship','emblem'].forEach(n=>{const i=new Image();i.src=artUrl(n)})},1500);
 let last=performance.now();
-setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice&&!S.msPop&&!S.away&&!menuPause()){step(dt/DAY_SEC*(TSPD[S.speed]||1))}drawCars();if(S.speed>0)updateBar()},100);
+setInterval(()=>{const n=performance.now(),dt=(n-last)/1000;last=n;if(S.speed>0&&!document.hidden&&!S.choice&&!S.msPop&&!S.away&&!HM&&!menuPause()){step(dt/DAY_SEC*(TSPD[S.speed]||1))}drawCars();if(S.speed>0)updateBar()},100);
 boot();
 if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
 </script></body></html>
