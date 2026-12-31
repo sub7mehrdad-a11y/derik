@@ -5,7 +5,7 @@
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
 const { scoreOf } = require('./score.js');
-const AVS = new Set(['agent', 'scribe', 'council', 'satrap', 'darius', 'priest-fire', 'priest-babel', 'priest-sur', 'priest-sardis']);
+const AVS = new Set(['agent', 'scribe', 'council', 'satrap', 'darius', 'priest-fire', 'priest-babel', 'priest-sur', 'priest-sardis', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6']);
 const LIM = { w: [-1e7, 1e9], mg: [-1, 20], win: [0, 1], pd: [-1e6, 1e6], days: [0, 200000], ms: [0, 20000], net: [0, 9], rep: [0, 6], sells: [0, 1e6] };
 const SORTS = new Set(['score', 'w', 'mg', 'pd', 'days', 'ms']);
 const sha = s => crypto.createHash('sha256').update(s).digest('hex');
