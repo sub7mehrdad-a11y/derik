@@ -4,7 +4,7 @@
    پس بازه‌ها بررسی می‌شوند اما جلوی تقلب حرفه‌ای را نمی‌گیرد. */
 'use strict';
 const http = require('http'), fs = require('fs'), path = require('path'), crypto = require('crypto');
-const { scoreOf } = require('./score.js');
+const { scoreOf } = require('./score.js'), { Stats } = require('./stats.js');
 const AVS = new Set(['agent', 'scribe', 'council', 'satrap', 'darius', 'priest-fire', 'priest-babel', 'priest-sur', 'priest-sardis', 'm1', 'm2', 'm3', 'm4', 'm5', 'm6', 'w1', 'w2', 'w3', 'w4', 'w5', 'w6']);
 const LIM = { w: [-1e7, 1e9], mg: [-1, 20], win: [0, 1], pd: [-1e6, 1e6], days: [0, 200000], ms: [0, 20000], net: [0, 9], rep: [0, 6], sells: [0, 1e6] };
 const SORTS = new Set(['score', 'w', 'mg', 'pd', 'days', 'ms']);
@@ -16,6 +16,9 @@ function createServer(opts = {}) {
   const dir = opts.dir === undefined ? (process.env.DERIK_DATA || path.join(__dirname, 'data')) : opts.dir, now = opts.now || Date.now, max = opts.max || 120, cap = opts.cap || 100000;
   const file = dir && path.join(dir, 'players.json'), P = new Map(), hits = new Map();
   if (dir) { fs.mkdirSync(dir, { recursive: true }); if (fs.existsSync(file)) JSON.parse(fs.readFileSync(file, 'utf8')).players.forEach(p => P.set(p.id, p)); }
+  /* صفحه‌ی آمار: /api/stats با کلید مدیریت (متغیر محیطی؛ بدون آن بسته است) */
+  const stats = new Stats(dir, now, opts.statCap), page = fs.readFileSync(path.join(__dirname, 'stats.html')), adminKey = opts.adminKey !== undefined ? opts.adminKey : (process.env.DERIK_ADMIN_KEY || process.env.VAZHO_ADMIN_KEY || '');
+  const isAdmin = req => !!adminKey && crypto.timingSafeEqual(Buffer.from(sha(String(req.headers['x-admin-key'] || ''))), Buffer.from(sha(adminKey)));
   let timer = null, dirty = false;
   const flush = () => { timer = null; if (!dir || !dirty) return; const tmp = file + '.tmp'; fs.writeFileSync(tmp, JSON.stringify({ players: [...P.values()] })); fs.renameSync(tmp, file); dirty = false; };
   const touch = () => { dirty = true; cache.clear(); if (!timer) { timer = setTimeout(() => { try { flush(); } catch (e) { console.error('save failed:', e.message); touch(); } }, 2000); timer.unref(); } };
@@ -41,6 +44,9 @@ function createServer(opts = {}) {
       return { rows, me: P.has(id) ? { rank: r || 0, score: P.get(id).s } : null, total: L.length };
     },
     'POST /api/leave'(b) { if (auth(b)) { P.delete(b.id); touch(); } return { ok: 1 }; },
+    'POST /api/ev'(b) { const e = stats.put(b); if (e !== true) throw new Bad(e, e === 'full' ? 503 : 400); return { ok: 1 }; },
+    'POST /api/ev/forget'(b) { stats.forget(String(b.id)); return { ok: 1 }; },
+    'GET /api/stats.json'(_, q, req) { if (!isAdmin(req)) throw new Bad('forbidden', 403); const p = q.get('p'); return stats.summary(p === 'app' || p === 'web' ? p : ''); },
     'GET /healthz'() { return { ok: 1, players: P.size }; },
   };
   const limited = req => {
@@ -50,12 +56,13 @@ function createServer(opts = {}) {
   const srv = http.createServer((req, res) => {
     const out = (c, o) => { res.writeHead(c, { 'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store', 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': 'Content-Type', 'Access-Control-Max-Age': '86400' }); res.end(o ? JSON.stringify(o) : ''); };
     if (req.method === 'OPTIONS') return out(204);
-    const u = new URL(req.url, 'http://x'), fn = api[req.method + ' ' + u.pathname]; if (!fn) return out(404, { error: 'not_found' });
+    const u = new URL(req.url, 'http://x'), isPage = req.method === 'GET' && u.pathname === '/api/stats', fn = api[req.method + ' ' + u.pathname]; if (!fn && !isPage) return out(404, { error: 'not_found' });
     if (u.pathname !== '/healthz' && limited(req)) return out(429, { error: 'slow_down' });
+    if (isPage) { res.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store', 'X-Frame-Options': 'DENY', 'Referrer-Policy': 'no-referrer' }); return res.end(page); }
     let body = '', over = false; req.on('data', d => { body += d; if (body.length > 4000 && !over) { over = true; out(413, { error: 'too_big' }); req.destroy(); } });
-    req.on('end', () => { if (over) return; try { let b = {}; if (req.method === 'POST') { try { b = JSON.parse(body); } catch (e) { throw new Bad('bad_json'); } if (!b || typeof b !== 'object') throw new Bad('bad_json'); } out(200, fn(b, u.searchParams)); } catch (e) { if (!(e instanceof Bad)) console.error(e); out(e.http || 500, { error: e instanceof Bad ? e.message : 'server' }); } });
+    req.on('end', () => { if (over) return; try { let b = {}; if (req.method === 'POST') { try { b = JSON.parse(body); } catch (e) { throw new Bad('bad_json'); } if (!b || typeof b !== 'object') throw new Bad('bad_json'); } out(200, fn(b, u.searchParams, req)); } catch (e) { if (!(e instanceof Bad)) console.error(e); out(e.http || 500, { error: e instanceof Bad ? e.message : 'server' }); } });
   });
-  srv.flush = flush; return srv;
+  srv.flush = () => { flush(); stats.flush(); }; return srv;
 }
 module.exports = { createServer };
 if (require.main === module) {
